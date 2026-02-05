@@ -52,7 +52,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   // Increment view count
   await supabase
     .from('blog_posts')
-    .update({ views: (post.views || 0) + 1 })
+    .update({ views_count: (post.views_count || 0) + 1 })
     .eq('id', post.id)
 
   // Fetch related posts

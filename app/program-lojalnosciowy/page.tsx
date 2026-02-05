@@ -216,9 +216,9 @@ export default async function ProgramLojalnosciowyPage() {
                       <h3 className="font-bold text-lg mb-2">{reward.name}</h3>
                       <p className="text-sm text-muted-foreground mb-4">{reward.description}</p>
                       <div className="text-lg font-bold text-primary">
-                        {reward.discount_percent
-                          ? `-${reward.discount_percent}% rabatu`
-                          : `-${reward.discount_amount} zl`}
+                        {reward.discount_type === 'percentage'
+                          ? `-${reward.discount_value}% rabatu`
+                          : `-${reward.discount_value} zl`}
                       </div>
                     </CardContent>
                   </Card>
