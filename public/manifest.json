@@ -1,0 +1,43 @@
+{
+  "name": "Złota Rączka Warszawa - Usługi Techniczne",
+  "short_name": "Złota Rączka",
+  "description": "Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, złota rączka, drobne remonty.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#d97706",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "pl-PL",
+  "categories": ["business", "utilities"],
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Zadzwoń teraz",
+      "short_name": "Zadzwoń",
+      "description": "Zadzwoń do Złotej Rączki",
+      "url": "tel:+48123456789",
+      "icons": [{ "src": "/phone-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Umów usługę",
+      "short_name": "Kontakt",
+      "description": "Wypełnij formularz kontaktowy",
+      "url": "/#kontakt",
+      "icons": [{ "src": "/contact-icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

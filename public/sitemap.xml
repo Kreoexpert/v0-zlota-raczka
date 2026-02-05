@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- Strona główna -->
+  <url>
+    <loc>https://zlota-raczka.eu/</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://zlota-raczka.eu/" />
+    <image:image>
+      <image:loc>https://zlota-raczka.eu/og-image.jpg</image:loc>
+      <image:title>Złota Rączka Warszawa - Profesjonalne Usługi Techniczne</image:title>
+      <image:caption>Hydraulik, elektryk, złota rączka - usługi techniczne w Warszawie</image:caption>
+    </image:image>
+  </url>
+  
+  <!-- Sekcja Usługi -->
+  <url>
+    <loc>https://zlota-raczka.eu/#uslugi</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- Sekcja Dlaczego My -->
+  <url>
+    <loc>https://zlota-raczka.eu/#dlaczego-my</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Sekcja Jak Działamy -->
+  <url>
+    <loc>https://zlota-raczka.eu/#jak-dzialamy</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Sekcja Obszar Działania -->
+  <url>
+    <loc>https://zlota-raczka.eu/#obszar</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Sekcja Kontakt -->
+  <url>
+    <loc>https://zlota-raczka.eu/#kontakt</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+</urlset>
