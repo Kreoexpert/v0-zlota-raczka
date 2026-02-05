@@ -38,11 +38,10 @@ interface Profile {
 
 interface Order {
   id: string
-  order_number: string
   service_type: string
   description: string | null
   status: string
-  price: number | null
+  total_amount: number | null
   scheduled_date: string | null
   created_at: string
 }
@@ -50,7 +49,7 @@ interface Order {
 interface LoyaltyTransaction {
   id: string
   points: number
-  type: string
+  transaction_type: string
   description: string | null
   created_at: string
 }
@@ -60,15 +59,13 @@ interface LoyaltyReward {
   name: string
   description: string | null
   points_required: number
-  discount_type: string | null
-  discount_value: number | null
+  discount_percent: number | null
+  discount_amount: number | null
 }
 
 interface UserReward {
   id: string
-  is_used: boolean
-  used_at: string | null
-  code: string
+  status: string
   created_at: string
   loyalty_rewards: LoyaltyReward
 }
@@ -83,10 +80,6 @@ interface ClientDashboardProps {
 }
 
 const statusConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
-  nowe: { label: 'Nowe', icon: Clock, color: 'bg-yellow-100 text-yellow-800' },
-  w_realizacji: { label: 'W realizacji', icon: AlertCircle, color: 'bg-orange-100 text-orange-800' },
-  zakonczone: { label: 'Zakonczone', icon: CheckCircle, color: 'bg-green-100 text-green-800' },
-  anulowane: { label: 'Anulowane', icon: XCircle, color: 'bg-red-100 text-red-800' },
   pending: { label: 'Oczekujace', icon: Clock, color: 'bg-yellow-100 text-yellow-800' },
   confirmed: { label: 'Potwierdzone', icon: CheckCircle, color: 'bg-blue-100 text-blue-800' },
   in_progress: { label: 'W realizacji', icon: AlertCircle, color: 'bg-orange-100 text-orange-800' },
@@ -283,8 +276,8 @@ export function ClientDashboard({
                               <StatusIcon className="w-3 h-3 mr-1" />
                               {status.label}
                             </Badge>
-                            {order.price && (
-                              <p className="text-sm font-medium mt-2">{order.price} zl</p>
+                            {order.total_amount && (
+                              <p className="text-sm font-medium mt-2">{order.total_amount} zl</p>
                             )}
                           </div>
                         </div>
@@ -322,9 +315,9 @@ export function ClientDashboard({
                           <p className="text-sm text-muted-foreground mb-3">{reward.description}</p>
                           <div className="flex items-center justify-between">
                             <span className="text-sm font-medium text-primary">
-                              {reward.discount_type === 'percentage'
-                                ? `-${reward.discount_value}%`
-                                : `-${reward.discount_value} zl`}
+                              {reward.discount_percent
+                                ? `-${reward.discount_percent}%`
+                                : `-${reward.discount_amount} zl`}
                             </span>
                             <Button size="sm" disabled={!canAfford}>
                               {canAfford ? 'Odbierz' : 'Za malo punktow'}
@@ -358,8 +351,8 @@ export function ClientDashboard({
                               {new Date(ur.created_at).toLocaleDateString('pl-PL')}
                             </p>
                           </div>
-                          <Badge variant={ur.is_used ? 'secondary' : 'default'}>
-                            {ur.is_used ? 'Wykorzystana' : 'Aktywna'}
+                          <Badge variant={ur.status === 'used' ? 'secondary' : 'default'}>
+                            {ur.status === 'used' ? 'Wykorzystana' : 'Aktywna'}
                           </Badge>
                         </div>
                       ))}

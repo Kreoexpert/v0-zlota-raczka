@@ -1,6 +1,7 @@
 'use client'
 
 import React from "react"
+
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import {
@@ -17,56 +18,58 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { ArrowLeft, UserPlus } from 'lucide-react'
 
-export default function RejestracjaPage() {
-  const [fullName, setFullName] = useState('')
-  const [email, setEmail] = useState('')
-  const [phone, setPhone] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+export default function Page() {
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+    repeatPassword: '',
+    fullName: '',
+    phone: '',
+  })
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
 
-  const handleRegister = async (e: React.FormEvent) => {
+  const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault()
+    const supabase = createClient()
     setIsLoading(true)
     setError(null)
 
-    if (password !== confirmPassword) {
+    if (formData.password !== formData.repeatPassword) {
       setError('Hasla nie sa identyczne')
       setIsLoading(false)
       return
     }
 
-    if (password.length < 6) {
-      setError('Haslo musi miec co najmniej 6 znakow')
+    if (formData.password.length < 6) {
+      setError('Haslo musi miec minimum 6 znakow')
       setIsLoading(false)
       return
     }
 
-    const supabase = createClient()
-
     try {
-      const { error: signUpError } = await supabase.auth.signUp({
-        email,
-        password,
+      const { error } = await supabase.auth.signUp({
+        email: formData.email,
+        password: formData.password,
         options: {
+          emailRedirectTo:
+            process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ||
+            `${window.location.origin}/strefa-klienta`,
           data: {
-            full_name: fullName,
-            phone: phone,
+            full_name: formData.fullName,
+            phone: formData.phone,
           },
         },
       })
-
-      if (signUpError) throw signUpError
-
+      if (error) throw error
       router.push('/auth/rejestracja-sukces')
-    } catch (err: unknown) {
-      if (err instanceof Error) {
-        if (err.message.includes('User already registered')) {
-          setError('Ten adres email jest juz zarejestrowany')
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        if (error.message.includes('already registered')) {
+          setError('Ten email jest juz zarejestrowany')
         } else {
-          setError(err.message)
+          setError(error.message)
         }
       } else {
         setError('Wystapil blad podczas rejestracji')
@@ -95,13 +98,13 @@ export default function RejestracjaPage() {
               <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
                 <UserPlus className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle className="text-2xl">Zarejestruj sie</CardTitle>
+              <CardTitle className="text-2xl">Zaloz konto</CardTitle>
               <CardDescription>
-                Utworz konto aby korzystac ze Strefy Klienta
+                Dolacz do programu lojalnosciowego i zarzadzaj swoimi zleceniami
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleRegister}>
+              <form onSubmit={handleSignUp}>
                 <div className="flex flex-col gap-4">
                   <div className="grid gap-2">
                     <Label htmlFor="fullName">Imie i nazwisko</Label>
@@ -110,8 +113,10 @@ export default function RejestracjaPage() {
                       type="text"
                       placeholder="Jan Kowalski"
                       required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
+                      value={formData.fullName}
+                      onChange={(e) =>
+                        setFormData({ ...formData, fullName: e.target.value })
+                      }
                       className="h-11"
                     />
                   </div>
@@ -122,19 +127,23 @@ export default function RejestracjaPage() {
                       type="email"
                       placeholder="jan.kowalski@email.pl"
                       required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
                       className="h-11"
                     />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="phone">Telefon (opcjonalnie)</Label>
+                    <Label htmlFor="phone">Telefon</Label>
                     <Input
                       id="phone"
                       type="tel"
                       placeholder="+48 123 456 789"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      value={formData.phone}
+                      onChange={(e) =>
+                        setFormData({ ...formData, phone: e.target.value })
+                      }
                       className="h-11"
                     />
                   </div>
@@ -144,22 +153,27 @@ export default function RejestracjaPage() {
                       id="password"
                       type="password"
                       required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      value={formData.password}
+                      onChange={(e) =>
+                        setFormData({ ...formData, password: e.target.value })
+                      }
                       className="h-11"
-                      minLength={6}
                     />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="confirmPassword">Powtorz haslo</Label>
+                    <Label htmlFor="repeat-password">Powtorz haslo</Label>
                     <Input
-                      id="confirmPassword"
+                      id="repeat-password"
                       type="password"
                       required
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      value={formData.repeatPassword}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          repeatPassword: e.target.value,
+                        })
+                      }
                       className="h-11"
-                      minLength={6}
                     />
                   </div>
                   {error && (
@@ -169,10 +183,10 @@ export default function RejestracjaPage() {
                   )}
                   <Button
                     type="submit"
-                    className="w-full h-11 text-base"
+                    className="w-full h-11 text-base mt-2"
                     disabled={isLoading}
                   >
-                    {isLoading ? 'Rejestracja...' : 'Zarejestruj sie'}
+                    {isLoading ? 'Tworzenie konta...' : 'Zaloz konto'}
                   </Button>
                 </div>
                 <div className="mt-6 text-center text-sm text-muted-foreground">
