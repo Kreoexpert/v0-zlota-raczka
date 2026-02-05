@@ -497,7 +497,7 @@ export default function KalkulatorPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-background py-8 md:py-16">
+      <main className="min-h-screen bg-background pt-24 pb-8 md:pt-32 md:pb-16">
         <div className="container mx-auto px-4">
           {/* Header */}
           <motion.div

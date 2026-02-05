@@ -1,7 +1,6 @@
 'use client'
 
 import React from "react"
-
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import {
@@ -18,58 +17,56 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { ArrowLeft, UserPlus } from 'lucide-react'
 
-export default function Page() {
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    repeatPassword: '',
-    fullName: '',
-    phone: '',
-  })
+export default function RejestracjaPage() {
+  const [fullName, setFullName] = useState('')
+  const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
 
-  const handleSignUp = async (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault()
-    const supabase = createClient()
     setIsLoading(true)
     setError(null)
 
-    if (formData.password !== formData.repeatPassword) {
+    if (password !== confirmPassword) {
       setError('Hasla nie sa identyczne')
       setIsLoading(false)
       return
     }
 
-    if (formData.password.length < 6) {
-      setError('Haslo musi miec minimum 6 znakow')
+    if (password.length < 6) {
+      setError('Haslo musi miec co najmniej 6 znakow')
       setIsLoading(false)
       return
     }
 
+    const supabase = createClient()
+
     try {
-      const { error } = await supabase.auth.signUp({
-        email: formData.email,
-        password: formData.password,
+      const { error: signUpError } = await supabase.auth.signUp({
+        email,
+        password,
         options: {
-          emailRedirectTo:
-            process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ||
-            `${window.location.origin}/strefa-klienta`,
           data: {
-            full_name: formData.fullName,
-            phone: formData.phone,
+            full_name: fullName,
+            phone: phone,
           },
         },
       })
-      if (error) throw error
+
+      if (signUpError) throw signUpError
+
       router.push('/auth/rejestracja-sukces')
-    } catch (error: unknown) {
-      if (error instanceof Error) {
-        if (error.message.includes('already registered')) {
-          setError('Ten email jest juz zarejestrowany')
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        if (err.message.includes('User already registered')) {
+          setError('Ten adres email jest juz zarejestrowany')
         } else {
-          setError(error.message)
+          setError(err.message)
         }
       } else {
         setError('Wystapil blad podczas rejestracji')
@@ -98,13 +95,13 @@ export default function Page() {
               <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
                 <UserPlus className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle className="text-2xl">Zaloz konto</CardTitle>
+              <CardTitle className="text-2xl">Zarejestruj sie</CardTitle>
               <CardDescription>
-                Dolacz do programu lojalnosciowego i zarzadzaj swoimi zleceniami
+                Utworz konto aby korzystac ze Strefy Klienta
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSignUp}>
+              <form onSubmit={handleRegister}>
                 <div className="flex flex-col gap-4">
                   <div className="grid gap-2">
                     <Label htmlFor="fullName">Imie i nazwisko</Label>
@@ -113,10 +110,8 @@ export default function Page() {
                       type="text"
                       placeholder="Jan Kowalski"
                       required
-                      value={formData.fullName}
-                      onChange={(e) =>
-                        setFormData({ ...formData, fullName: e.target.value })
-                      }
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
                       className="h-11"
                     />
                   </div>
@@ -127,23 +122,19 @@ export default function Page() {
                       type="email"
                       placeholder="jan.kowalski@email.pl"
                       required
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       className="h-11"
                     />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="phone">Telefon</Label>
+                    <Label htmlFor="phone">Telefon (opcjonalnie)</Label>
                     <Input
                       id="phone"
                       type="tel"
                       placeholder="+48 123 456 789"
-                      value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
                       className="h-11"
                     />
                   </div>
@@ -153,27 +144,22 @@ export default function Page() {
                       id="password"
                       type="password"
                       required
-                      value={formData.password}
-                      onChange={(e) =>
-                        setFormData({ ...formData, password: e.target.value })
-                      }
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
                       className="h-11"
+                      minLength={6}
                     />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="repeat-password">Powtorz haslo</Label>
+                    <Label htmlFor="confirmPassword">Powtorz haslo</Label>
                     <Input
-                      id="repeat-password"
+                      id="confirmPassword"
                       type="password"
                       required
-                      value={formData.repeatPassword}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          repeatPassword: e.target.value,
-                        })
-                      }
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
                       className="h-11"
+                      minLength={6}
                     />
                   </div>
                   {error && (
@@ -183,10 +169,10 @@ export default function Page() {
                   )}
                   <Button
                     type="submit"
-                    className="w-full h-11 text-base mt-2"
+                    className="w-full h-11 text-base"
                     disabled={isLoading}
                   >
-                    {isLoading ? 'Tworzenie konta...' : 'Zaloz konto'}
+                    {isLoading ? 'Rejestracja...' : 'Zarejestruj sie'}
                   </Button>
                 </div>
                 <div className="mt-6 text-center text-sm text-muted-foreground">
