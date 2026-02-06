@@ -176,7 +176,7 @@ export function Footer() {
               width={100}
               height={24}
               className="h-5 w-auto"
-              style={{ width: "auto", height: "auto" }}
+              style={{ width: "auto" }}
             />
           </a>
         </div>
