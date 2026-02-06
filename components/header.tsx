@@ -39,6 +39,7 @@ export function Header() {
               width={240}
               height={80}
               className="h-16 md:h-20 w-auto"
+              style={{ width: "auto", height: "auto" }}
               priority
             />
           </Link>

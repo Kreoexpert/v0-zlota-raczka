@@ -27,6 +27,7 @@ export function Footer() {
                 width={240}
                 height={80}
                 className="h-16 md:h-20 w-auto"
+                style={{ width: "auto", height: "auto" }}
               />
             </Link>
             <p className="text-muted-foreground text-sm">
@@ -170,11 +171,12 @@ export function Footer() {
             aria-label="KreoExpert - Twórca strony"
           >
             <Image
-              src="/images/logo-kreo-expert-white-sygnet-red.png"
+              src="/images/logo-kreoexpert-greywhite.png"
               alt="KreoExpert"
-              width={140}
-              height={32}
-              className="h-6 w-auto"
+              width={100}
+              height={24}
+              className="h-5 w-auto"
+              style={{ width: "auto" }}
             />
           </a>
         </div>
