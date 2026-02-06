@@ -109,7 +109,7 @@ export function InfraredHeatingSection() {
             {/* Image */}
             <div className="relative w-full h-48 mb-6 rounded-lg overflow-hidden bg-muted">
               <Image
-                src="/images/folia-grzewcza.png"
+                src="/images/folia-grzewcza.webp"
                 alt="Folia grzewcza na podczerwień - nowoczesne ogrzewanie podłogowe"
                 fill
                 className="object-contain p-4"
@@ -142,7 +142,7 @@ export function InfraredHeatingSection() {
             {/* Image */}
             <div className="relative w-full h-48 mb-6 rounded-lg overflow-hidden bg-muted">
               <Image
-                src="/images/mata-grzewcza.png"
+                src="/images/mata-grzewcza.webp"
                 alt="Mata grzewcza pod płytki - ogrzewanie podłogowe do łazienki"
                 fill
                 className="object-contain p-4"

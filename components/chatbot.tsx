@@ -89,7 +89,7 @@ export function Chatbot() {
             alt="Chatbot"
             width={44}
             height={44}
-            className="h-11 w-11 object-contain"
+            className="h-11 w-11 object-contain invert"
           />
         )}
       </button>
@@ -108,7 +108,7 @@ export function Chatbot() {
                 alt="Asystent"
                 width={32}
                 height={32}
-                className="h-8 w-8 object-contain"
+                className="h-8 w-8 object-contain invert"
               />
             </div>
             <div>
