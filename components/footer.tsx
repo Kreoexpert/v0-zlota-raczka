@@ -173,9 +173,9 @@ export function Footer() {
             <Image
               src="/images/logo-kreoexpert-greywhite.png"
               alt="KreoExpert"
-              width={160}
-              height={40}
-              className="h-8 w-auto"
+              width={100}
+              height={24}
+              className="h-5 w-auto"
               style={{ width: "auto", height: "auto" }}
             />
           </a>
