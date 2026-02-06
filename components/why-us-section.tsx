@@ -60,9 +60,9 @@ export function WhyUsSection() {
           <div className="relative">
             <div className="aspect-square rounded-2xl bg-secondary border border-border overflow-hidden">
               <img
-                src="/images/fachowiec.png"
+                src="/images/profesjonalny-fachowiec.png"
                 alt="Profesjonalny fachowiec przy pracy"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover"
               />
             </div>
             {/* Floating badge */}
