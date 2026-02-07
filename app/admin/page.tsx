@@ -14,8 +14,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch"
 import { 
   Calendar, Clock, Plus, Trash2, Check, X, Phone, Mail, User, Lock, LogOut, 
-  ChevronLeft, ChevronRight, FileText, Star, Edit, Eye, Save, MessageSquare, Upload, ImageIcon, Loader2
+  ChevronLeft, ChevronRight, FileText, Star, Edit, Eye, Save, MessageSquare, Upload, ImageIcon, Loader2, ArrowLeft, Home
 } from "lucide-react"
+import Link from "next/link"
 
 const ADMIN_PASSWORD = "1.Kuba1212"
 
@@ -678,35 +679,48 @@ export default function AdminPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <Card className="w-full max-w-md bg-card border-border">
-          <CardHeader className="text-center">
-            <div className="mx-auto w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-4">
-              <Lock className="h-8 w-8 text-primary" />
-            </div>
-            <CardTitle className="text-2xl">Panel Administracyjny</CardTitle>
-            <CardDescription>Wprowadz haslo, aby kontynuowac</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="password">Haslo</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Wprowadz haslo"
-                  className="bg-background border-border"
-                />
+      <div className="min-h-screen bg-background flex flex-col p-4">
+        <div className="container mx-auto py-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Powrot do strony glownej
+          </Link>
+        </div>
+        <div className="flex-1 flex items-center justify-center">
+          <Card className="w-full max-w-md bg-card border-border">
+            <CardHeader className="text-center">
+              <div className="mx-auto w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-4">
+                <Lock className="h-8 w-8 text-primary" />
               </div>
-              {error && <p className="text-sm text-red-500">{error}</p>}
-              <Button type="submit" className="w-full">
-                Zaloguj sie
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
+              <CardTitle className="text-2xl">Panel Administracyjny</CardTitle>
+              <CardDescription>Wprowadz haslo, aby kontynuowac</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="password">Haslo</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    autoComplete="current-password"
+                    inputMode="text"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Wprowadz haslo"
+                    className="bg-background border-border"
+                  />
+                </div>
+                {error && <p className="text-sm text-red-500">{error}</p>}
+                <Button type="submit" className="w-full">
+                  Zaloguj sie
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     )
   }
