@@ -42,8 +42,26 @@ export default function Page() {
       return
     }
 
-    if (formData.password.length < 6) {
-      setError('Haslo musi miec minimum 6 znakow')
+    if (formData.password.length < 8) {
+      setError('Haslo musi miec minimum 8 znakow')
+      setIsLoading(false)
+      return
+    }
+
+    if (!/[A-Z]/.test(formData.password)) {
+      setError('Haslo musi zawierac co najmniej jedna duza litere')
+      setIsLoading(false)
+      return
+    }
+
+    if (!/[0-9]/.test(formData.password)) {
+      setError('Haslo musi zawierac co najmniej jedna cyfre')
+      setIsLoading(false)
+      return
+    }
+
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(formData.password)) {
+      setError('Haslo musi zawierac co najmniej jeden znak specjalny (np. !@#$%)')
       setIsLoading(false)
       return
     }
@@ -55,7 +73,7 @@ export default function Page() {
         options: {
           emailRedirectTo:
             process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ||
-            `${window.location.origin}/strefa-klienta`,
+            `${window.location.origin}/auth/callback?next=/strefa-klienta`,
           data: {
             full_name: formData.fullName,
             phone: formData.phone,
@@ -152,6 +170,8 @@ export default function Page() {
                     <Input
                       id="password"
                       type="password"
+                      autoComplete="new-password"
+                      inputMode="text"
                       required
                       value={formData.password}
                       onChange={(e) =>
@@ -159,12 +179,17 @@ export default function Page() {
                       }
                       className="h-11"
                     />
+                    <p className="text-xs text-muted-foreground">
+                      Min. 8 znakow, duza litera, cyfra i znak specjalny
+                    </p>
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="repeat-password">Powtorz haslo</Label>
                     <Input
                       id="repeat-password"
                       type="password"
+                      autoComplete="new-password"
+                      inputMode="text"
                       required
                       value={formData.repeatPassword}
                       onChange={(e) =>
