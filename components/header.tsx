@@ -10,13 +10,13 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const navLinks = [
-    { href: "#uslugi", label: "Uslugi" },
+    { href: "/#uslugi", label: "Uslugi" },
     { href: "/kalkulator", label: "Kalkulator" },
     { href: "/cennik", label: "Cennik" },
     { href: "/terminy", label: "Terminy" },
     { href: "/poradnik", label: "Poradnik" },
     { href: "/opinie", label: "Opinie" },
-    { href: "#kontakt", label: "Kontakt" },
+    { href: "/#kontakt", label: "Kontakt" },
   ]
 
   return (
