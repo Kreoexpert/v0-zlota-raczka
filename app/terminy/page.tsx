@@ -103,6 +103,20 @@ export default function TerminyPage() {
     return dayOfWeek === 0 || dayOfWeek === 6
   }
 
+  const isToday = (dateStr: string) => {
+    const today = new Date()
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`
+    return dateStr === todayStr
+  }
+
+  const isSlotPassed = (slotValue: string, dateStr: string) => {
+    if (!isToday(dateStr)) return false
+    const now = new Date()
+    const [startTime] = slotValue.split("-")
+    const [hours, minutes] = startTime.split(":").map(Number)
+    return now.getHours() > hours || (now.getHours() === hours && now.getMinutes() >= minutes)
+  }
+
   const fetchBookedTimes = async (dateStr: string) => {
     setLoadingSlots(true)
     try {
@@ -386,7 +400,7 @@ export default function TerminyPage() {
                     </div>
                   ) : (
                     <>
-                      {TIME_SLOTS.filter(slot => !bookedTimes.includes(slot.value)).length === 0 ? (
+                      {TIME_SLOTS.filter(slot => !bookedTimes.includes(slot.value) && !isSlotPassed(slot.value, selectedDate!)).length === 0 ? (
                         <div className="text-center py-8">
                           <Clock className="h-10 w-10 mx-auto mb-3 text-muted-foreground/50" />
                           <p className="font-semibold text-muted-foreground">Brak wolnych terminow w tym dniu</p>
@@ -394,7 +408,7 @@ export default function TerminyPage() {
                         </div>
                       ) : (
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                          {TIME_SLOTS.filter(slot => !bookedTimes.includes(slot.value)).map(slot => {
+                          {TIME_SLOTS.filter(slot => !bookedTimes.includes(slot.value) && !isSlotPassed(slot.value, selectedDate!)).map(slot => {
                             const Icon = slot.icon
                             const isSelected = form.preferredTime === slot.value
                             
