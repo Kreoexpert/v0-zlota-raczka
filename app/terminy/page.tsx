@@ -64,6 +64,8 @@ export default function TerminyPage() {
     preferredTime: ""
   })
   const [error, setError] = useState<string | null>(null)
+  const [bookedTimes, setBookedTimes] = useState<string[]>([])
+  const [loadingSlots, setLoadingSlots] = useState(false)
 
   const supabase = createClient()
 
@@ -101,11 +103,33 @@ export default function TerminyPage() {
     return dayOfWeek === 0 || dayOfWeek === 6
   }
 
+  const fetchBookedTimes = async (dateStr: string) => {
+    setLoadingSlots(true)
+    try {
+      // Pobierz rezerwacje ktore sa potwierdzone lub oczekujace na dany dzien
+      const { data } = await supabase
+        .from("bookings")
+        .select("preferred_time")
+        .eq("preferred_date", dateStr)
+        .in("status", ["pending", "confirmed"])
+      
+      if (data) {
+        setBookedTimes(data.map(b => b.preferred_time).filter(Boolean))
+      } else {
+        setBookedTimes([])
+      }
+    } catch {
+      setBookedTimes([])
+    }
+    setLoadingSlots(false)
+  }
+
   const handleDateClick = (day: number) => {
     if (isPastDate(day)) return
     const dateStr = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
     setSelectedDate(dateStr)
     setForm({ ...form, preferredTime: "" })
+    fetchBookedTimes(dateStr)
   }
 
   const formatDate = (dateStr: string) => {
@@ -355,32 +379,49 @@ export default function TerminyPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {TIME_SLOTS.map(slot => {
-                      const Icon = slot.icon
-                      const isSelected = form.preferredTime === slot.value
-                      
-                      return (
-                        <button
-                          key={slot.value}
-                          onClick={() => setForm({ ...form, preferredTime: slot.value })}
-                          className={`
-                            p-4 rounded-xl border-2 text-center transition-all flex flex-col items-center gap-2
-                            ${isSelected 
-                              ? "bg-primary text-primary-foreground border-primary shadow-lg scale-105" 
-                              : "border-border hover:border-primary hover:bg-primary/5"
-                            }
-                          `}
-                        >
-                          <Icon className={`h-5 w-5 ${isSelected ? "text-primary-foreground" : "text-primary"}`} />
-                          <span className="font-semibold">{slot.label}</span>
-                        </button>
-                      )
-                    })}
-                  </div>
-                  <p className="text-xs text-muted-foreground text-center mt-4">
-                    Postaramy się dopasować wizytę do wybranej godziny. Dokładny czas potwierdzimy telefonicznie.
-                  </p>
+                  {loadingSlots ? (
+                    <div className="flex items-center justify-center py-8">
+                      <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                      <span className="ml-2 text-muted-foreground">Sprawdzanie dostepnosci...</span>
+                    </div>
+                  ) : (
+                    <>
+                      {TIME_SLOTS.filter(slot => !bookedTimes.includes(slot.value)).length === 0 ? (
+                        <div className="text-center py-8">
+                          <Clock className="h-10 w-10 mx-auto mb-3 text-muted-foreground/50" />
+                          <p className="font-semibold text-muted-foreground">Brak wolnych terminow w tym dniu</p>
+                          <p className="text-sm text-muted-foreground mt-1">Wybierz inny dzien z kalendarza</p>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                          {TIME_SLOTS.filter(slot => !bookedTimes.includes(slot.value)).map(slot => {
+                            const Icon = slot.icon
+                            const isSelected = form.preferredTime === slot.value
+                            
+                            return (
+                              <button
+                                key={slot.value}
+                                onClick={() => setForm({ ...form, preferredTime: slot.value })}
+                                className={`
+                                  p-4 rounded-xl border-2 text-center transition-all flex flex-col items-center gap-2
+                                  ${isSelected 
+                                    ? "bg-primary text-primary-foreground border-primary shadow-lg scale-105" 
+                                    : "border-border hover:border-primary hover:bg-primary/5"
+                                  }
+                                `}
+                              >
+                                <Icon className={`h-5 w-5 ${isSelected ? "text-primary-foreground" : "text-primary"}`} />
+                                <span className="font-semibold">{slot.label}</span>
+                              </button>
+                            )
+                          })}
+                        </div>
+                      )}
+                      <p className="text-xs text-muted-foreground text-center mt-4">
+                        Wyswietlane sa tylko wolne terminy. Potwierdzimy wizyte telefonicznie.
+                      </p>
+                    </>
+                  )}
                 </CardContent>
               </Card>
             )}
