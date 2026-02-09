@@ -312,11 +312,14 @@ export default function AdminPage() {
   }
 
   const fetchBlogPosts = async () => {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("blog_posts")
       .select("*")
       .order("created_at", { ascending: false })
     
+    if (error) {
+      console.error("[v0] fetchBlogPosts error:", error)
+    }
     if (data) setBlogPosts(data)
   }
 
@@ -439,7 +442,7 @@ export default function AdminPage() {
       excerpt: "",
       content: "",
       cover_image: "",
-      category: "poradnik",
+      category: "hydraulika",
       tags: "",
       is_published: false
     })
@@ -1144,6 +1147,9 @@ export default function AdminPage() {
                           <SelectItem value="remonty">Remonty</SelectItem>
                           <SelectItem value="ogrzewanie">Ogrzewanie</SelectItem>
                           <SelectItem value="porady">Porady</SelectItem>
+                          <SelectItem value="poradnik">Poradnik</SelectItem>
+                          <SelectItem value="aktualnosci">Aktualnosci</SelectItem>
+                          <SelectItem value="realizacje">Realizacje</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
