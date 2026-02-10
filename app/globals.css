@@ -125,6 +125,13 @@
   }
 }
 
+/* Desktop 90% zoom */
+@media (min-width: 1024px) {
+  body {
+    zoom: 0.9;
+  }
+}
+
 /* Smooth scroll */
 html {
   scroll-behavior: smooth;
