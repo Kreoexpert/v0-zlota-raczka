@@ -16,20 +16,7 @@ const districts = [
   "Włochy",
 ]
 
-const nearbyAreas = [
-  "Piaseczno",
-  "Pruszków",
-  "Legionowo",
-  "Marki",
-  "Ząbki",
-  "Wołomin",
-  "Józefów",
-  "Konstancin-Jeziorna",
-  "Piastów",
-  "Łomianki",
-  "Kobyłka",
-  "Zielonka",
-]
+
 
 export function ServiceAreaSection() {
   return (
@@ -52,7 +39,7 @@ export function ServiceAreaSection() {
             <div className="aspect-square rounded-2xl bg-secondary/50 border border-border overflow-hidden p-4 md:p-8">
               <img
                 src="/images/mapa-dzielnic.png"
-                alt="Mapa obszaru działania Złota Rączka Warszawa - obsługujemy 15 dzielnic: Śródmieście, Mokotów, Ursynów, Wilanów, Wola, Ochota, Bemowo, Bielany, Żoliborz, Targówek, Praga Północ, Praga Południe, Białołęka, Ursus, Włochy oraz okolice Warszawy"
+                alt="Mapa obszaru działania Złota Rączka Warszawa - obsługujemy 15 dzielnic: Śródmieście, Mokotów, Ursynów, Wilanów, Wola, Ochota, Bemowo, Bielany, Żoliborz, Targówek, Praga Północ, Praga Południe, Białołęka, Ursus, Włochy"
                 className="w-full h-full object-contain"
                 loading="lazy"
                 width={600}
@@ -65,11 +52,10 @@ export function ServiceAreaSection() {
           <div className="order-1 lg:order-2">
             <span className="text-primary text-sm font-medium tracking-wider uppercase">Obszar działania</span>
             <h2 id="area-heading" className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-6 text-balance">
-              Hydraulik i elektryk Warszawa i okolice
+              Hydraulik i elektryk - Warszawa
             </h2>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              Działamy na terenie całej Warszawy wszystkie dzielnice. Szybki dojazd do każdej lokalizacji. Dojeżdżamy
-              również do miejscowości w okolicach Warszawy w promieniu 30 km (warunki do ustalenia telefonicznie).
+              Działamy na terenie całej Warszawy - wszystkie dzielnice. Szybki dojazd do każdej lokalizacji.
             </p>
 
             <div className="mb-6">
@@ -87,28 +73,9 @@ export function ServiceAreaSection() {
               </div>
             </div>
 
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold text-foreground mb-4">Okolice Warszawy:</h3>
-              <div
-                className="flex flex-wrap gap-2"
-                role="list"
-                aria-label="Lista obsługiwanych miejscowości w okolicach Warszawy"
-              >
-                {nearbyAreas.map((area) => (
-                  <span
-                    key={area}
-                    role="listitem"
-                    className="px-3 py-1.5 rounded-full bg-secondary/50 border border-border text-sm text-muted-foreground hover:border-primary/50 hover:text-foreground transition-colors"
-                  >
-                    {area}
-                  </span>
-                ))}
-              </div>
-            </div>
-
             <p className="text-sm text-muted-foreground">
               <strong className="text-foreground">Dojazd:</strong> W granicach Warszawy dojazd jest wliczony w cenę
-              usługi. Do miejscowości poza Warszawą dojazd do ustalenia telefonicznie.
+              usługi.
             </p>
           </div>
         </div>
