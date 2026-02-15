@@ -71,10 +71,6 @@ export function ServiceAreaSection() {
               </div>
             </div>
 
-            <p className="text-sm text-muted-foreground">
-              <strong className="text-foreground">Dojazd:</strong> W granicach Warszawy dojazd jest wliczony w cenę
-              usługi.
-            </p>
           </div>
         </div>
       </div>
