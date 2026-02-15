@@ -18,6 +18,9 @@ const districts = [
   "Białołęka",
   "Ursus",
   "Włochy",
+  "Rembertów",
+  "Wawer",
+  "Wesoła",
 ]
 
 export function DistrictsTicker() {
