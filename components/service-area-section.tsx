@@ -11,9 +11,6 @@ const districts = [
   "Targówek",
   "Praga-Północ",
   "Praga-Południe",
-  "Rembertów",
-  "Wawer",
-  "Wesoła",
   "Białołęka",
   "Ursus",
   "Włochy",
@@ -54,8 +51,8 @@ export function ServiceAreaSection() {
           <div className="relative order-2 lg:order-1">
             <div className="aspect-square rounded-2xl bg-secondary/50 border border-border overflow-hidden p-4 md:p-8">
               <img
-                src="/images/mapa-zlota-raczka.png"
-                alt="Mapa obszaru działania Złota Rączka Warszawa - hydraulik i elektryk obsługujący wszystkie dzielnice: Mokotów, Ursynów, Wilanów, Wola, Ochota, Śródmieście, Praga Północ, Praga Południe, Bielany, Bemowo, Żoliborz, Targówek, Białołęka, Rembertów, Wawer, Wesoła oraz okolice Warszawy"
+                src="/images/mapa-dzielnic.png"
+                alt="Mapa obszaru działania Złota Rączka Warszawa - obsługujemy 15 dzielnic: Śródmieście, Mokotów, Ursynów, Wilanów, Wola, Ochota, Bemowo, Bielany, Żoliborz, Targówek, Praga Północ, Praga Południe, Białołęka, Ursus, Włochy oraz okolice Warszawy"
                 className="w-full h-full object-contain"
                 loading="lazy"
                 width={600}
