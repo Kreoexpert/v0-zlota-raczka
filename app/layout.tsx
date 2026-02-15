@@ -53,19 +53,68 @@ export const metadata: Metadata = {
     "malowanie ścian Warszawa",
     "szpachlowanie Warszawa",
     "usługi remontowe Warszawa",
-    // Dzielnice - lokalne SEO
-    "hydraulik Mokotów",
-    "hydraulik Ursynów",
-    "hydraulik Wola",
-    "hydraulik Ochota",
+    // Dzielnice - lokalne SEO (15 dzielnic)
+    // Śródmieście
     "hydraulik Śródmieście",
-    "hydraulik Praga",
-    "hydraulik Bielany",
-    "hydraulik Bemowo",
+    "elektryk Śródmieście",
+    "złota rączka Śródmieście",
+    // Mokotów
+    "hydraulik Mokotów",
     "elektryk Mokotów",
-    "elektryk Ursynów",
     "złota rączka Mokotów",
+    "fachowiec Mokotów",
+    // Ursynów
+    "hydraulik Ursynów",
+    "elektryk Ursynów",
     "złota rączka Ursynów",
+    "fachowiec Ursynów",
+    // Wilanów
+    "hydraulik Wilanów",
+    "elektryk Wilanów",
+    "złota rączka Wilanów",
+    // Wola
+    "hydraulik Wola",
+    "elektryk Wola",
+    "złota rączka Wola",
+    // Ochota
+    "hydraulik Ochota",
+    "elektryk Ochota",
+    "złota rączka Ochota",
+    // Bemowo
+    "hydraulik Bemowo",
+    "elektryk Bemowo",
+    "złota rączka Bemowo",
+    // Bielany
+    "hydraulik Bielany",
+    "elektryk Bielany",
+    "złota rączka Bielany",
+    // Żoliborz
+    "hydraulik Żoliborz",
+    "elektryk Żoliborz",
+    "złota rączka Żoliborz",
+    // Targówek
+    "hydraulik Targówek",
+    "elektryk Targówek",
+    "złota rączka Targówek",
+    // Praga-Północ
+    "hydraulik Praga-Północ",
+    "elektryk Praga-Północ",
+    "złota rączka Praga",
+    // Praga-Południe
+    "hydraulik Praga-Południe",
+    "elektryk Praga-Południe",
+    // Białołęka
+    "hydraulik Białołęka",
+    "elektryk Białołęka",
+    "złota rączka Białołęka",
+    // Ursus
+    "hydraulik Ursus",
+    "elektryk Ursus",
+    "złota rączka Ursus",
+    // Włochy
+    "hydraulik Włochy",
+    "elektryk Włochy",
+    "złota rączka Włochy",
     // Long-tail
     "tani hydraulik Warszawa",
     "dobry hydraulik Warszawa",

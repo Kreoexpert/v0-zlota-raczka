@@ -24,7 +24,11 @@ export function DistrictsTicker() {
   const tickerContent = districts.map((d) => d).join(" \u00A0\u2022\u00A0 ")
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[60] bg-primary text-primary-foreground overflow-hidden">
+    <div className="fixed top-0 left-0 right-0 z-[60] bg-primary text-primary-foreground overflow-hidden" role="region" aria-label="Obsługiwane dzielnice Warszawy">
+      {/* SEO: statyczny tekst dla crawlerów */}
+      <p className="sr-only">
+        Złota Rączka - hydraulik i elektryk obsługujący dzielnice Warszawy: Śródmieście, Mokotów, Ursynów, Wilanów, Wola, Ochota, Bemowo, Bielany, Żoliborz, Targówek, Praga-Północ, Praga-Południe, Białołęka, Ursus, Włochy.
+      </p>
       <div className="flex items-center h-8">
         <div className="flex animate-ticker whitespace-nowrap">
           {/* Duplicate content twice for seamless loop */}

@@ -63,15 +63,32 @@ export function ServiceAreaSection() {
                   <span
                     key={district}
                     role="listitem"
+                    itemScope
+                    itemType="https://schema.org/AdministrativeArea"
                     className="px-3 py-1.5 rounded-full bg-secondary border border-border text-sm text-muted-foreground hover:border-primary/50 hover:text-foreground transition-colors"
                   >
-                    {district}
+                    <span itemProp="name">{district}</span>
                   </span>
                 ))}
               </div>
             </div>
 
           </div>
+        </div>
+
+        {/* SEO-friendly lokalne opisy per dzielnica */}
+        <div className="mt-12 pt-8 border-t border-border">
+          <h3 className="text-lg font-semibold text-foreground mb-4">
+            Usługi techniczne w dzielnicach Warszawy
+          </h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Hydraulik i elektryk na Mokotowie, Ursynowie i Wilanowie - szybki dojazd i profesjonalna obsługa.
+            Złota rączka na Woli, Ochocie i Bemowie - montaż mebli, naprawy domowe, drobne remonty.
+            Usługi techniczne na Bielanach, Żoliborzu i w Śródmieściu - od wymiany kranu po montaż oświetlenia.
+            Fachowiec na Targówku, Pradze-Północ i Pradze-Południe - hydraulika, elektryka, prace wykończeniowe.
+            Naprawy domowe na Białołęce, w Ursusie i we Włochach - szybko, tanio i solidnie.
+            Obsługujemy wszystkie 15 dzielnic Warszawy. Zadzwoń i umów wizytę: +48 453 633 382.
+          </p>
         </div>
       </div>
     </section>

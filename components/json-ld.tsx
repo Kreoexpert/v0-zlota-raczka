@@ -60,9 +60,6 @@ export function JsonLd() {
       { "@type": "AdministrativeArea", name: "Żoliborz" },
       { "@type": "AdministrativeArea", name: "Targówek" },
       { "@type": "AdministrativeArea", name: "Białołęka" },
-      { "@type": "AdministrativeArea", name: "Rembertów" },
-      { "@type": "AdministrativeArea", name: "Wawer" },
-      { "@type": "AdministrativeArea", name: "Wesoła" },
       { "@type": "AdministrativeArea", name: "Ursus" },
       { "@type": "AdministrativeArea", name: "Włochy" },
       { "@type": "City", name: "Piaseczno" },
@@ -510,7 +507,7 @@ export function JsonLd() {
         name: "W jakich dzielnicach Warszawy działacie?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Działamy na terenie całej Warszawy oraz okolic w promieniu 30 km. Obsługujemy wszystkie dzielnice: Mokotów, Ursynów, Wilanów, Wola, Ochota, Śródmieście, Praga Północ, Praga Południe, Bielany, Bemowo, Żoliborz, Targówek, Białołęka, Rembertów, Wawer, Wesoła, Ursus, Włochy. Dojeżdżamy też do Piaseczna, Pruszkowa, Legionowa, Marek i Ząbek.",
+          text: "Działamy na terenie Warszawy oraz okolic w promieniu 30 km. Obsługujemy dzielnice: Śródmieście, Mokotów, Ursynów, Wilanów, Wola, Ochota, Bemowo, Bielany, Żoliborz, Targówek, Praga-Północ, Praga-Południe, Białołęka, Ursus, Włochy. Dojeżdżamy też do Piaseczna, Pruszkowa, Legionowa, Marek i Ząbek.",
         },
       },
       {
