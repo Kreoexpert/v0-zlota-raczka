@@ -149,8 +149,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
   verification: {
-    // google: "YOUR-GOOGLE-SITE-VERIFICATION-CODE", // Dodaj po weryfikacji w Google Search Console
-    // yandex: "YOUR-YANDEX-VERIFICATION-CODE",
+    google: "G1jWhW3XRQrKFUprLG2r38VrC6XKSlAruaxu6iJ4JFU",
   },
   category: "business",
   classification: "Usługi techniczne, Hydraulik, Elektryk, Złota rączka, Naprawy domowe",
