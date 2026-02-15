@@ -34,7 +34,7 @@ export default async function OpiniePage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen pt-24">
+      <main className="min-h-screen pt-32">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/5 via-background to-primary/10 py-16">
           <div className="container mx-auto px-4">

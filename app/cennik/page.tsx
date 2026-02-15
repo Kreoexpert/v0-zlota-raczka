@@ -258,7 +258,7 @@ export default function CennikPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-background pt-24 pb-16">
+      <main className="min-h-screen bg-background pt-32 pb-16">
         <div className="container px-4 md:px-6 max-w-5xl mx-auto">
           {/* Header */}
           <div className="text-center mb-12">

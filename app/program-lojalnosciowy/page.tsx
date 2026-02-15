@@ -83,7 +83,7 @@ export default async function ProgramLojalnosciowyPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen pt-24">
+      <main className="min-h-screen pt-32">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-yellow-50 via-background to-primary/5 py-16">
           <div className="container mx-auto px-4">

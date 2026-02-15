@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main className="min-h-screen pt-24">
+      <main className="min-h-screen pt-32">
         {/* Breadcrumb */}
         <div className="bg-muted/30 py-4 border-b">
           <div className="container mx-auto px-4">

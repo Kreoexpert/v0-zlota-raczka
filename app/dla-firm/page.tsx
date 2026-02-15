@@ -179,7 +179,7 @@ export default function DlaFirmPage() {
     return (
       <>
         <Header />
-        <main className="min-h-screen bg-background pt-24 pb-16 flex items-center justify-center px-4">
+        <main className="min-h-screen bg-background pt-32 pb-16 flex items-center justify-center px-4">
           <Card className="max-w-lg w-full text-center border-green-500/30 bg-green-500/5">
             <CardContent className="pt-10 pb-10">
               <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6 animate-in zoom-in duration-300">
@@ -231,7 +231,7 @@ export default function DlaFirmPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-background pt-24 pb-16">
+      <main className="min-h-screen bg-background pt-32 pb-16">
         {/* Hero */}
         <section className="container px-4 md:px-6 max-w-5xl mx-auto mb-16">
           <div className="text-center max-w-3xl mx-auto">

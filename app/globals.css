@@ -195,3 +195,21 @@ body {
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
   background: oklch(0.75 0.15 65);
 }
+
+/* Marquee animation for district info bar */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-scroll {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-scroll:hover {
+  animation-play-state: paused;
+}

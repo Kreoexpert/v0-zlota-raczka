@@ -6,7 +6,7 @@ export function HeroSection() {
   return (
     <section
       id="start"
-      className="relative pt-24 md:pt-32 pb-16 md:pb-24 overflow-hidden"
+      className="relative pt-32 md:pt-40 pb-16 md:pb-24 overflow-hidden"
       aria-label="Strona główna - Złota Rączka Warszawa"
       itemScope
       itemType="https://schema.org/LocalBusiness"
