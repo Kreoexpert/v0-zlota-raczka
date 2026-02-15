@@ -125,10 +125,11 @@
   }
 }
 
-/* Desktop 90% zoom */
+/* Desktop 90% scale - centered with transform-origin to avoid left-shift */
 @media (min-width: 1024px) {
   body {
-    zoom: 0.9;
+    transform: scale(0.9);
+    transform-origin: top center;
   }
 }
 
