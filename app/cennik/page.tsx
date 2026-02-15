@@ -9,7 +9,26 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Cennik usług | Złota Rączka Warszawa",
-  description: "Sprawdź cennik usług Złota Rączka w Warszawie. Elektryka, hydraulika, montaż mebli, drobne remonty. Przejrzyste ceny bez ukrytych kosztów.",
+  description: "Sprawdź cennik usług Złotej Rączki w Warszawie. Hydraulik, elektryk, montaż mebli IKEA, drobne remonty, malowanie, podłogi. Przejrzyste ceny bez ukrytych kosztów. Darmowa wycena.",
+  keywords: [
+    "cennik hydraulik Warszawa",
+    "cennik elektryk Warszawa",
+    "cennik złota rączka Warszawa",
+    "ile kosztuje hydraulik Warszawa",
+    "cena montaż mebli IKEA Warszawa",
+    "cennik malowanie ścian Warszawa",
+    "cennik usług remontowych Warszawa",
+    "ile kosztuje elektryk Warszawa",
+  ],
+  alternates: {
+    canonical: "https://zlota-raczka.eu/cennik",
+  },
+  openGraph: {
+    title: "Cennik usług | Złota Rączka Warszawa",
+    description: "Przejrzyste ceny usług technicznych. Hydraulik, elektryk, montaż mebli, remonty. Bez ukrytych kosztów.",
+    url: "https://zlota-raczka.eu/cennik",
+    type: "website",
+  },
 }
 
 const services = [

@@ -17,9 +17,18 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 
 export const metadata = {
-  title: 'Program Lojalnosciowy | Zlota Raczka',
+  title: 'Program Lojalnościowy | Złota Rączka Warszawa',
   description:
-    'Dolacz do programu lojalnosciowego Zlotej Raczki. Zbieraj punkty za kazde zlecenie i wymieniaj je na atrakcyjne rabaty.',
+    'Dołącz do programu lojalnościowego Złotej Rączki Warszawa. Zbieraj punkty za każde zlecenie i wymieniaj je na atrakcyjne rabaty. Hydraulik, elektryk, złota rączka z bonusami.',
+  alternates: {
+    canonical: 'https://zlota-raczka.eu/program-lojalnosciowy',
+  },
+  openGraph: {
+    title: 'Program Lojalnościowy | Złota Rączka Warszawa',
+    description: 'Zbieraj punkty za zlecenia i wymieniaj na rabaty. Program lojalnościowy Złotej Rączki Warszawa.',
+    url: 'https://zlota-raczka.eu/program-lojalnosciowy',
+    type: 'website',
+  },
 }
 
 const tiers = [

@@ -9,9 +9,18 @@ import { Footer } from '@/components/footer'
 import { CategoryFilter } from '@/components/category-filter'
 
 export const metadata = {
-  title: 'Poradnik | Zlota Raczka - Porady i wskazowki',
+  title: 'Poradnik | Złota Rączka Warszawa - Porady i wskazówki',
   description:
-    'Praktyczne porady dotyczace napraw domowych, konserwacji i remontow. Dowiedz sie jak samodzielnie wykonac drobne naprawy.',
+    'Praktyczne porady dotyczące napraw domowych, konserwacji i remontów. Dowiedz się jak samodzielnie wykonać drobne naprawy hydrauliczne, elektryczne i remontowe. Blog Złotej Rączki Warszawa.',
+  alternates: {
+    canonical: 'https://zlota-raczka.eu/poradnik',
+  },
+  openGraph: {
+    title: 'Poradnik | Złota Rączka Warszawa',
+    description: 'Praktyczne porady dotyczące napraw domowych, hydrauliki, elektryki i remontów od fachowców Złotej Rączki.',
+    url: 'https://zlota-raczka.eu/poradnik',
+    type: 'website',
+  },
 }
 
 interface PageProps {

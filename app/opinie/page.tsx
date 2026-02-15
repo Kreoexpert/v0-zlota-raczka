@@ -7,9 +7,18 @@ import { Footer } from '@/components/footer'
 import { ReviewForm } from '@/components/review-form'
 
 export const metadata = {
-  title: 'Opinie klientow | Zlota Raczka',
+  title: 'Opinie klientów | Złota Rączka Warszawa',
   description:
-    'Zobacz co mowia o nas nasi klienci. Przeczytaj opinie i recenzje uslug Zlotej Raczki.',
+    'Zobacz co mówią o nas nasi klienci. Przeczytaj opinie i recenzje usług Złotej Rączki Warszawa. Hydraulik, elektryk, złota rączka - ponad 127 pozytywnych opinii. Ocena 4.9/5.',
+  alternates: {
+    canonical: 'https://zlota-raczka.eu/opinie',
+  },
+  openGraph: {
+    title: 'Opinie klientów | Złota Rączka Warszawa',
+    description: 'Przeczytaj opinie naszych klientów. Ocena 4.9/5, ponad 127 pozytywnych recenzji. Hydraulik, elektryk, złota rączka Warszawa.',
+    url: 'https://zlota-raczka.eu/opinie',
+    type: 'website',
+  },
 }
 
 export default async function OpiniePage() {

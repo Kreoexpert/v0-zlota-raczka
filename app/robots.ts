@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/", "/admin/"],
+        disallow: ["/api/", "/_next/", "/admin/", "/auth/", "/strefa-klienta/"],
       },
       {
         userAgent: "Googlebot",
@@ -16,6 +16,18 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "Bingbot",
+        allow: "/",
+      },
+      {
+        userAgent: "Slurp",
+        allow: "/",
+      },
+      {
+        userAgent: "DuckDuckBot",
+        allow: "/",
+      },
+      {
+        userAgent: "Yandex",
         allow: "/",
       },
     ],
