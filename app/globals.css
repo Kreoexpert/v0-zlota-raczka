@@ -132,22 +132,15 @@
   }
 }
 
-/* Prevent any horizontal overflow from sections */
-main,
-section {
-  max-width: 100%;
-}
-
 /* Smooth scroll */
 html {
   scroll-behavior: smooth;
 }
 
-/* Prevent horizontal scroll on mobile */
+/* Prevent horizontal scroll */
 html,
 body {
   overflow-x: hidden;
-  max-width: 100vw;
 }
 
 /* Custom scrollbar styling to match site theme */
