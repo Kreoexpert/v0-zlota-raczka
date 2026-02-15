@@ -1,3 +1,4 @@
+import { DistrictsTicker } from "@/components/districts-ticker"
 import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
 import { ServicesSection } from "@/components/services-section"
@@ -20,7 +21,8 @@ export default function HomePage() {
   return (
     <>
       <JsonLd />
-      <Header />
+      <DistrictsTicker />
+      <Header hasTickerBar />
       <main className="min-h-screen bg-background">
         <HeroSection />
         <ServicesSection />
