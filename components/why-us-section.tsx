@@ -27,7 +27,7 @@ const reasons = [
 
 export function WhyUsSection() {
   return (
-    <section id="dlaczego-my" className="py-16 md:py-24">
+    <section id="dlaczego-my" className="py-16 md:py-24 overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Content */}

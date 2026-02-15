@@ -132,6 +132,12 @@
   }
 }
 
+/* Prevent any horizontal overflow from sections */
+main,
+section {
+  max-width: 100%;
+}
+
 /* Smooth scroll */
 html {
   scroll-behavior: smooth;
