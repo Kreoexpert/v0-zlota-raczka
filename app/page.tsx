@@ -5,6 +5,7 @@ import { ServicesSection } from "@/components/services-section"
 import { BathroomRenovationSection } from "@/components/bathroom-renovation-section"
 import { InfraredHeatingSection } from "@/components/infrared-heating-section"
 import { WhyUsSection } from "@/components/why-us-section"
+import { CompareSection } from "@/components/compare-section"
 import { HowWeWorkSection } from "@/components/how-we-work-section"
 import { ServiceAreaSection } from "@/components/service-area-section"
 import { FaqSection } from "@/components/faq-section"
@@ -29,6 +30,7 @@ export default function HomePage() {
         <BathroomRenovationSection />
         <InfraredHeatingSection />
         <WhyUsSection />
+        <CompareSection />
         <HowWeWorkSection />
         <ServiceAreaSection />
         <FaqSection />
