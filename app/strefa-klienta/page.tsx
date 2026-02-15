@@ -3,8 +3,12 @@ import { redirect } from 'next/navigation'
 import { ClientDashboard } from '@/components/client-dashboard'
 
 export const metadata = {
-  title: 'Strefa Klienta | Zlota Raczka',
-  description: 'Zarzadzaj swoimi zleceniami i punktami lojalnosciowymi',
+  title: 'Strefa Klienta | Złota Rączka Warszawa',
+  description: 'Zarządzaj swoimi zleceniami i punktami lojalnościowymi w Złotej Rączce Warszawa.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 }
 
 export default async function StrefaKlientaPage() {
