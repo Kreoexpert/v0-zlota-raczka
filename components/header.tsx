@@ -6,7 +6,7 @@ import Image from "next/image"
 import { Phone, Menu, X, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-export function Header() {
+export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const navLinks = [
@@ -20,7 +20,7 @@ export function Header() {
   ]
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    <header className={`fixed left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border ${hasTickerBar ? "top-8" : "top-0"}`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20 md:h-24">
           <button
