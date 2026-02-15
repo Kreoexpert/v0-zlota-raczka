@@ -19,9 +19,6 @@ const districts = [
   "Targ\u00F3wek",
   "Praga-P\u00F3\u0142noc",
   "Praga-Po\u0142udnie",
-  "Rembertów",
-  "Wawer",
-  "Weso\u0142a",
   "Bia\u0142o\u0142\u0119ka",
   "Ursus",
   "W\u0142ochy",
@@ -49,7 +46,7 @@ export function Header() {
         <div className="flex items-center h-8 md:h-9">
           <div className="flex-shrink-0 flex items-center gap-1.5 px-3 md:px-4 bg-primary-foreground/10 h-full">
             <MapPin className="w-3.5 h-3.5" />
-            <span className="text-xs font-semibold tracking-wide uppercase whitespace-nowrap">Obs\u0142ugujemy</span>
+            <span className="text-xs font-semibold tracking-wide uppercase whitespace-nowrap">{"Obs\u0142ugujemy"}</span>
           </div>
           <div className="relative flex-1 overflow-hidden">
             <div className="marquee-scroll flex items-center h-full">
