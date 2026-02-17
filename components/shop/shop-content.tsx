@@ -16,6 +16,7 @@ interface Category {
   name: string
   slug: string
   description: string | null
+  image_url?: string | null
 }
 
 interface ShopContentProps {
@@ -92,12 +93,21 @@ export function ShopContent({ categories, products }: ShopContentProps) {
   return (
     <>
       <Toaster position="bottom-right" richColors />
-      <section className="container mx-auto px-4 py-8 md:py-12">
-        {/* Filters & Search */}
-        <div className="flex flex-col gap-4 mb-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <SearchBar value={searchQuery} onChange={setSearchQuery} />
-            <SortSelect value={sortBy} onChange={setSortBy} />
+      {/* Categories Section */}
+      <section className="border-b border-border bg-card/50">
+        <div className="container mx-auto px-4 py-6 md:py-8">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider">
+              Kategorie produktow
+            </h2>
+            {activeCategory && (
+              <button
+                onClick={() => setActiveCategory(null)}
+                className="text-xs text-primary hover:text-primary/80 font-medium transition-colors"
+              >
+                Wyczysc filtr
+              </button>
+            )}
           </div>
           <CategoryFilter
             categories={categories}
@@ -105,20 +115,26 @@ export function ShopContent({ categories, products }: ShopContentProps) {
             onCategoryChange={setActiveCategory}
           />
         </div>
+      </section>
 
-        {/* Results count */}
-        <div className="mb-6">
-          <p className="text-sm text-muted-foreground">
-            {filteredProducts.length === 0
-              ? "Brak produktow spelniajacych kryteria"
-              : `Znaleziono ${filteredProducts.length} ${
-                  filteredProducts.length === 1
-                    ? "produkt"
-                    : filteredProducts.length < 5
-                    ? "produkty"
-                    : "produktow"
-                }`}
-          </p>
+      <section className="container mx-auto px-4 py-8 md:py-12">
+        {/* Search & Sort Bar */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-border">
+          <SearchBar value={searchQuery} onChange={setSearchQuery} />
+          <div className="flex items-center gap-4">
+            <p className="text-sm text-muted-foreground whitespace-nowrap">
+              {filteredProducts.length === 0
+                ? "Brak produktow"
+                : `${filteredProducts.length} ${
+                    filteredProducts.length === 1
+                      ? "produkt"
+                      : filteredProducts.length < 5
+                      ? "produkty"
+                      : "produktow"
+                  }`}
+            </p>
+            <SortSelect value={sortBy} onChange={setSortBy} />
+          </div>
         </div>
 
         {/* Product Grid */}
