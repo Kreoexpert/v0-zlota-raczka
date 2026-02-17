@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { createBrowserClient } from "@supabase/ssr"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -11,9 +11,11 @@ import { Badge } from "@/components/ui/badge"
 import { Textarea } from "@/components/ui/textarea"
 import { Switch } from "@/components/ui/switch"
 import {
-  Lock, LogOut, Plus, Trash2, Edit, Save, X, Package, Tag, ShoppingCart, ArrowLeft, Home, Loader2,
+  Lock, LogOut, Plus, Trash2, Edit, Save, X, Package, Tag, ShoppingCart,
+  ArrowLeft, Home, Loader2, Upload, ImageIcon, GripVertical,
 } from "lucide-react"
 import Link from "next/link"
+import Image from "next/image"
 
 const ADMIN_PASSWORD = "1.Kuba1212"
 
@@ -36,6 +38,7 @@ interface Product {
   price: number
   original_price: number | null
   specifications: Record<string, string>
+  images: string[]
   is_available: boolean
   is_featured: boolean
   brand: string
@@ -65,6 +68,11 @@ interface Order {
   created_at: string
 }
 
+interface SpecRow {
+  key: string
+  value: string
+}
+
 function generateSlug(text: string): string {
   return text
     .toLowerCase()
@@ -80,6 +88,21 @@ function generateSlug(text: string): string {
     .replace(/[żź]/g, "z")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
+}
+
+function specsToRows(specs: Record<string, string> | null): SpecRow[] {
+  if (!specs || Object.keys(specs).length === 0) return [{ key: "", value: "" }]
+  return Object.entries(specs).map(([key, value]) => ({ key, value }))
+}
+
+function rowsToSpecs(rows: SpecRow[]): Record<string, string> {
+  const specs: Record<string, string> = {}
+  for (const row of rows) {
+    const k = row.key.trim()
+    const v = row.value.trim()
+    if (k && v) specs[k] = v
+  }
+  return specs
 }
 
 export default function AdminShopPage() {
@@ -107,9 +130,12 @@ export default function AdminShopPage() {
     power: "",
     is_available: true,
     is_featured: false,
-    specifications: "" as string,
   })
+  const [specRows, setSpecRows] = useState<SpecRow[]>([{ key: "", value: "" }])
+  const [productImages, setProductImages] = useState<string[]>([])
+  const [uploadingImage, setUploadingImage] = useState(false)
   const [savingProduct, setSavingProduct] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   // Category form
   const [editingCategory, setEditingCategory] = useState<Partial<Category> | null>(null)
@@ -153,14 +179,73 @@ export default function AdminShopPage() {
     if (isAuthenticated) fetchData()
   }, [isAuthenticated, fetchData])
 
-  // Product CRUD
+  // ========== IMAGE UPLOAD ==========
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files
+    if (!files || files.length === 0) return
+
+    setUploadingImage(true)
+    const newUrls: string[] = []
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i]
+      const formData = new FormData()
+      formData.append("file", file)
+      formData.append("folder", "shop")
+
+      try {
+        const res = await fetch("/api/upload", { method: "POST", body: formData })
+        const data = await res.json()
+        if (data.url) newUrls.push(data.url)
+      } catch (err) {
+        console.error("Upload error:", err)
+      }
+    }
+
+    setProductImages((prev) => [...prev, ...newUrls])
+    setUploadingImage(false)
+    if (fileInputRef.current) fileInputRef.current.value = ""
+  }
+
+  const removeImage = async (url: string) => {
+    try {
+      await fetch("/api/upload", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url }),
+      })
+    } catch (err) {
+      console.error("Delete error:", err)
+    }
+    setProductImages((prev) => prev.filter((u) => u !== url))
+  }
+
+  // ========== SPEC ROWS ==========
+  const addSpecRow = () => {
+    setSpecRows((prev) => [...prev, { key: "", value: "" }])
+  }
+
+  const updateSpecRow = (index: number, field: "key" | "value", val: string) => {
+    setSpecRows((prev) => prev.map((r, i) => (i === index ? { ...r, [field]: val } : r)))
+  }
+
+  const removeSpecRow = (index: number) => {
+    setSpecRows((prev) => {
+      if (prev.length <= 1) return [{ key: "", value: "" }]
+      return prev.filter((_, i) => i !== index)
+    })
+  }
+
+  // ========== PRODUCT CRUD ==========
   const resetProductForm = () => {
     setEditingProduct(null)
     setProductForm({
       name: "", slug: "", category_id: "", description: "", full_description: "",
       price: "", original_price: "", model: "", voltage: "", power: "",
-      is_available: true, is_featured: false, specifications: "",
+      is_available: true, is_featured: false,
     })
+    setSpecRows([{ key: "", value: "" }])
+    setProductImages([])
   }
 
   const editProduct = (product: Product) => {
@@ -178,20 +263,14 @@ export default function AdminShopPage() {
       power: product.power || "",
       is_available: product.is_available,
       is_featured: product.is_featured,
-      specifications: product.specifications ? JSON.stringify(product.specifications, null, 2) : "",
     })
+    setSpecRows(specsToRows(product.specifications))
+    setProductImages(product.images || [])
   }
 
   const saveProduct = async (e: React.FormEvent) => {
     e.preventDefault()
     setSavingProduct(true)
-
-    let specs = {}
-    try {
-      specs = productForm.specifications ? JSON.parse(productForm.specifications) : {}
-    } catch {
-      specs = {}
-    }
 
     const payload = {
       name: productForm.name,
@@ -206,7 +285,8 @@ export default function AdminShopPage() {
       power: productForm.power || null,
       is_available: productForm.is_available,
       is_featured: productForm.is_featured,
-      specifications: specs,
+      specifications: rowsToSpecs(specRows),
+      images: productImages,
       brand: "Worcraft",
     }
 
@@ -232,7 +312,7 @@ export default function AdminShopPage() {
     await fetchData()
   }
 
-  // Category CRUD
+  // ========== CATEGORY CRUD ==========
   const resetCategoryForm = () => {
     setEditingCategory(null)
     setCategoryForm({ name: "", slug: "", description: "", sort_order: "0" })
@@ -276,13 +356,13 @@ export default function AdminShopPage() {
     await fetchData()
   }
 
-  // Order status update
+  // ========== ORDER STATUS ==========
   const updateOrderStatus = async (id: string, status: string) => {
     await supabase.from("shop_orders").update({ status, updated_at: new Date().toISOString() }).eq("id", id)
     await fetchData()
   }
 
-  // Login screen
+  // ========== LOGIN SCREEN ==========
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
@@ -356,145 +436,251 @@ export default function AdminShopPage() {
               </TabsTrigger>
             </TabsList>
 
-            {/* PRODUCTS TAB */}
+            {/* ==================== PRODUCTS TAB ==================== */}
             <TabsContent value="products">
               <Card className="bg-card mb-6">
                 <CardHeader>
                   <CardTitle className="text-foreground text-base">
-                    {editingProduct ? "Edytuj produkt" : "Dodaj produkt"}
+                    {editingProduct ? "Edytuj produkt" : "Dodaj nowy produkt"}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <form onSubmit={saveProduct} className="grid sm:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <Label className="text-muted-foreground text-xs">Nazwa *</Label>
-                      <Input
-                        required
-                        value={productForm.name}
-                        onChange={(e) => setProductForm({ ...productForm, name: e.target.value, slug: generateSlug(e.target.value) })}
-                        className="bg-input text-foreground"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <Label className="text-muted-foreground text-xs">Slug</Label>
-                      <Input
-                        value={productForm.slug}
-                        onChange={(e) => setProductForm({ ...productForm, slug: e.target.value })}
-                        className="bg-input text-foreground"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <Label className="text-muted-foreground text-xs">Kategoria</Label>
-                      <select
-                        value={productForm.category_id}
-                        onChange={(e) => setProductForm({ ...productForm, category_id: e.target.value })}
-                        className="px-3 py-2 bg-input border border-border rounded-md text-sm text-foreground"
-                      >
-                        <option value="">-- Brak --</option>
-                        {categories.map((c) => (
-                          <option key={c.id} value={c.id}>{c.name}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <Label className="text-muted-foreground text-xs">Model</Label>
-                      <Input
-                        value={productForm.model}
-                        onChange={(e) => setProductForm({ ...productForm, model: e.target.value })}
-                        className="bg-input text-foreground"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <Label className="text-muted-foreground text-xs">Cena (PLN) *</Label>
-                      <Input
-                        required
-                        type="number"
-                        step="0.01"
-                        value={productForm.price}
-                        onChange={(e) => setProductForm({ ...productForm, price: e.target.value })}
-                        className="bg-input text-foreground"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <Label className="text-muted-foreground text-xs">Cena przed przecena</Label>
-                      <Input
-                        type="number"
-                        step="0.01"
-                        value={productForm.original_price}
-                        onChange={(e) => setProductForm({ ...productForm, original_price: e.target.value })}
-                        className="bg-input text-foreground"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <Label className="text-muted-foreground text-xs">Napiecie</Label>
-                      <Input
-                        value={productForm.voltage}
-                        onChange={(e) => setProductForm({ ...productForm, voltage: e.target.value })}
-                        className="bg-input text-foreground"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <Label className="text-muted-foreground text-xs">Moc</Label>
-                      <Input
-                        value={productForm.power}
-                        onChange={(e) => setProductForm({ ...productForm, power: e.target.value })}
-                        className="bg-input text-foreground"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5 sm:col-span-2">
-                      <Label className="text-muted-foreground text-xs">Krotki opis</Label>
-                      <Textarea
-                        value={productForm.description}
-                        onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-                        rows={2}
-                        className="bg-input text-foreground"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5 sm:col-span-2">
-                      <Label className="text-muted-foreground text-xs">Pelny opis</Label>
-                      <Textarea
-                        value={productForm.full_description}
-                        onChange={(e) => setProductForm({ ...productForm, full_description: e.target.value })}
-                        rows={3}
-                        className="bg-input text-foreground"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5 sm:col-span-2">
-                      <Label className="text-muted-foreground text-xs">{'Specyfikacja (JSON: {"klucz": "wartosc"})'}</Label>
-                      <Textarea
-                        value={productForm.specifications}
-                        onChange={(e) => setProductForm({ ...productForm, specifications: e.target.value })}
-                        rows={4}
-                        className="bg-input text-foreground font-mono text-xs"
-                      />
-                    </div>
-                    <div className="flex items-center gap-6 sm:col-span-2">
-                      <div className="flex items-center gap-2">
-                        <Switch
-                          checked={productForm.is_available}
-                          onCheckedChange={(v) => setProductForm({ ...productForm, is_available: v })}
+                  <form onSubmit={saveProduct} className="flex flex-col gap-6">
+                    {/* Basic info */}
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Nazwa *</Label>
+                        <Input
+                          required
+                          value={productForm.name}
+                          onChange={(e) => setProductForm({ ...productForm, name: e.target.value, slug: generateSlug(e.target.value) })}
+                          className="bg-input text-foreground"
+                          placeholder="np. Worcraft CID-S20Li Wkretarka udarowa"
                         />
-                        <Label className="text-sm text-foreground">Dostepny</Label>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Switch
-                          checked={productForm.is_featured}
-                          onCheckedChange={(v) => setProductForm({ ...productForm, is_featured: v })}
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Slug (adres URL)</Label>
+                        <Input
+                          value={productForm.slug}
+                          onChange={(e) => setProductForm({ ...productForm, slug: e.target.value })}
+                          className="bg-input text-foreground"
                         />
-                        <Label className="text-sm text-foreground">Polecany</Label>
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Kategoria</Label>
+                        <select
+                          value={productForm.category_id}
+                          onChange={(e) => setProductForm({ ...productForm, category_id: e.target.value })}
+                          className="px-3 py-2 bg-input border border-border rounded-md text-sm text-foreground"
+                        >
+                          <option value="">-- Brak --</option>
+                          {categories.map((c) => (
+                            <option key={c.id} value={c.id}>{c.name}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Model</Label>
+                        <Input
+                          value={productForm.model}
+                          onChange={(e) => setProductForm({ ...productForm, model: e.target.value })}
+                          className="bg-input text-foreground"
+                          placeholder="np. CID-S20Li"
+                        />
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Cena (PLN) *</Label>
+                        <Input
+                          required
+                          type="number"
+                          step="0.01"
+                          value={productForm.price}
+                          onChange={(e) => setProductForm({ ...productForm, price: e.target.value })}
+                          className="bg-input text-foreground"
+                        />
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Cena przed przecena</Label>
+                        <Input
+                          type="number"
+                          step="0.01"
+                          value={productForm.original_price}
+                          onChange={(e) => setProductForm({ ...productForm, original_price: e.target.value })}
+                          className="bg-input text-foreground"
+                        />
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Napiecie</Label>
+                        <Input
+                          value={productForm.voltage}
+                          onChange={(e) => setProductForm({ ...productForm, voltage: e.target.value })}
+                          className="bg-input text-foreground"
+                          placeholder="np. 20V"
+                        />
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Moc</Label>
+                        <Input
+                          value={productForm.power}
+                          onChange={(e) => setProductForm({ ...productForm, power: e.target.value })}
+                          className="bg-input text-foreground"
+                          placeholder="np. 160Nm"
+                        />
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 sm:col-span-2">
-                      <Button type="submit" disabled={savingProduct} className="gap-2 bg-primary text-primary-foreground">
-                        {savingProduct ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                        {editingProduct ? "Zapisz zmiany" : "Dodaj produkt"}
-                      </Button>
-                      {editingProduct && (
-                        <Button type="button" variant="outline" onClick={resetProductForm} className="gap-2 bg-transparent">
-                          <X className="w-4 h-4" />
-                          Anuluj
-                        </Button>
+
+                    {/* Descriptions */}
+                    <div className="flex flex-col gap-4">
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Krotki opis</Label>
+                        <Textarea
+                          value={productForm.description}
+                          onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
+                          rows={2}
+                          className="bg-input text-foreground"
+                          placeholder="Krotki opis produktu widoczny na liscie"
+                        />
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Pelny opis</Label>
+                        <Textarea
+                          value={productForm.full_description}
+                          onChange={(e) => setProductForm({ ...productForm, full_description: e.target.value })}
+                          rows={4}
+                          className="bg-input text-foreground"
+                          placeholder="Szczegolowy opis produktu widoczny na stronie produktu"
+                        />
+                      </div>
+                    </div>
+
+                    {/* ========== IMAGES UPLOAD ========== */}
+                    <div className="flex flex-col gap-3">
+                      <Label className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">Zdjecia produktu</Label>
+
+                      {/* Uploaded images grid */}
+                      {productImages.length > 0 && (
+                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                          {productImages.map((url, idx) => (
+                            <div key={idx} className="relative group aspect-square rounded-lg overflow-hidden border border-border bg-muted/30">
+                              <Image
+                                src={url}
+                                alt={`Zdjecie ${idx + 1}`}
+                                fill
+                                className="object-cover"
+                              />
+                              {idx === 0 && (
+                                <span className="absolute top-1 left-1 bg-primary text-primary-foreground text-[10px] px-1.5 py-0.5 rounded font-semibold">
+                                  Glowne
+                                </span>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => removeImage(url)}
+                                className="absolute top-1 right-1 p-1 rounded-full bg-destructive/90 text-destructive-foreground opacity-0 group-hover:opacity-100 transition-opacity"
+                              >
+                                <X className="w-3 h-3" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
                       )}
+
+                      {/* Upload button */}
+                      <div
+                        onClick={() => fileInputRef.current?.click()}
+                        className="flex flex-col items-center justify-center gap-2 py-8 border-2 border-dashed border-border rounded-lg cursor-pointer hover:border-primary/50 hover:bg-muted/20 transition-colors"
+                      >
+                        {uploadingImage ? (
+                          <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                        ) : (
+                          <Upload className="w-6 h-6 text-muted-foreground" />
+                        )}
+                        <span className="text-sm text-muted-foreground">
+                          {uploadingImage ? "Przesylanie..." : "Kliknij aby dodac zdjecia"}
+                        </span>
+                        <span className="text-xs text-muted-foreground/60">
+                          JPG, PNG, WebP, GIF - maks. 5MB
+                        </span>
+                      </div>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/gif"
+                        multiple
+                        className="hidden"
+                        onChange={handleImageUpload}
+                      />
+                    </div>
+
+                    {/* ========== SPECIFICATIONS - KEY/VALUE ROWS ========== */}
+                    <div className="flex flex-col gap-3">
+                      <div className="flex items-center justify-between">
+                        <Label className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">Parametry / Specyfikacja</Label>
+                        <Button type="button" variant="outline" size="sm" onClick={addSpecRow} className="gap-1.5 bg-transparent text-xs h-7">
+                          <Plus className="w-3 h-3" />
+                          Dodaj parametr
+                        </Button>
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        {specRows.map((row, idx) => (
+                          <div key={idx} className="flex items-center gap-2">
+                            <GripVertical className="w-4 h-4 text-muted-foreground/40 shrink-0" />
+                            <Input
+                              value={row.key}
+                              onChange={(e) => updateSpecRow(idx, "key", e.target.value)}
+                              className="bg-input text-foreground flex-1"
+                              placeholder="Nazwa parametru (np. Waga)"
+                            />
+                            <Input
+                              value={row.value}
+                              onChange={(e) => updateSpecRow(idx, "value", e.target.value)}
+                              className="bg-input text-foreground flex-1"
+                              placeholder="Wartosc (np. 1.1 kg)"
+                            />
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => removeSpecRow(idx)}
+                              className="shrink-0 text-muted-foreground hover:text-destructive p-1 h-auto"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Switches + save */}
+                    <div className="flex flex-col gap-4 border-t border-border pt-4">
+                      <div className="flex items-center gap-6">
+                        <div className="flex items-center gap-2">
+                          <Switch
+                            checked={productForm.is_available}
+                            onCheckedChange={(v) => setProductForm({ ...productForm, is_available: v })}
+                          />
+                          <Label className="text-sm text-foreground">Dostepny</Label>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Switch
+                            checked={productForm.is_featured}
+                            onCheckedChange={(v) => setProductForm({ ...productForm, is_featured: v })}
+                          />
+                          <Label className="text-sm text-foreground">Polecany</Label>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Button type="submit" disabled={savingProduct} className="gap-2 bg-primary text-primary-foreground">
+                          {savingProduct ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                          {editingProduct ? "Zapisz zmiany" : "Dodaj produkt"}
+                        </Button>
+                        {editingProduct && (
+                          <Button type="button" variant="outline" onClick={resetProductForm} className="gap-2 bg-transparent">
+                            <X className="w-4 h-4" />
+                            Anuluj
+                          </Button>
+                        )}
+                      </div>
                     </div>
                   </form>
                 </CardContent>
@@ -504,6 +690,17 @@ export default function AdminShopPage() {
               <div className="flex flex-col gap-3">
                 {products.map((p) => (
                   <div key={p.id} className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg">
+                    {/* Thumbnail */}
+                    <div className="w-14 h-14 rounded-md overflow-hidden bg-muted/30 border border-border shrink-0 relative">
+                      {p.images && p.images.length > 0 ? (
+                        <Image src={p.images[0]} alt={p.name} fill className="object-cover" />
+                      ) : (
+                        <div className="flex items-center justify-center h-full">
+                          <ImageIcon className="w-5 h-5 text-muted-foreground/40" />
+                        </div>
+                      )}
+                    </div>
+
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-sm font-semibold text-foreground truncate">{p.name}</span>
@@ -512,6 +709,12 @@ export default function AdminShopPage() {
                       <div className="flex items-center gap-3 text-xs text-muted-foreground">
                         {p.model && <span>Model: {p.model}</span>}
                         <span>{p.price.toFixed(2)} zl</span>
+                        {p.images && p.images.length > 0 && (
+                          <span className="flex items-center gap-1">
+                            <ImageIcon className="w-3 h-3" />
+                            {p.images.length}
+                          </span>
+                        )}
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -531,7 +734,7 @@ export default function AdminShopPage() {
               </div>
             </TabsContent>
 
-            {/* CATEGORIES TAB */}
+            {/* ==================== CATEGORIES TAB ==================== */}
             <TabsContent value="categories">
               <Card className="bg-card mb-6">
                 <CardHeader>
@@ -615,7 +818,7 @@ export default function AdminShopPage() {
               </div>
             </TabsContent>
 
-            {/* ORDERS TAB */}
+            {/* ==================== ORDERS TAB ==================== */}
             <TabsContent value="orders">
               {orders.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-20 gap-4 text-muted-foreground">

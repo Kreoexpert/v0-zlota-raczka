@@ -1,4 +1,4 @@
-import { put } from '@vercel/blob'
+import { put, del } from '@vercel/blob'
 import { type NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
@@ -22,9 +22,10 @@ export async function POST(request: NextRequest) {
     }
 
     // Generuj unikalną nazwę pliku
+    const folder = (formData.get("folder") as string) || "blog"
     const timestamp = Date.now()
     const extension = file.name.split('.').pop()
-    const filename = `blog/${timestamp}-${Math.random().toString(36).substring(7)}.${extension}`
+    const filename = `${folder}/${timestamp}-${Math.random().toString(36).substring(7)}.${extension}`
 
     // Upload do Vercel Blob
     const blob = await put(filename, file, {
@@ -40,5 +41,21 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Upload error:', error)
     return NextResponse.json({ error: 'Błąd podczas przesyłania pliku' }, { status: 500 })
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  try {
+    const { url } = await request.json()
+
+    if (!url) {
+      return NextResponse.json({ error: "Brak URL" }, { status: 400 })
+    }
+
+    await del(url)
+    return NextResponse.json({ success: true })
+  } catch (error) {
+    console.error("Delete error:", error)
+    return NextResponse.json({ error: "Blad podczas usuwania" }, { status: 500 })
   }
 }
