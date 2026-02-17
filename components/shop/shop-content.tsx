@@ -1,0 +1,151 @@
+"use client"
+
+import { useState, useMemo } from "react"
+import { Package } from "lucide-react"
+import { ProductCard, type Product } from "./product-card"
+import { CategoryFilter } from "./category-filter"
+import { SearchBar } from "./search-bar"
+import { SortSelect, type SortOption } from "./sort-select"
+import { CompareBar } from "./compare-bar"
+import { useCart } from "./cart-provider"
+import { useCompare } from "./compare-provider"
+import { Toaster, toast } from "sonner"
+
+interface Category {
+  id: string
+  name: string
+  slug: string
+  description: string | null
+}
+
+interface ShopContentProps {
+  categories: Category[]
+  products: Product[]
+}
+
+export function ShopContent({ categories, products }: ShopContentProps) {
+  const [activeCategory, setActiveCategory] = useState<string | null>(null)
+  const [searchQuery, setSearchQuery] = useState("")
+  const [sortBy, setSortBy] = useState<SortOption>("newest")
+  const { addItem } = useCart()
+  const { toggleItem, isInCompare } = useCompare()
+
+  const filteredProducts = useMemo(() => {
+    let result = [...products]
+
+    // Filter by category
+    if (activeCategory) {
+      result = result.filter(
+        (p) => p.category && p.category.slug === activeCategory
+      )
+    }
+
+    // Filter by search query
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim()
+      result = result.filter(
+        (p) =>
+          p.name.toLowerCase().includes(query) ||
+          (p.description && p.description.toLowerCase().includes(query)) ||
+          (p.model && p.model.toLowerCase().includes(query)) ||
+          (p.brand && p.brand.toLowerCase().includes(query))
+      )
+    }
+
+    // Sort
+    switch (sortBy) {
+      case "price-asc":
+        result.sort((a, b) => a.price - b.price)
+        break
+      case "price-desc":
+        result.sort((a, b) => b.price - a.price)
+        break
+      case "name-asc":
+        result.sort((a, b) => a.name.localeCompare(b.name, "pl"))
+        break
+      case "newest":
+      default:
+        result.sort(
+          (a, b) =>
+            new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+        )
+        break
+    }
+
+    return result
+  }, [products, activeCategory, searchQuery, sortBy])
+
+  const handleAddToCart = (product: Product) => {
+    addItem(product)
+    toast.success(`${product.name} dodano do koszyka`)
+  }
+
+  const handleToggleCompare = (product: Product) => {
+    toggleItem(product)
+    if (isInCompare(product.id)) {
+      toast.info(`${product.model || product.name} usunieto z porownania`)
+    } else {
+      toast.success(`${product.model || product.name} dodano do porownania`)
+    }
+  }
+
+  return (
+    <>
+      <Toaster position="bottom-right" richColors />
+      <section className="container mx-auto px-4 py-8 md:py-12">
+        {/* Filters & Search */}
+        <div className="flex flex-col gap-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <SearchBar value={searchQuery} onChange={setSearchQuery} />
+            <SortSelect value={sortBy} onChange={setSortBy} />
+          </div>
+          <CategoryFilter
+            categories={categories}
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+          />
+        </div>
+
+        {/* Results count */}
+        <div className="mb-6">
+          <p className="text-sm text-muted-foreground">
+            {filteredProducts.length === 0
+              ? "Brak produktow spelniajacych kryteria"
+              : `Znaleziono ${filteredProducts.length} ${
+                  filteredProducts.length === 1
+                    ? "produkt"
+                    : filteredProducts.length < 5
+                    ? "produkty"
+                    : "produktow"
+                }`}
+          </p>
+        </div>
+
+        {/* Product Grid */}
+        {filteredProducts.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAddToCart={handleAddToCart}
+                onToggleCompare={handleToggleCompare}
+                isInCompare={isInCompare(product.id)}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center py-20 gap-4">
+            <Package className="w-16 h-16 text-muted-foreground/30" />
+            <h3 className="text-lg font-medium text-foreground">Brak produktow</h3>
+            <p className="text-sm text-muted-foreground text-center max-w-md">
+              Nie znaleziono produktow spelniajacych podane kryteria. Sprobuj zmienic filtry lub wyszukiwane haslo.
+            </p>
+          </div>
+        )}
+      </section>
+
+      <CompareBar />
+    </>
+  )
+}
