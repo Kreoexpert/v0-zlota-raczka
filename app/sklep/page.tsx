@@ -29,7 +29,7 @@ export default async function ShopPage() {
           <div className="container mx-auto px-4 py-12 md:py-16">
             <div className="max-w-2xl">
               <span className="text-primary text-sm font-semibold uppercase tracking-wider">
-                Autoryzowany dystrybutor
+                Sklep z elektronarzedziami
               </span>
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-3 text-balance">
                 Elektronarzedzia Worcraft
