@@ -66,6 +66,11 @@ export function Footer() {
             <h4 className="text-foreground font-semibold mb-4">Firma</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
+                <Link href="/sklep" className="hover:text-foreground transition-colors">
+                  Sklep Worcraft
+                </Link>
+              </li>
+              <li>
                 <Link href="#dlaczego-my" className="hover:text-foreground transition-colors">
                   Dlaczego my
                 </Link>
