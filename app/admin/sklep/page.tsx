@@ -365,28 +365,39 @@ export default function AdminShopPage() {
   // ========== LOGIN SCREEN ==========
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background px-4">
-        <Card className="w-full max-w-sm bg-card">
-          <CardHeader className="text-center">
-            <Lock className="w-10 h-10 mx-auto text-primary mb-2" />
-            <CardTitle className="text-foreground">Panel Admina - Sklep</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleLogin} className="flex flex-col gap-4">
-              <Input
-                type="password"
-                placeholder="Haslo administratora"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="bg-input text-foreground"
-              />
-              {loginError && <p className="text-sm text-destructive">{loginError}</p>}
-              <Button type="submit" className="bg-primary text-primary-foreground">
-                Zaloguj sie
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
+      <div className="min-h-screen bg-background flex flex-col p-4">
+        <div className="container mx-auto py-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Powrot do strony glownej
+          </Link>
+        </div>
+        <div className="flex-1 flex items-center justify-center">
+          <Card className="w-full max-w-sm bg-card">
+            <CardHeader className="text-center">
+              <Lock className="w-10 h-10 mx-auto text-primary mb-2" />
+              <CardTitle className="text-foreground">Panel Admina - Sklep</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleLogin} className="flex flex-col gap-4">
+                <Input
+                  type="password"
+                  placeholder="Haslo administratora"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="bg-input text-foreground"
+                />
+                {loginError && <p className="text-sm text-destructive">{loginError}</p>}
+                <Button type="submit" className="bg-primary text-primary-foreground">
+                  Zaloguj sie
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     )
   }
