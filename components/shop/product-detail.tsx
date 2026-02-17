@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { ChevronRight, ShoppingCart, GitCompareArrows, Check, Minus, Plus, ArrowLeft } from "lucide-react"
+import Image from "next/image"
+import { ChevronRight, ShoppingCart, GitCompareArrows, Check, Minus, Plus, ArrowLeft, ImageIcon, ChevronLeft } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -17,8 +18,10 @@ interface ProductDetailProps {
 
 export function ProductDetail({ product, relatedProducts }: ProductDetailProps) {
   const [quantity, setQuantity] = useState(1)
+  const [activeImageIdx, setActiveImageIdx] = useState(0)
   const { addItem } = useCart()
   const { toggleItem, isInCompare } = useCompare()
+  const images = product.images && product.images.length > 0 ? product.images : []
 
   const hasDiscount = product.original_price && product.original_price > product.price
   const discountPercent = hasDiscount
@@ -73,22 +76,71 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
 
         {/* Product main section */}
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-          {/* Image */}
-          <div className="relative aspect-square bg-card border border-border rounded-lg flex items-center justify-center">
-            <div className="text-6xl font-bold text-muted-foreground/10 select-none">
-              {product.brand}
-            </div>
-            {/* Badges */}
-            <div className="absolute top-4 left-4 flex flex-col gap-2">
-              {hasDiscount && (
-                <Badge className="bg-destructive text-destructive-foreground font-semibold">
-                  {`-${discountPercent}%`}
-                </Badge>
+          {/* Image gallery */}
+          <div className="flex flex-col gap-3">
+            <div className="relative aspect-square bg-card border border-border rounded-lg flex items-center justify-center overflow-hidden">
+              {images.length > 0 ? (
+                <Image
+                  src={images[activeImageIdx]}
+                  alt={product.name}
+                  fill
+                  className="object-cover"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-2">
+                  <ImageIcon className="w-16 h-16 text-muted-foreground/15" />
+                  <span className="text-xl font-bold text-muted-foreground/10 select-none">
+                    {product.brand}
+                  </span>
+                </div>
               )}
-              {product.is_featured && (
-                <Badge className="bg-primary text-primary-foreground">Polecany</Badge>
+              {/* Nav arrows for gallery */}
+              {images.length > 1 && (
+                <>
+                  <button
+                    onClick={() => setActiveImageIdx((prev) => (prev === 0 ? images.length - 1 : prev - 1))}
+                    className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-background/80 border border-border text-foreground hover:bg-background transition-colors"
+                    aria-label="Poprzednie zdjecie"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    onClick={() => setActiveImageIdx((prev) => (prev === images.length - 1 ? 0 : prev + 1))}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-background/80 border border-border text-foreground hover:bg-background transition-colors"
+                    aria-label="Nastepne zdjecie"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
               )}
+              {/* Badges */}
+              <div className="absolute top-4 left-4 flex flex-col gap-2">
+                {hasDiscount && (
+                  <Badge className="bg-destructive text-destructive-foreground font-semibold">
+                    {`-${discountPercent}%`}
+                  </Badge>
+                )}
+                {product.is_featured && (
+                  <Badge className="bg-primary text-primary-foreground">Polecany</Badge>
+                )}
+              </div>
             </div>
+            {/* Thumbnails */}
+            {images.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {images.map((url, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setActiveImageIdx(idx)}
+                    className={`relative w-16 h-16 rounded-md overflow-hidden border-2 shrink-0 transition-colors ${
+                      idx === activeImageIdx ? "border-primary" : "border-border hover:border-primary/50"
+                    }`}
+                  >
+                    <Image src={url} alt={`Miniatura ${idx + 1}`} fill className="object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Info */}

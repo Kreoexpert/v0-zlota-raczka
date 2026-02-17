@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { ShoppingCart, GitCompareArrows, Check } from "lucide-react"
+import Image from "next/image"
+import { ShoppingCart, GitCompareArrows, Check, ImageIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 
@@ -47,11 +48,21 @@ export function ProductCard({ product, onAddToCart, onToggleCompare, isInCompare
     <div className="group flex flex-col bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-all duration-300">
       {/* Image area */}
       <Link href={`/sklep/${product.slug}`} className="relative aspect-square bg-secondary/50 flex items-center justify-center overflow-hidden">
-        <div className="flex items-center justify-center w-full h-full p-6">
-          <div className="text-5xl font-bold text-muted-foreground/20 select-none text-center">
-            {product.brand}
+        {product.images && product.images.length > 0 ? (
+          <Image
+            src={product.images[0]}
+            alt={product.name}
+            fill
+            className="object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        ) : (
+          <div className="flex flex-col items-center justify-center gap-2 w-full h-full p-6">
+            <ImageIcon className="w-10 h-10 text-muted-foreground/20" />
+            <span className="text-sm font-bold text-muted-foreground/20 select-none text-center">
+              {product.brand}
+            </span>
           </div>
-        </div>
+        )}
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {hasDiscount && (
