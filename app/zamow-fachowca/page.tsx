@@ -6,7 +6,7 @@ import {
   Layers, Thermometer, Bath, PaintBucket, Zap, Droplets, Sofa, Hammer, DoorOpen, Wrench,
   Check, ChevronLeft, ChevronRight, Calendar, Clock, Sun, Sunset, Moon,
   Phone, User, Mail, MapPin, FileText, Send, Loader2, CheckCircle, AlertCircle,
-  ArrowLeft, ArrowRight, ShieldCheck, Star, BadgeCheck,
+  ArrowLeft, ArrowRight, ShieldCheck, Star, BadgeCheck, HelpCircle,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -244,6 +244,7 @@ export default function ZamowFachowcaPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [selectedServices, setSelectedServices] = useState<SelectedService[]>([])
   const [isUrgent, setIsUrgent] = useState(false)
+  const [customServiceDescription, setCustomServiceDescription] = useState("")
 
   // Calendar
   const [currentDate, setCurrentDate] = useState(new Date())
@@ -403,6 +404,10 @@ export default function ZamowFachowcaPage() {
       summary += `[${s.categoryName}]\n`
       summary += `${s.name} x${s.quantity} ${s.unit} = ${s.price * s.quantity} zl\n\n`
     })
+    if (customServiceDescription.trim()) {
+      summary += `[Inna usluga - opis klienta]\n`
+      summary += `${customServiceDescription.trim()}\n\n`
+    }
     summary += "-".repeat(40) + "\n"
     summary += `Uslugi razem: ${totalPrice.services} zl\n`
     if (isUrgent) summary += `Dodatek za pilnosc (+50%): +${Math.round(totalPrice.services * 0.5)} zl\n`
@@ -425,7 +430,11 @@ export default function ZamowFachowcaPage() {
     setSubmitStatus(null)
 
     const summaryText = generateSummaryText()
-    const servicesList = selectedServices.map((s) => `${s.name} x${s.quantity}`).join(", ")
+    const servicesArr = selectedServices.map((s) => `${s.name} x${s.quantity}`)
+    if (customServiceDescription.trim()) {
+      servicesArr.push(`Inna usluga: ${customServiceDescription.trim()}`)
+    }
+    const servicesList = servicesArr.join(", ")
 
     try {
       // Web3Forms
@@ -441,6 +450,7 @@ export default function ZamowFachowcaPage() {
           email: customerEmail || "Nie podano",
           address: customerAddress,
           message: customerMessage || "Brak dodatkowego opisu",
+          custom_service: customServiceDescription.trim() || "Brak",
           order_details: summaryText,
           total_price: `${totalPrice.total} zl`,
           preferred_date: selectedDate ? formatDate(selectedDate) : "Nie wybrano",
@@ -479,7 +489,7 @@ export default function ZamowFachowcaPage() {
 
   // ========== VALIDATION ==========
 
-  const canGoToStep2 = selectedServices.length > 0
+  const canGoToStep2 = selectedServices.length > 0 || customServiceDescription.trim().length > 0
   const canGoToStep3 = true // termin opcjonalny
   const canGoToStep4 = customerName.trim() !== "" && customerPhone.trim() !== "" && customerAddress.trim() !== ""
 
@@ -533,6 +543,7 @@ export default function ZamowFachowcaPage() {
                       setCustomerMessage("")
                       setConsent(false)
                       setIsUrgent(false)
+                      setCustomServiceDescription("")
                     }}
                     className="w-full"
                     size="lg"
@@ -658,6 +669,23 @@ export default function ZamowFachowcaPage() {
                           </button>
                         )
                       })}
+                      {/* Custom service tile */}
+                      <button
+                        onClick={() => setSelectedCategory(selectedCategory === "custom" ? null : "custom")}
+                        className={`relative p-3 md:p-4 rounded-xl border-2 flex flex-col items-center gap-2 transition-all text-center ${
+                          selectedCategory === "custom"
+                            ? "bg-primary/10 border-primary/30"
+                            : "border-border hover:border-primary/30 bg-card"
+                        }`}
+                      >
+                        {customServiceDescription.trim().length > 0 && (
+                          <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-green-500" />
+                        )}
+                        <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                          <HelpCircle className="h-5 w-5 text-primary" />
+                        </div>
+                        <span className="text-xs md:text-sm font-medium leading-tight">Inna usluga</span>
+                      </button>
                     </div>
 
                     {/* Services list for selected category */}
@@ -719,6 +747,44 @@ export default function ZamowFachowcaPage() {
                               </Card>
                             )
                           })()}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                    {/* Custom service description panel */}
+                    <AnimatePresence mode="wait">
+                      {selectedCategory === "custom" && (
+                        <motion.div
+                          key="custom-service"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <Card className="bg-zinc-900/50 border-zinc-800">
+                            <CardHeader className="pb-3">
+                              <CardTitle className="flex items-center gap-3 text-lg">
+                                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                  <HelpCircle className="h-5 w-5 text-primary" />
+                                </div>
+                                Nie znalazles uslugi?
+                              </CardTitle>
+                              <CardDescription>
+                                Opisz czego potrzebujesz, a my przygotujemy indywidualna wycene i skontaktujemy sie z Toba.
+                              </CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                              <Textarea
+                                placeholder="Opisz usluge, ktorej szukasz, np. montaz klimatyzacji, budowa tarasu, instalacja alarmu..."
+                                value={customServiceDescription}
+                                onChange={(e) => setCustomServiceDescription(e.target.value)}
+                                className="min-h-[120px] bg-zinc-800/50 border-zinc-700 focus:border-primary"
+                              />
+                              <p className="text-xs text-muted-foreground mt-2">
+                                Wycene przygotujemy indywidualnie po zapoznaniu sie z opisem.
+                              </p>
+                            </CardContent>
+                          </Card>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -1035,6 +1101,16 @@ export default function ZamowFachowcaPage() {
                               <span className="font-semibold text-sm">{s.price * s.quantity} zl</span>
                             </div>
                           ))}
+                          {customServiceDescription.trim() && (
+                            <div className="py-2 border-b border-zinc-800 last:border-0">
+                              <div className="flex items-center gap-2 mb-1">
+                                <HelpCircle className="h-4 w-4 text-primary shrink-0" />
+                                <p className="text-sm font-medium">Inna usluga</p>
+                              </div>
+                              <p className="text-xs text-muted-foreground pl-6">{customServiceDescription.trim()}</p>
+                              <p className="text-xs text-primary pl-6 mt-1">Wycena indywidualna</p>
+                            </div>
+                          )}
                         </div>
                         <div className="mt-4 pt-3 border-t border-zinc-700 space-y-1">
                           <div className="flex justify-between text-sm">
@@ -1200,7 +1276,7 @@ export default function ZamowFachowcaPage() {
                   <CardTitle className="text-lg">Twoje zamowienie</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  {selectedServices.length === 0 ? (
+                  {selectedServices.length === 0 && !customServiceDescription.trim() ? (
                     <p className="text-sm text-muted-foreground py-4 text-center">
                       Wybierz uslugi z listy
                     </p>
@@ -1215,6 +1291,14 @@ export default function ZamowFachowcaPage() {
                             <span className="font-medium shrink-0">{s.price * s.quantity} zl</span>
                           </div>
                         ))}
+                        {customServiceDescription.trim() && (
+                          <div className="flex justify-between text-sm">
+                            <span className="text-muted-foreground truncate mr-2">
+                              Inna usluga (opis)
+                            </span>
+                            <span className="font-medium shrink-0 text-primary text-xs">Wycena indyw.</span>
+                          </div>
+                        )}
                       </div>
                       <div className="border-t border-zinc-700 pt-3 space-y-1">
                         <div className="flex justify-between text-sm">
