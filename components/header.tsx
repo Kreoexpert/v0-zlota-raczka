@@ -15,6 +15,7 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
     { href: "/kalkulator", label: "Kalkulator" },
     { href: "/cennik", label: "Cennik" },
     { href: "/terminy", label: "Terminy" },
+    { href: "/zamow-fachowca", label: "Zamow" },
     { href: "/poradnik", label: "Poradnik" },
     { href: "/opinie", label: "Opinie" },
     { href: "/sklep", label: "Sklep" },
