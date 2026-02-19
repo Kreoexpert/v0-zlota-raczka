@@ -5,7 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Phone, Menu, X, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { CartIcon } from "@/components/shop/cart-icon"
+// import { CartIcon } from "@/components/shop/cart-icon" // SKLEP WYŁĄCZONY
 
 export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -17,7 +17,7 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
     { href: "/zamow-fachowca", label: "Zamow fachowca" },
     { href: "/poradnik", label: "Poradnik" },
     { href: "/opinie", label: "Opinie" },
-    { href: "/sklep", label: "Sklep" },
+    // { href: "/sklep", label: "Sklep" }, // SKLEP WYŁĄCZONY
     { href: "/#kontakt", label: "Kontakt" },
   ]
 
@@ -73,7 +73,7 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
                 <span>+48 453 633 382</span>
               </Button>
             </a>
-            <CartIcon />
+            {/* <CartIcon /> SKLEP WYŁĄCZONY */}
             <Link href="/strefa-klienta" className="lg:hidden p-2 text-muted-foreground hover:text-foreground">
               <User className="w-5 h-5" />
             </Link>
