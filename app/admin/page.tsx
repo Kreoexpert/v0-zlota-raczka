@@ -682,47 +682,116 @@ export default function AdminPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-background flex flex-col p-4">
-        <div className="container mx-auto py-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Powrot do strony glownej
-          </Link>
-        </div>
-        <div className="flex-1 flex items-center justify-center">
-          <Card className="w-full max-w-md bg-card border-border">
-            <CardHeader className="text-center">
-              <div className="mx-auto w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-4">
-                <Lock className="h-8 w-8 text-primary" />
+      <div className="min-h-screen flex flex-col lg:flex-row">
+        {/* Left side - Background image */}
+        <div className="relative hidden lg:flex lg:w-1/2 xl:w-3/5 items-end overflow-hidden">
+          <img
+            src="/images/admin-bg.jpg"
+            alt="Fachowiec przy pracy"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          {/* Dark overlay with gradient */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
+          {/* Text overlay */}
+          <div className="relative z-10 p-10 pb-14 w-full">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-lg bg-primary/90 flex items-center justify-center">
+                <Home className="h-5 w-5 text-primary-foreground" />
               </div>
-              <CardTitle className="text-2xl">Panel Administracyjny</CardTitle>
-              <CardDescription>Wprowadz haslo, aby kontynuowac</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleLogin} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="password">Haslo</Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    autoComplete="current-password"
-                    inputMode="text"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Wprowadz haslo"
-                    className="bg-background border-border"
-                  />
+              <span className="text-foreground font-bold text-xl tracking-tight">Zlota Raczka</span>
+            </div>
+            <h2 className="text-3xl xl:text-4xl font-bold text-foreground leading-tight text-balance">
+              Panel zarzadzania<br />
+              <span className="text-primary">Twoja firma, Twoje zasady.</span>
+            </h2>
+            <p className="mt-3 text-muted-foreground text-base max-w-md leading-relaxed">
+              Zarzadzaj rezerwacjami, opiniami i blogiem z jednego miejsca.
+            </p>
+          </div>
+        </div>
+
+        {/* Right side - Login form */}
+        <div className="flex-1 flex flex-col bg-background min-h-screen lg:min-h-0">
+          {/* Mobile background image */}
+          <div className="relative lg:hidden h-48 overflow-hidden">
+            <img
+              src="/images/admin-bg.jpg"
+              alt="Fachowiec przy pracy"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-background" />
+            <div className="absolute top-4 left-4 z-10">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors text-sm font-medium bg-black/30 backdrop-blur-sm rounded-lg px-3 py-1.5"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Powrot
+              </Link>
+            </div>
+          </div>
+
+          {/* Desktop back link */}
+          <div className="hidden lg:block p-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Powrot do strony glownej
+            </Link>
+          </div>
+
+          {/* Login form centered */}
+          <div className="flex-1 flex items-center justify-center px-6 py-8 lg:py-0">
+            <div className="w-full max-w-sm">
+              {/* Mobile branding */}
+              <div className="lg:hidden flex items-center gap-3 mb-6">
+                <div className="w-9 h-9 rounded-lg bg-primary/90 flex items-center justify-center">
+                  <Home className="h-4 w-4 text-primary-foreground" />
                 </div>
-                {error && <p className="text-sm text-red-500">{error}</p>}
-                <Button type="submit" className="w-full">
+                <span className="text-foreground font-bold text-lg tracking-tight">Zlota Raczka</span>
+              </div>
+
+              <div className="mb-8">
+                <h1 className="text-2xl font-bold text-foreground tracking-tight">Panel Administracyjny</h1>
+                <p className="text-muted-foreground mt-1.5 text-sm">Wprowadz haslo, aby kontynuowac</p>
+              </div>
+
+              <form onSubmit={handleLogin} className="space-y-5">
+                <div className="space-y-2">
+                  <Label htmlFor="password" className="text-sm font-medium text-foreground">Haslo</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      id="password"
+                      type="password"
+                      autoComplete="current-password"
+                      inputMode="text"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Wprowadz haslo"
+                      className="pl-10 h-11 bg-secondary/50 border-border focus:border-primary focus:ring-primary/20 transition-colors"
+                    />
+                  </div>
+                </div>
+                {error && (
+                  <div className="flex items-center gap-2 text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
+                    <X className="h-4 w-4 shrink-0" />
+                    {error}
+                  </div>
+                )}
+                <Button type="submit" className="w-full h-11 font-semibold text-sm">
+                  <Lock className="h-4 w-4 mr-2" />
                   Zaloguj sie
                 </Button>
               </form>
-            </CardContent>
-          </Card>
+
+              <p className="mt-8 text-center text-xs text-muted-foreground/60">
+                Dostep tylko dla upowaznionych osob
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     )
