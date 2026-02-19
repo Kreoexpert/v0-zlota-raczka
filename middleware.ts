@@ -1,7 +1,12 @@
 import { updateSession } from '@/lib/supabase/proxy'
-import { type NextRequest } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 
 export async function middleware(request: NextRequest) {
+  // SKLEP WYŁĄCZONY - przekierowanie na stronę główną
+  if (request.nextUrl.pathname.startsWith('/sklep')) {
+    return NextResponse.redirect(new URL('/', request.url))
+  }
+
   return await updateSession(request)
 }
 
