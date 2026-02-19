@@ -229,9 +229,7 @@ export function ReviewForm() {
             {isSubmitting ? 'Wysylanie...' : 'Wyslij opinie'}
           </Button>
 
-          <p className="text-xs text-muted-foreground text-center">
-            Twoja opinia zostanie opublikowana po weryfikacji przez administratora.
-          </p>
+
         </form>
       </CardContent>
     </Card>

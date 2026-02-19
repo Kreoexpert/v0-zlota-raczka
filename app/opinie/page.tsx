@@ -149,6 +149,12 @@ export default async function OpiniePage() {
                           {new Date(review.created_at).toLocaleDateString('pl-PL')}
                         </p>
                       </div>
+                      {review.admin_response && (
+                        <div className="mt-4 pl-4 border-l-2 border-primary/50 bg-primary/5 p-3 rounded-r-lg">
+                          <p className="text-xs font-semibold text-primary mb-1">Odpowiedz Zlotej Raczki:</p>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{review.admin_response}</p>
+                        </div>
+                      )}
                     </CardContent>
                   </Card>
                 ))
