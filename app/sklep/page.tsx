@@ -3,6 +3,7 @@ import Image from "next/image"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ShopContent } from "@/components/shop/shop-content"
+import { UnderConstructionPopup } from "@/components/shop/under-construction-popup"
 
 export default async function ShopPage() {
   const supabase = await createClient()
@@ -24,6 +25,7 @@ export default async function ShopPage() {
   return (
     <>
       <Header />
+      <UnderConstructionPopup />
       <main className="min-h-screen pt-20 md:pt-24">
         {/* Hero */}
         <section className="border-b border-border bg-card">
