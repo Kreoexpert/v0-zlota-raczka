@@ -40,22 +40,22 @@ export function Footer() {
             <h4 className="text-foreground font-semibold mb-4">Usługi</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <Link href="#uslugi" className="hover:text-foreground transition-colors">
+                <Link href="/#uslugi" className="hover:text-foreground transition-colors">
                   Hydraulika Warszawa
                 </Link>
               </li>
               <li>
-                <Link href="#uslugi" className="hover:text-foreground transition-colors">
+                <Link href="/#uslugi" className="hover:text-foreground transition-colors">
                   Elektryka Warszawa
                 </Link>
               </li>
               <li>
-                <Link href="#uslugi" className="hover:text-foreground transition-colors">
+                <Link href="/#uslugi" className="hover:text-foreground transition-colors">
                   Złota rączka Warszawa
                 </Link>
               </li>
               <li>
-                <Link href="#uslugi" className="hover:text-foreground transition-colors">
+                <Link href="/#uslugi" className="hover:text-foreground transition-colors">
                   Drobne remonty Warszawa
                 </Link>
               </li>
@@ -76,17 +76,17 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#dlaczego-my" className="hover:text-foreground transition-colors">
+                <Link href="/#dlaczego-my" className="hover:text-foreground transition-colors">
                   Dlaczego my
                 </Link>
               </li>
               <li>
-                <Link href="#jak-dzialamy" className="hover:text-foreground transition-colors">
+                <Link href="/#jak-dzialamy" className="hover:text-foreground transition-colors">
                   Jak działamy
                 </Link>
               </li>
               <li>
-                <Link href="#kontakt" className="hover:text-foreground transition-colors">
+                <Link href="/#kontakt" className="hover:text-foreground transition-colors">
                   Kontakt
                 </Link>
               </li>
