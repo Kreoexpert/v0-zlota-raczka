@@ -158,11 +158,11 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
       )}
 
       {/* Menu content */}
-      <div className="relative h-full flex flex-col pt-24 pb-8 px-6 md:px-12 lg:px-20 overflow-y-auto">
+      <div className="relative h-full flex flex-col pt-28 md:pt-28 pb-6 px-4 md:px-12 lg:px-20 overflow-y-auto">
         <div className="flex flex-col lg:flex-row lg:gap-20 flex-1">
           {/* Main navigation */}
-          <nav className="flex-1 flex flex-col justify-center" aria-label="Menu glowne">
-            <ul className="flex flex-col gap-1 md:gap-2">
+          <nav className="flex-1 flex flex-col lg:justify-center" aria-label="Menu glowne">
+            <ul className="flex flex-col gap-0">
               {navLinks.map((link, index) => (
                 <li
                   key={link.href}
@@ -180,13 +180,13 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
                     onClick={onClose}
                     onMouseEnter={() => setHoveredIndex(index)}
                     onMouseLeave={() => setHoveredIndex(null)}
-                    className="group flex items-baseline gap-4 py-2 md:py-3"
+                    className="group flex items-baseline gap-3 md:gap-4 py-1.5 md:py-3"
                   >
-                    <span className="text-xs md:text-sm font-mono text-primary/60 group-hover:text-primary transition-colors duration-300 w-6">
+                    <span className="text-[10px] md:text-sm font-mono text-primary/60 group-hover:text-primary transition-colors duration-300 w-5 md:w-6">
                       {link.number}
                     </span>
                     <span
-                      className={`text-2xl md:text-4xl lg:text-5xl font-light tracking-tight transition-all duration-300 ${
+                      className={`text-lg md:text-4xl lg:text-5xl font-light tracking-tight transition-all duration-300 ${
                         hoveredIndex === null || hoveredIndex === index
                           ? "text-foreground"
                           : "text-muted-foreground/40"
@@ -227,50 +227,47 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
 
           {/* Side panel */}
           <div
-            className={`lg:w-72 flex flex-col justify-center gap-8 mt-8 lg:mt-0 transition-all duration-500 ${
+            className={`lg:w-72 flex flex-col justify-center gap-4 md:gap-8 mt-4 lg:mt-0 pt-4 lg:pt-0 border-t lg:border-t-0 border-border/20 transition-all duration-500 ${
               isOpen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
             }`}
             style={{ transitionDelay: isOpen ? "700ms" : "0ms" }}
           >
-            {/* Quick links */}
+            {/* Quick links - horizontal on mobile */}
             <div>
-              <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+              <h3 className="text-[10px] md:text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2 md:mb-4">
                 Szybkie linki
               </h3>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-row flex-wrap gap-x-4 gap-y-2 lg:flex-col lg:gap-3">
                 {quickLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={onClose}
-                    className="group flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors duration-300"
+                    className="group flex items-center gap-2 md:gap-3 text-muted-foreground hover:text-foreground transition-colors duration-300"
                   >
-                    <link.icon className="w-4 h-4 text-primary/60 group-hover:text-primary transition-colors" />
-                    <span className="text-sm">{link.label}</span>
+                    <link.icon className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary/60 group-hover:text-primary transition-colors" />
+                    <span className="text-xs md:text-sm">{link.label}</span>
                   </Link>
                 ))}
               </div>
             </div>
 
             {/* Contact info */}
-            <div>
-              <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
-                Kontakt
-              </h3>
+            <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-1">
               <a
                 href="tel:+48453633382"
-                className="group flex items-center gap-3 text-foreground hover:text-primary transition-colors duration-300"
+                className="group flex items-center gap-2 md:gap-3 text-foreground hover:text-primary transition-colors duration-300"
               >
-                <Phone className="w-5 h-5 text-primary" />
-                <span className="text-lg font-medium">+48 453 633 382</span>
+                <Phone className="w-4 h-4 md:w-5 md:h-5 text-primary" />
+                <span className="text-sm md:text-lg font-medium">+48 453 633 382</span>
               </a>
-              <p className="text-xs text-muted-foreground mt-2 ml-8">
+              <p className="text-[10px] md:text-xs text-muted-foreground">
                 {"Pon-Sob: 7:00 - 20:00"}
               </p>
             </div>
 
             {/* CTA */}
-            <a href="tel:+48453633382">
+            <a href="tel:+48453633382" className="lg:block hidden">
               <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 gap-2 h-12 text-base">
                 <Phone className="w-4 h-4" />
                 Zadzwon teraz
