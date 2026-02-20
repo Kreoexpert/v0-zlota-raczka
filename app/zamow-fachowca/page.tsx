@@ -310,14 +310,11 @@ export default function ZamowFachowcaPage() {
     const multiplier = isUrgent ? 1.5 : 1
     const withUrgency = servicesTotal * multiplier
     const delivery = 50
-    const minOrder = 300
-    const finalServices = Math.max(withUrgency, minOrder)
     return {
       services: servicesTotal,
       withUrgency,
       delivery,
-      total: finalServices + delivery,
-      belowMinimum: servicesTotal > 0 && servicesTotal < minOrder,
+      total: withUrgency + delivery,
     }
   }, [selectedServices, isUrgent])
 
@@ -411,7 +408,6 @@ export default function ZamowFachowcaPage() {
     summary += "-".repeat(40) + "\n"
     summary += `Uslugi razem: ${totalPrice.services} zl\n`
     if (isUrgent) summary += `Dodatek za pilnosc (+50%): +${Math.round(totalPrice.services * 0.5)} zl\n`
-    if (totalPrice.belowMinimum) summary += `(Minimalna wartosc zlecenia: 300 zl)\n`
     summary += `Dojazd: ${totalPrice.delivery} zl\n`
     summary += `RAZEM (orientacyjnie): ${totalPrice.total} zl\n`
     if (selectedDate) summary += `\nTermin: ${formatDate(selectedDate)}`
@@ -1123,12 +1119,6 @@ export default function ZamowFachowcaPage() {
                               <span>+{Math.round(totalPrice.services * 0.5)} zl</span>
                             </div>
                           )}
-                          {totalPrice.belowMinimum && (
-                            <div className="flex justify-between text-sm text-muted-foreground">
-                              <span>Min. wartosc zlecenia:</span>
-                              <span>300 zl</span>
-                            </div>
-                          )}
                           <div className="flex justify-between text-sm">
                             <span className="text-muted-foreground">Dojazd (Warszawa):</span>
                             <span>{totalPrice.delivery} zl</span>
@@ -1319,9 +1309,7 @@ export default function ZamowFachowcaPage() {
                           <span>Razem:</span>
                           <span className="text-primary">{totalPrice.total} zl</span>
                         </div>
-                        {totalPrice.belowMinimum && (
-                          <p className="text-xs text-muted-foreground pt-1">Min. wartosc zlecenia: 300 zl</p>
-                        )}
+
                       </div>
                     </>
                   )}
