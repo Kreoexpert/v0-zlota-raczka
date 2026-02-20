@@ -6,6 +6,7 @@ import { CheckCircle, TrendingUp } from "lucide-react"
 export function DailyCounter() {
   const [count, setCount] = useState(0)
   const [isVisible, setIsVisible] = useState(true)
+  const [mounted, setMounted] = useState(false)
   
   // Simulate a realistic daily count (between 3-8 jobs per day)
   // Uses date as seed for consistent daily value that changes each day
@@ -16,9 +17,10 @@ export function DailyCounter() {
     const hash = ((seed * 9301 + 49297) % 233280) / 233280
     return Math.floor(hash * 6) + 3 // Returns 3-8
   }
-  const targetCount = getDailyCount()
 
   useEffect(() => {
+    setMounted(true)
+    const targetCount = getDailyCount()
     // Animate count up
     const duration = 1500
     const steps = 30
@@ -36,9 +38,9 @@ export function DailyCounter() {
     }, duration / steps)
 
     return () => clearInterval(timer)
-  }, [targetCount])
+  }, [])
 
-  if (!isVisible) return null
+  if (!isVisible || !mounted) return null
 
   return (
     <div className="fixed left-4 bottom-44 z-30 animate-in slide-in-from-left duration-500">
