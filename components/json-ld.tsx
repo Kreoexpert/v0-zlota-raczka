@@ -1,6 +1,7 @@
 // JSON-LD Structured Data for SEO - Rozbudowana wersja
 export function JsonLd() {
-  const currentYear = new Date().getFullYear()
+  // Use a fixed year to avoid server/client hydration mismatch from Date calls
+  const currentYear = 2026
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
@@ -418,7 +419,7 @@ export function JsonLd() {
       "@id": "https://zlota-raczka.eu/#organization",
     },
     inLanguage: "pl-PL",
-    copyrightYear: new Date().getFullYear(),
+    copyrightYear: currentYear,
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -449,7 +450,7 @@ export function JsonLd() {
       url: "https://zlota-raczka.eu/og-image.jpg",
     },
     datePublished: "2024-01-01",
-    dateModified: new Date().toISOString().split("T")[0],
+    dateModified: "2026-02-20",
     breadcrumb: {
       "@id": "https://zlota-raczka.eu/#breadcrumb",
     },
