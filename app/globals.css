@@ -212,3 +212,25 @@ body {
 .animate-ticker:hover {
   animation-play-state: paused;
 }
+
+/* Fullscreen menu - draw line animations */
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes draw-line-slow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-line {
+  animation: draw-line 0.8s ease-out forwards;
+}
+
+.animate-draw-line-slow {
+  animation: draw-line-slow 2s ease-out forwards;
+  animation-delay: 300ms;
+}

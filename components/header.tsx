@@ -1,119 +1,374 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect, useCallback } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Phone, Menu, X, User } from "lucide-react"
+import { Phone, User, ShoppingBag, Calculator, Wrench } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { CartIcon } from "@/components/shop/cart-icon"
+
+const navLinks = [
+  { href: "/#uslugi", label: "Uslugi", number: "01" },
+  { href: "/zamow-fachowca", label: "Zamow fachowca", number: "02" },
+  { href: "/kalkulator", label: "Kalkulator", number: "03" },
+  { href: "/cennik", label: "Cennik", number: "04" },
+  { href: "/sprzatanie-po-remoncie", label: "Sprzatanie", number: "05" },
+  { href: "/sklep", label: "Sklep", number: "06" },
+  { href: "/poradnik", label: "Poradnik", number: "07" },
+  { href: "/opinie", label: "Opinie", number: "08" },
+  { href: "/#kontakt", label: "Kontakt", number: "09" },
+]
+
+const quickLinks = [
+  { href: "/strefa-klienta", label: "Strefa klienta", icon: User },
+  { href: "/program-lojalnosciowy", label: "Program lojalnosciowy", icon: ShoppingBag },
+  { href: "/dla-firm", label: "Dla firm", icon: Wrench },
+]
+
+function HamburgerButton({ isOpen, onClick }: { isOpen: boolean; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className="relative z-[60] flex flex-col items-center justify-center w-10 h-10 gap-[5px] group"
+      aria-label={isOpen ? "Zamknij menu" : "Otworz menu"}
+      aria-expanded={isOpen}
+    >
+      <span
+        className={`block h-[2px] w-6 bg-foreground rounded-full transition-all duration-300 ease-in-out origin-center ${
+          isOpen ? "rotate-45 translate-y-[7px]" : "group-hover:w-7 group-hover:bg-primary"
+        }`}
+      />
+      <span
+        className={`block h-[2px] w-6 bg-foreground rounded-full transition-all duration-300 ease-in-out ${
+          isOpen ? "opacity-0 scale-x-0" : "group-hover:w-4 group-hover:bg-primary"
+        }`}
+      />
+      <span
+        className={`block h-[2px] w-6 bg-foreground rounded-full transition-all duration-300 ease-in-out origin-center ${
+          isOpen ? "-rotate-45 -translate-y-[7px]" : "group-hover:w-5 group-hover:bg-primary"
+        }`}
+      />
+    </button>
+  )
+}
+
+function DrawLine({ className, delay = 0 }: { className?: string; delay?: number }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 200 2"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <line
+        x1="0"
+        y1="1"
+        x2="200"
+        y2="1"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeDasharray="200"
+        strokeDashoffset="200"
+        className="animate-draw-line"
+        style={{ animationDelay: `${delay}ms` }}
+      />
+    </svg>
+  )
+}
+
+function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden"
+    } else {
+      document.body.style.overflow = ""
+    }
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [isOpen])
+
+  return (
+    <div
+      className={`fixed inset-0 z-50 transition-all duration-500 ${
+        isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+      }`}
+    >
+      {/* Background */}
+      <div className="absolute inset-0 bg-background/98 backdrop-blur-md" />
+
+      {/* Decorative SVG lines */}
+      {isOpen && (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          {/* Top-right corner decoration */}
+          <svg
+            className="absolute top-20 right-8 w-32 h-32 text-primary/20"
+            viewBox="0 0 120 120"
+            fill="none"
+          >
+            <path
+              d="M10 110 L10 10 L110 10"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeDasharray="200"
+              strokeDashoffset="200"
+              className="animate-draw-line"
+              style={{ animationDelay: "200ms" }}
+            />
+          </svg>
+          {/* Bottom-left corner decoration */}
+          <svg
+            className="absolute bottom-20 left-8 w-32 h-32 text-primary/20"
+            viewBox="0 0 120 120"
+            fill="none"
+          >
+            <path
+              d="M110 10 L110 110 L10 110"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeDasharray="220"
+              strokeDashoffset="220"
+              className="animate-draw-line"
+              style={{ animationDelay: "400ms" }}
+            />
+          </svg>
+          {/* Vertical dashed line */}
+          <svg
+            className="absolute top-28 left-1/2 -translate-x-1/2 h-[calc(100%-8rem)] w-[1px] text-border/50 hidden lg:block"
+            viewBox="0 0 1 500"
+            preserveAspectRatio="none"
+            fill="none"
+          >
+            <line
+              x1="0.5"
+              y1="0"
+              x2="0.5"
+              y2="500"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeDasharray="4 6"
+              strokeDashoffset="500"
+              className="animate-draw-line-slow"
+            />
+          </svg>
+        </div>
+      )}
+
+      {/* Menu content */}
+      <div className="relative h-full flex flex-col pt-24 pb-8 px-6 md:px-12 lg:px-20 overflow-y-auto">
+        <div className="flex flex-col lg:flex-row lg:gap-20 flex-1">
+          {/* Main navigation */}
+          <nav className="flex-1 flex flex-col justify-center" aria-label="Menu glowne">
+            <ul className="flex flex-col gap-1 md:gap-2">
+              {navLinks.map((link, index) => (
+                <li
+                  key={link.href}
+                  className={`transform transition-all duration-500 ease-out ${
+                    isOpen
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-8 opacity-0"
+                  }`}
+                  style={{
+                    transitionDelay: isOpen ? `${150 + index * 60}ms` : "0ms",
+                  }}
+                >
+                  <Link
+                    href={link.href}
+                    onClick={onClose}
+                    onMouseEnter={() => setHoveredIndex(index)}
+                    onMouseLeave={() => setHoveredIndex(null)}
+                    className="group flex items-baseline gap-4 py-2 md:py-3"
+                  >
+                    <span className="text-xs md:text-sm font-mono text-primary/60 group-hover:text-primary transition-colors duration-300 w-6">
+                      {link.number}
+                    </span>
+                    <span
+                      className={`text-2xl md:text-4xl lg:text-5xl font-light tracking-tight transition-all duration-300 ${
+                        hoveredIndex === null || hoveredIndex === index
+                          ? "text-foreground"
+                          : "text-muted-foreground/40"
+                      } group-hover:text-primary group-hover:translate-x-2`}
+                    >
+                      {link.label}
+                    </span>
+                    {/* Animated underline on hover */}
+                    <svg
+                      className={`hidden md:block h-[2px] flex-1 max-w-40 text-primary transition-opacity duration-300 ${
+                        hoveredIndex === index ? "opacity-100" : "opacity-0"
+                      }`}
+                      viewBox="0 0 200 2"
+                      fill="none"
+                      preserveAspectRatio="none"
+                    >
+                      <line
+                        x1="0"
+                        y1="1"
+                        x2="200"
+                        y2="1"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </Link>
+                  {/* Separator line */}
+                  {isOpen && index < navLinks.length - 1 && (
+                    <DrawLine
+                      className="w-full h-[1px] text-border/30"
+                      delay={300 + index * 60}
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Side panel */}
+          <div
+            className={`lg:w-72 flex flex-col justify-center gap-8 mt-8 lg:mt-0 transition-all duration-500 ${
+              isOpen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+            }`}
+            style={{ transitionDelay: isOpen ? "700ms" : "0ms" }}
+          >
+            {/* Quick links */}
+            <div>
+              <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+                Szybkie linki
+              </h3>
+              <div className="flex flex-col gap-3">
+                {quickLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={onClose}
+                    className="group flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors duration-300"
+                  >
+                    <link.icon className="w-4 h-4 text-primary/60 group-hover:text-primary transition-colors" />
+                    <span className="text-sm">{link.label}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Contact info */}
+            <div>
+              <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+                Kontakt
+              </h3>
+              <a
+                href="tel:+48453633382"
+                className="group flex items-center gap-3 text-foreground hover:text-primary transition-colors duration-300"
+              >
+                <Phone className="w-5 h-5 text-primary" />
+                <span className="text-lg font-medium">+48 453 633 382</span>
+              </a>
+              <p className="text-xs text-muted-foreground mt-2 ml-8">
+                {"Pon-Sob: 7:00 - 20:00"}
+              </p>
+            </div>
+
+            {/* CTA */}
+            <a href="tel:+48453633382">
+              <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 gap-2 h-12 text-base">
+                <Phone className="w-4 h-4" />
+                Zadzwon teraz
+              </Button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-  const navLinks = [
-    { href: "/#uslugi", label: "Uslugi" },
-    { href: "/kalkulator", label: "Kalkulator" },
-    { href: "/cennik", label: "Cennik" },
-    { href: "/sprzatanie-po-remoncie", label: "Sprzatanie" },
-    { href: "/zamow-fachowca", label: "Zamow fachowca" },
-    { href: "/poradnik", label: "Poradnik" },
-    { href: "/opinie", label: "Opinie" },
-    { href: "/sklep", label: "Sklep" },
-    { href: "/#kontakt", label: "Kontakt" },
-  ]
+  const closeMenu = useCallback(() => setIsMenuOpen(false), [])
+
+  // Close on Escape
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isMenuOpen) {
+        closeMenu()
+      }
+    }
+    document.addEventListener("keydown", handleKeyDown)
+    return () => document.removeEventListener("keydown", handleKeyDown)
+  }, [isMenuOpen, closeMenu])
 
   return (
-    <header className={`fixed left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border ${hasTickerBar ? "top-8" : "top-0"}`}>
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20 md:h-24">
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden p-2 text-foreground"
-            aria-label="Menu"
-          >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+    <>
+      <header
+        className={`fixed left-0 right-0 z-[55] bg-background/95 backdrop-blur-sm border-b border-border transition-colors duration-300 ${
+          hasTickerBar ? "top-8" : "top-0"
+        } ${isMenuOpen ? "bg-background/98" : ""}`}
+      >
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between h-20 md:h-24">
+            {/* Logo */}
+            <Link href="/" className="flex items-center relative z-[60]" onClick={closeMenu}>
+              <Image
+                src="/images/logo-zlota-raczka.png"
+                alt="Zlota Raczka - Uslugi Techniczne Warszawa"
+                width={240}
+                height={80}
+                className="h-14 md:h-18 w-auto"
+                style={{ width: "auto" }}
+                priority
+              />
+            </Link>
 
-          {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/images/logo-zlota-raczka.png"
-              alt="Złota Rączka - Usługi Techniczne Warszawa"
-              width={240}
-              height={80}
-              className="h-16 md:h-20 w-auto"
-              style={{ width: "auto" }}
-              priority
-            />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
+            {/* Desktop: minimal nav hints */}
+            <div className="hidden lg:flex items-center gap-6">
               <Link
-                key={link.href}
-                href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                href="/zamow-fachowca"
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors duration-300"
               >
-                {link.label}
+                <Wrench className="w-4 h-4" />
+                <span>Zamow fachowca</span>
               </Link>
-            ))}
-          </nav>
-
-          {/* CTA Buttons */}
-          <div className="flex items-center gap-2 md:gap-4">
-            <Link href="/strefa-klienta" className="hidden md:flex">
-              <Button variant="outline" className="gap-2 bg-transparent">
-                <User className="w-4 h-4" />
-                <span>Strefa klienta</span>
-              </Button>
-            </Link>
-            <a href="tel:+48453633382" className="hidden md:flex">
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2">
-                <Phone className="w-4 h-4" />
-                <span>+48 453 633 382</span>
-              </Button>
-            </a>
-            <CartIcon />
-            <Link href="/strefa-klienta" className="lg:hidden p-2 text-muted-foreground hover:text-foreground">
-              <User className="w-5 h-5" />
-            </Link>
-            <a href="tel:+48453633382" className="lg:hidden p-2 text-primary">
-              <Phone className="w-6 h-6" />
-            </a>
-          </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <nav className="lg:hidden py-4 border-t border-border">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="text-muted-foreground hover:text-foreground transition-colors py-2"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link href="/strefa-klienta" onClick={() => setIsMenuOpen(false)} className="mt-2">
-                <Button variant="outline" className="w-full gap-2 bg-transparent">
-                  <User className="w-4 h-4" />
-                  <span>Strefa klienta</span>
-                </Button>
+              <Link
+                href="/kalkulator"
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors duration-300"
+              >
+                <Calculator className="w-4 h-4" />
+                <span>Kalkulator</span>
               </Link>
+              <div className="w-px h-5 bg-border" aria-hidden="true" />
               <a href="tel:+48453633382">
-                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 gap-2">
-                  <Phone className="w-4 h-4" />
+                <Button
+                  size="sm"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2"
+                >
+                  <Phone className="w-3.5 h-3.5" />
                   <span>+48 453 633 382</span>
                 </Button>
               </a>
             </div>
-          </nav>
-        )}
-      </div>
-    </header>
+
+            {/* Right side actions */}
+            <div className="flex items-center gap-1 md:gap-2">
+              <CartIcon />
+              <a
+                href="tel:+48453633382"
+                className="lg:hidden p-2 text-primary hover:text-primary/80 transition-colors"
+                aria-label="Zadzwon"
+              >
+                <Phone className="w-5 h-5" />
+              </a>
+              <HamburgerButton
+                isOpen={isMenuOpen}
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <FullscreenMenu isOpen={isMenuOpen} onClose={closeMenu} />
+    </>
   )
 }
