@@ -378,14 +378,14 @@ export default function SprzataniePoRemonciePage() {
                   key={item.name}
                   className="bg-card border-border hover:border-primary/40 transition-colors"
                 >
-                  <CardContent className="p-6 flex items-center justify-between gap-4">
+                  <CardContent className="p-6 flex flex-col gap-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center shrink-0">
                         <item.icon className="h-5 w-5 text-primary" />
                       </div>
                       <h3 className="font-semibold text-sm">{item.name}</h3>
                     </div>
-                    <p className="text-lg font-bold text-primary whitespace-nowrap">{item.price}</p>
+                    <p className="text-lg font-bold text-primary">{item.price}</p>
                   </CardContent>
                 </Card>
               ))}

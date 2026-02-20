@@ -80,9 +80,9 @@ export function QuickContactButton() {
               <div className="p-1.5 md:p-2 bg-muted-foreground/20 rounded-full">
                 <Mail className="h-3 w-3 md:h-4 md:w-4 text-muted-foreground" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-[10px] md:text-xs text-muted-foreground">Email</p>
-                <p className="font-medium text-foreground group-hover:text-primary transition-colors text-xs md:text-sm">
+                <p className="font-medium text-foreground group-hover:text-primary transition-colors text-xs md:text-sm break-all">
                   zlotaraczka.zlecenia@gmail.com
                 </p>
               </div>
