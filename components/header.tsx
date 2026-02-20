@@ -158,7 +158,7 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
       )}
 
       {/* Menu content */}
-      <div className="relative h-full flex flex-col pt-28 md:pt-28 pb-6 px-4 md:px-12 lg:px-20 overflow-y-auto">
+      <div className="fixed inset-0 h-full flex flex-col pt-28 md:pt-28 pb-6 px-4 md:px-12 lg:px-20 overflow-y-auto">
         <div className="flex flex-col lg:flex-row lg:gap-20 flex-1">
           {/* Main navigation */}
           <nav className="flex-1 flex flex-col lg:justify-center" aria-label="Menu glowne">
@@ -227,7 +227,7 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
 
           {/* Side panel */}
           <div
-            className={`lg:w-72 flex flex-col justify-center gap-4 md:gap-8 mt-4 lg:mt-0 pt-4 lg:pt-0 border-t lg:border-t-0 border-border/20 transition-all duration-500 ${
+            className={`lg:w-72 flex flex-col justify-center gap-4 md:gap-8 mt-2 lg:mt-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-border/20 transition-all duration-500 ${
               isOpen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
             }`}
             style={{ transitionDelay: isOpen ? "700ms" : "0ms" }}
@@ -284,6 +284,11 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const closeMenu = useCallback(() => setIsMenuOpen(false), [])
+
+  // Dispatch custom event when menu opens/closes so other components can react
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("mobile-menu-toggle", { detail: { isOpen: isMenuOpen } }))
+  }, [isMenuOpen])
 
   // Close on Escape
   useEffect(() => {
