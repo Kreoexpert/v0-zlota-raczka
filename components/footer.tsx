@@ -59,6 +59,11 @@ export function Footer() {
                   Drobne remonty Warszawa
                 </Link>
               </li>
+              <li>
+                <Link href="/sprzatanie-po-remoncie" className="hover:text-foreground transition-colors">
+                  Sprzątanie po remoncie
+                </Link>
+              </li>
             </ul>
           </nav>
 

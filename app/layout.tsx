@@ -155,6 +155,12 @@ export const metadata: Metadata = {
     "złota rączka Marki",
     "fachowiec Ząbki",
     "usługi techniczne okolice Warszawy",
+    // Sprzątanie po remoncie
+    "sprzątanie po remoncie Warszawa",
+    "sprzątanie poremontowe Warszawa",
+    "zabezpieczenie mieszkania przed remontem Warszawa",
+    "zabezpieczenie podłogi remont Warszawa",
+    "mycie po remoncie Warszawa",
   ],
   authors: [{ name: "Złota Rączka Warszawa", url: "https://zlota-raczka.eu" }],
   creator: "Złota Rączka Warszawa",
