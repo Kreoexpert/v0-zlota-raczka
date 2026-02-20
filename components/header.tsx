@@ -14,6 +14,7 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
     { href: "/#uslugi", label: "Uslugi" },
     { href: "/kalkulator", label: "Kalkulator" },
     { href: "/cennik", label: "Cennik" },
+    { href: "/sprzatanie-po-remoncie", label: "Sprzatanie" },
     { href: "/zamow-fachowca", label: "Zamow fachowca" },
     { href: "/poradnik", label: "Poradnik" },
     { href: "/opinie", label: "Opinie" },
