@@ -1,14 +1,25 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Phone, Mail, X, MessageCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export function QuickContactButton() {
   const [isOpen, setIsOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // Listen for mobile menu toggle to hide on mobile
+  useEffect(() => {
+    const handleMenuToggle = (e: Event) => {
+      const customEvent = e as CustomEvent<{ isOpen: boolean }>
+      setMenuOpen(customEvent.detail.isOpen)
+    }
+    window.addEventListener("mobile-menu-toggle", handleMenuToggle)
+    return () => window.removeEventListener("mobile-menu-toggle", handleMenuToggle)
+  }, [])
 
   return (
-    <div className="fixed -left-2 md:left-0 top-1/2 -translate-y-1/2 z-50">
+    <div className={cn("fixed -left-2 md:left-0 top-1/2 -translate-y-1/2 z-50 transition-opacity duration-300", menuOpen && "max-lg:opacity-0 max-lg:pointer-events-none")}>
       {/* Panel wysuwany */}
       <div
         className={cn(

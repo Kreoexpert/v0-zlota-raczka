@@ -29,8 +29,19 @@ function getMessageText(message: { parts?: Array<{ type: string; text?: string }
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false)
   const [input, setInput] = useState("")
+  const [menuOpen, setMenuOpen] = useState(false)
   const messagesContainerRef = useRef<HTMLDivElement>(null)
   const isUserScrollingRef = useRef(false)
+
+  // Listen for mobile menu toggle to hide chatbot button on mobile
+  useEffect(() => {
+    const handleMenuToggle = (e: Event) => {
+      const customEvent = e as CustomEvent<{ isOpen: boolean }>
+      setMenuOpen(customEvent.detail.isOpen)
+    }
+    window.addEventListener("mobile-menu-toggle", handleMenuToggle)
+    return () => window.removeEventListener("mobile-menu-toggle", handleMenuToggle)
+  }, [])
 
   const { messages, sendMessage, status } = useChat({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
@@ -78,7 +89,7 @@ export function Chatbot() {
         onClick={() => setIsOpen(!isOpen)}
         className={`fixed bottom-6 right-20 z-50 flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg transition-all duration-300 hover:bg-primary/90 hover:scale-105 ${
           isOpen ? "rotate-0" : ""
-        }`}
+        } ${menuOpen ? "max-lg:!opacity-0 max-lg:!pointer-events-none max-lg:!scale-95" : ""}`}
         aria-label={isOpen ? "Zamknij czat" : "Otwórz czat"}
       >
         {isOpen ? (
@@ -98,7 +109,7 @@ export function Chatbot() {
       <div
         className={`fixed bottom-24 right-6 z-50 w-[420px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl bg-card shadow-2xl transition-all duration-300 ${
           isOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-4 scale-95 pointer-events-none"
-        }`}
+        } ${menuOpen ? "max-lg:!opacity-0 max-lg:!pointer-events-none max-lg:!scale-95" : ""}`}
       >
         <div className="bg-primary p-4 text-primary-foreground">
           <div className="flex items-center gap-3">
