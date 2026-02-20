@@ -633,11 +633,11 @@ export default function ZamowFachowcaPage() {
 
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Main Content */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 min-w-0">
               <AnimatePresence mode="wait">
                 {/* ========== STEP 1: SERVICES ========== */}
                 {step === 1 && (
-                  <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+                  <motion.div key="step1" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
                     {/* Category tiles */}
                     <h2 className="text-xl font-semibold mb-4">Co potrzebujesz?</h2>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-6">
@@ -722,15 +722,15 @@ export default function ZamowFachowcaPage() {
                                               : "bg-zinc-800/50 hover:bg-zinc-800 border border-transparent"
                                           }`}
                                         >
-                                          <div className="flex items-center gap-3">
+                                          <div className="flex items-center gap-3 min-w-0 flex-1">
                                             <div
-                                              className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
+                                              className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all shrink-0 ${
                                                 isSelected ? "bg-primary border-primary" : "border-muted-foreground/30"
                                               }`}
                                             >
                                               {isSelected && <Check className="h-3 w-3 text-primary-foreground" />}
                                             </div>
-                                            <span className="text-sm">{service.name}</span>
+                                            <span className="text-sm break-words">{service.name}</span>
                                           </div>
                                           <span className="text-sm font-semibold text-primary shrink-0 ml-2">
                                             {service.price} zl / {service.unit}
@@ -852,7 +852,7 @@ export default function ZamowFachowcaPage() {
 
                 {/* ========== STEP 2: CALENDAR ========== */}
                 {step === 2 && (
-                  <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+                  <motion.div key="step2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
                     <h2 className="text-xl font-semibold mb-4">Kiedy mamy przyjechac?</h2>
                     <p className="text-sm text-muted-foreground mb-6">
                       Wybierz preferowany termin. Potwierdzimy dostepnosc telefonicznie.
@@ -963,7 +963,7 @@ export default function ZamowFachowcaPage() {
 
                 {/* ========== STEP 3: CUSTOMER DATA ========== */}
                 {step === 3 && (
-                  <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+                  <motion.div key="step3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
                     <h2 className="text-xl font-semibold mb-4">Twoje dane</h2>
 
                     <Card>
@@ -1073,7 +1073,7 @@ export default function ZamowFachowcaPage() {
 
                 {/* ========== STEP 4: SUMMARY ========== */}
                 {step === 4 && (
-                  <motion.div key="step4" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+                  <motion.div key="step4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
                     <h2 className="text-xl font-semibold mb-4">Podsumowanie zamowienia</h2>
 
                     {/* Services summary */}
