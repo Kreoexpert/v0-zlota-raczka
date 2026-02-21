@@ -186,7 +186,7 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
                       {link.number}
                     </span>
                     <span
-                      className={`text-lg md:text-4xl lg:text-5xl font-light tracking-tight transition-all duration-300 ${
+                      className={`text-lg md:text-4xl lg:text-3xl font-light tracking-tight transition-all duration-300 ${
                         hoveredIndex === null || hoveredIndex === index
                           ? "text-foreground"
                           : "text-muted-foreground/40"
