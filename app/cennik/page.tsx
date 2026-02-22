@@ -108,33 +108,74 @@ const services = [
   },
   {
     icon: Bath,
-    title: "3) Remonty łazienek bez skuwania płytek – okładziny ścienne",
+    title: "3) Remonty łazienek – pełny cennik",
     color: "text-cyan-500",
     bgColor: "bg-cyan-500/10",
     subsections: [
       {
-        subtitle: "Montaż okładzin (robocizna)",
+        subtitle: "Prace demontażowe",
         items: [
-          { name: "Kamień w rolce", price: "180 zł / m²" },
-          { name: "Płyta węglowa", price: "220 zł / m²" },
-          { name: "Panel ścienny STONROK", price: "190 zł / m²" },
-          { name: "Płyta ścienna ROKDEKOR", price: "200 zł / m²" },
-          { name: "Fornir kamienny (np. BEIGE)", price: "210 zł / m²" },
+          { name: "Skucie płytek ściennych", price: "50–90 zł / m²" },
+          { name: "Skucie płytek podłogowych", price: "60–110 zł / m²" },
+          { name: "Demontaż wanny", price: "250–400 zł" },
+          { name: "Demontaż kabiny", price: "200–350 zł" },
+          { name: "Demontaż WC", price: "150–250 zł" },
+          { name: "Wyburzenie ścianki cegła", price: "180–250 zł / m²" },
+          { name: "Wyburzenie ścianki GK", price: "120–180 zł / m²" },
         ]
       },
       {
-        subtitle: "Przygotowanie ścian",
+        subtitle: "Instalacje hydrauliczne",
         items: [
-          { name: "Odtłuszczenie i przygotowanie powierzchni", price: "15 zł / m²" },
-          { name: "Gruntowanie", price: "8 zł / m²" },
-          { name: "Wyrównanie lokalne ścian", price: "25 zł / m²" },
+          { name: "Nowy punkt wod-kan", price: "600–900 zł" },
+          { name: "Przeniesienie punktu", price: "500–800 zł" },
+          { name: "Montaż stelaża WC", price: "600–900 zł" },
+          { name: "Montaż wanny", price: "600–1 000 zł" },
+          { name: "Montaż kabiny", price: "500–900 zł" },
+          { name: "Montaż odpływu liniowego", price: "400–700 zł" },
+          { name: "Montaż baterii podtynkowej", price: "400–700 zł" },
+          { name: "Montaż umywalki z szafką", price: "400–800 zł" },
         ]
       },
       {
-        subtitle: "Wykończenia stref mokrych",
+        subtitle: "Instalacje elektryczne",
         items: [
-          { name: "Uszczelnienia silikonowe (strefy mokre)", price: "40 zł / mb" },
-          { name: "Obróbka narożników i krawędzi", price: "40 zł / mb" },
+          { name: "Nowy punkt elektryczny", price: "180–300 zł" },
+          { name: "Nowy punkt oświetleniowy", price: "200–350 zł" },
+          { name: "Montaż LED", price: "150–300 zł" },
+          { name: "Wentylator", price: "250–400 zł" },
+        ]
+      },
+      {
+        subtitle: "Przygotowanie podłoża",
+        items: [
+          { name: "Gruntowanie", price: "15–25 zł / m²" },
+          { name: "Hydroizolacja", price: "35–55 zł / m²" },
+          { name: "Wyrównanie ścian", price: "40–90 zł / m²" },
+          { name: "Wylewka", price: "50–90 zł / m²" },
+        ]
+      },
+      {
+        subtitle: "Układanie płytek",
+        items: [
+          { name: "Płytki do 60×60", price: "120–160 zł / m²" },
+          { name: "Płytki 30×60", price: "130–170 zł / m²" },
+          { name: "Płytki 60×60", price: "150–190 zł / m²" },
+          { name: "Płytki 120×60", price: "190–260 zł / m²" },
+          { name: "Mozaika", price: "220–350 zł / m²" },
+          { name: "Cokoły", price: "40–70 zł / mb" },
+          { name: "Docinki 45°", price: "80–120 zł / mb" },
+          { name: "Fugowanie", price: "25–45 zł / m²" },
+          { name: "Silikonowanie", price: "25–40 zł / mb" },
+        ]
+      },
+      {
+        subtitle: "Zabudowy",
+        items: [
+          { name: "Sufit GK", price: "150–220 zł / m²" },
+          { name: "Zabudowa stelaża", price: "400–800 zł" },
+          { name: "Zabudowa wanny", price: "400–900 zł" },
+          { name: "Nisza", price: "500–900 zł" },
         ]
       }
     ]
@@ -405,10 +446,16 @@ export default function CennikPage() {
               Potrzebujesz dokładnej wyceny? Skontaktuj się z nami!
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/#kontakt">
+              <Link href="/kalkulator">
                 <Button size="lg" className="w-full sm:w-auto">
-                  Wyślij zapytanie
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <Calculator className="mr-2 h-4 w-4" />
+                  Oblicz koszt usługi
+                </Button>
+              </Link>
+              <Link href="/zamow-fachowca">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent">
+                  <ArrowRight className="mr-2 h-4 w-4" />
+                  Zamów fachowca
                 </Button>
               </Link>
               <a href="tel:+48453633382">

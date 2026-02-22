@@ -6,7 +6,7 @@ import {
   Layers, Thermometer, Bath, PaintBucket, Zap, Droplets, Sofa, Hammer, DoorOpen, Wrench,
   Check, ChevronLeft, ChevronRight, Calendar, Clock, Sun, Sunset, Moon,
   Phone, User, Mail, MapPin, FileText, Send, Loader2, CheckCircle, AlertCircle,
-  ArrowLeft, ArrowRight, ShieldCheck, Star, BadgeCheck, HelpCircle,
+  ArrowLeft, ArrowRight, ShieldCheck, Star, BadgeCheck, HelpCircle, Calculator,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -67,18 +67,38 @@ const serviceCategories = [
   {
     id: "lazienka",
     name: "Lazienki",
-    fullName: "Remonty lazienek bez skuwania plytek",
+    fullName: "Remonty lazienek - pelny cennik",
     icon: Bath,
     color: "text-cyan-500",
     bgColor: "bg-cyan-500/10",
     borderColor: "border-cyan-500/30",
     services: [
-      { id: "kamien-w-rolce", name: "Kamien w rolce", price: 180, unit: "m\u00B2" },
-      { id: "plyta-weglowa", name: "Plyta weglowa", price: 220, unit: "m\u00B2" },
-      { id: "panel-stonrok", name: "Panel scienny STONROK", price: 190, unit: "m\u00B2" },
-      { id: "fornir-kamienny", name: "Fornir kamienny", price: 210, unit: "m\u00B2" },
-      { id: "uszczelnienia-silikon", name: "Uszczelnienia silikonowe", price: 40, unit: "mb" },
-      { id: "obrobka-naroznikow", name: "Obrobka naroznikow", price: 40, unit: "mb" },
+      { id: "skucie-scienne", name: "Skucie plytek sciennych", price: 70, unit: "m\u00B2" },
+      { id: "skucie-podlogowe", name: "Skucie plytek podlogowych", price: 85, unit: "m\u00B2" },
+      { id: "demontaz-wanny", name: "Demontaz wanny", price: 325, unit: "szt." },
+      { id: "demontaz-kabiny", name: "Demontaz kabiny", price: 275, unit: "szt." },
+      { id: "demontaz-wc", name: "Demontaz WC", price: 200, unit: "szt." },
+      { id: "nowy-punkt-wodkan", name: "Nowy punkt wod-kan", price: 750, unit: "szt." },
+      { id: "montaz-stelaza-wc", name: "Montaz stelaza WC", price: 750, unit: "szt." },
+      { id: "montaz-wanny", name: "Montaz wanny", price: 800, unit: "szt." },
+      { id: "montaz-kabiny-prysznic", name: "Montaz kabiny prysznicowej", price: 700, unit: "szt." },
+      { id: "montaz-odplyw-liniowy", name: "Montaz odplywu liniowego", price: 550, unit: "szt." },
+      { id: "montaz-bateria-podtynkowa", name: "Montaz baterii podtynkowej", price: 550, unit: "szt." },
+      { id: "montaz-umywalka-szafka", name: "Montaz umywalki z szafka", price: 600, unit: "szt." },
+      { id: "gruntowanie-lazienka", name: "Gruntowanie", price: 20, unit: "m\u00B2" },
+      { id: "hydroizolacja", name: "Hydroizolacja", price: 45, unit: "m\u00B2" },
+      { id: "wyrownianie-scian-laz", name: "Wyrownanie scian", price: 65, unit: "m\u00B2" },
+      { id: "wylewka-lazienka", name: "Wylewka", price: 70, unit: "m\u00B2" },
+      { id: "plytki-do-60x60", name: "Plytki do 60x60", price: 140, unit: "m\u00B2" },
+      { id: "plytki-60x60", name: "Plytki 60x60", price: 170, unit: "m\u00B2" },
+      { id: "plytki-120x60", name: "Plytki 120x60", price: 225, unit: "m\u00B2" },
+      { id: "mozaika", name: "Mozaika", price: 285, unit: "m\u00B2" },
+      { id: "fugowanie", name: "Fugowanie", price: 35, unit: "m\u00B2" },
+      { id: "silikonowanie-lazienka", name: "Silikonowanie", price: 32, unit: "mb" },
+      { id: "sufit-gk", name: "Sufit GK", price: 185, unit: "m\u00B2" },
+      { id: "zabudowa-stelaza", name: "Zabudowa stelaza", price: 600, unit: "szt." },
+      { id: "zabudowa-wanny", name: "Zabudowa wanny", price: 650, unit: "szt." },
+      { id: "nisza-lazienka", name: "Nisza", price: 700, unit: "szt." },
     ],
   },
   {
@@ -1272,23 +1292,31 @@ export default function ZamowFachowcaPage() {
                     </p>
                   ) : (
                     <>
-                      <div className="space-y-2 mb-4 max-h-48 overflow-y-auto scrollbar-thin">
-                        {selectedServices.map((s) => (
-                          <div key={s.serviceId} className="flex justify-between text-sm">
-                            <span className="text-muted-foreground truncate mr-2">
-                              {s.name} x{s.quantity}
-                            </span>
-                            <span className="font-medium shrink-0">{s.price * s.quantity} zl</span>
-                          </div>
-                        ))}
-                        {customServiceDescription.trim() && (
-                          <div className="flex justify-between text-sm">
-                            <span className="text-muted-foreground truncate mr-2">
-                              Inna usluga (opis)
-                            </span>
-                            <span className="font-medium shrink-0 text-primary text-xs">Wycena indyw.</span>
-                          </div>
-                        )}
+                      {/* Oblicz koszt uslugi - detailed breakdown */}
+                      <div className="mb-3 p-3 bg-zinc-800/50 rounded-lg border border-zinc-700">
+                        <h4 className="text-xs font-semibold mb-2 flex items-center gap-1.5 text-primary uppercase tracking-wide">
+                          <Calculator className="h-3.5 w-3.5" />
+                          Oblicz koszt uslugi
+                        </h4>
+                        <div className="space-y-1.5 max-h-48 overflow-y-auto scrollbar-thin">
+                          {selectedServices.map((s) => (
+                            <div key={s.serviceId} className="flex justify-between text-xs py-1 border-b border-zinc-700/50 last:border-0">
+                              <div className="flex-1 min-w-0 mr-2">
+                                <span className="text-muted-foreground truncate block">{s.name}</span>
+                                <span className="text-muted-foreground/70">{s.quantity} {s.unit} x {s.price} zl</span>
+                              </div>
+                              <span className="font-medium shrink-0 text-primary">{s.price * s.quantity} zl</span>
+                            </div>
+                          ))}
+                          {customServiceDescription.trim() && (
+                            <div className="flex justify-between text-xs py-1">
+                              <span className="text-muted-foreground truncate mr-2">
+                                Inna usluga (opis)
+                              </span>
+                              <span className="font-medium shrink-0 text-primary text-xs">Wycena indyw.</span>
+                            </div>
+                          )}
+                        </div>
                       </div>
                       <div className="border-t border-zinc-700 pt-3 space-y-1">
                         <div className="flex justify-between text-sm">
@@ -1297,7 +1325,7 @@ export default function ZamowFachowcaPage() {
                         </div>
                         {isUrgent && (
                           <div className="flex justify-between text-sm text-red-500">
-                            <span>Pilnosc:</span>
+                            <span>Pilnosc (+50%):</span>
                             <span>+{Math.round(totalPrice.services * 0.5)} zl</span>
                           </div>
                         )}
@@ -1309,7 +1337,6 @@ export default function ZamowFachowcaPage() {
                           <span>Razem:</span>
                           <span className="text-primary">{totalPrice.total} zl</span>
                         </div>
-
                       </div>
                     </>
                   )}
@@ -1329,6 +1356,19 @@ export default function ZamowFachowcaPage() {
                       )}
                     </div>
                   )}
+                </CardContent>
+              </Card>
+
+              {/* Kalkulator link */}
+              <Card className="bg-zinc-900/50 border-zinc-800">
+                <CardContent className="pt-6">
+                  <Link href="/kalkulator">
+                    <Button variant="outline" className="w-full bg-transparent border-primary/30 hover:bg-primary/10">
+                      <Calculator className="mr-2 h-4 w-4 text-primary" />
+                      Oblicz koszt w kalkulatorze
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
 

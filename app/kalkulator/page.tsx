@@ -111,21 +111,45 @@ const serviceCategories = [
   },
   {
     id: "lazienka",
-    name: "Remonty lazienek bez skuwania plytek",
+    name: "Remonty lazienek - pelny cennik",
     icon: Bath,
     color: "text-cyan-500",
     bgColor: "bg-cyan-500/10",
     services: [
-      { id: "kamien-w-rolce", name: "Kamien w rolce", price: 180, unit: "m2" },
-      { id: "plyta-weglowa", name: "Plyta weglowa", price: 220, unit: "m2" },
-      { id: "panel-stonrok", name: "Panel scienny STONROK", price: 190, unit: "m2" },
-      { id: "plyta-rokdekor", name: "Plyta scienna ROKDEKOR", price: 200, unit: "m2" },
-      { id: "fornir-kamienny", name: "Fornir kamienny (np. BEIGE)", price: 210, unit: "m2" },
-      { id: "odtluszczenie-lazienka", name: "Odtluszczenie i przygotowanie", price: 15, unit: "m2" },
-      { id: "gruntowanie-lazienka", name: "Gruntowanie", price: 8, unit: "m2" },
-      { id: "wyrownianie-scian", name: "Wyrownanie lokalne scian", price: 25, unit: "m2" },
-      { id: "uszczelnienia-silikon", name: "Uszczelnienia silikonowe (strefy mokre)", price: 40, unit: "mb" },
-      { id: "obrobka-naroznikow", name: "Obrobka naroznikow i krawedzi", price: 40, unit: "mb" },
+      { id: "skucie-scienne", name: "Skucie plytek sciennych", price: 70, unit: "m2" },
+      { id: "skucie-podlogowe", name: "Skucie plytek podlogowych", price: 85, unit: "m2" },
+      { id: "demontaz-wanny", name: "Demontaz wanny", price: 325, unit: "szt" },
+      { id: "demontaz-kabiny", name: "Demontaz kabiny", price: 275, unit: "szt" },
+      { id: "demontaz-wc", name: "Demontaz WC", price: 200, unit: "szt" },
+      { id: "nowy-punkt-wodkan", name: "Nowy punkt wod-kan", price: 750, unit: "szt" },
+      { id: "przeniesienie-punktu", name: "Przeniesienie punktu", price: 650, unit: "szt" },
+      { id: "montaz-stelaza-wc", name: "Montaz stelaza WC", price: 750, unit: "szt" },
+      { id: "montaz-wanny", name: "Montaz wanny", price: 800, unit: "szt" },
+      { id: "montaz-kabiny-prysznic", name: "Montaz kabiny prysznicowej", price: 700, unit: "szt" },
+      { id: "montaz-odplyw-liniowy", name: "Montaz odplywu liniowego", price: 550, unit: "szt" },
+      { id: "montaz-bateria-podtynkowa", name: "Montaz baterii podtynkowej", price: 550, unit: "szt" },
+      { id: "montaz-umywalka-szafka", name: "Montaz umywalki z szafka", price: 600, unit: "szt" },
+      { id: "punkt-elektryczny-laz", name: "Nowy punkt elektryczny", price: 240, unit: "szt" },
+      { id: "punkt-oswietleniowy", name: "Nowy punkt oswietleniowy", price: 275, unit: "szt" },
+      { id: "montaz-led-lazienka", name: "Montaz LED", price: 225, unit: "szt" },
+      { id: "wentylator-lazienka", name: "Wentylator", price: 325, unit: "szt" },
+      { id: "gruntowanie-lazienka", name: "Gruntowanie", price: 20, unit: "m2" },
+      { id: "hydroizolacja", name: "Hydroizolacja", price: 45, unit: "m2" },
+      { id: "wyrownianie-scian-laz", name: "Wyrownanie scian", price: 65, unit: "m2" },
+      { id: "wylewka-lazienka", name: "Wylewka", price: 70, unit: "m2" },
+      { id: "plytki-do-60x60", name: "Plytki do 60x60", price: 140, unit: "m2" },
+      { id: "plytki-30x60", name: "Plytki 30x60", price: 150, unit: "m2" },
+      { id: "plytki-60x60", name: "Plytki 60x60", price: 170, unit: "m2" },
+      { id: "plytki-120x60", name: "Plytki 120x60", price: 225, unit: "m2" },
+      { id: "mozaika", name: "Mozaika", price: 285, unit: "m2" },
+      { id: "cokoly", name: "Cokoly", price: 55, unit: "mb" },
+      { id: "docinki-45", name: "Docinki 45 stopni", price: 100, unit: "mb" },
+      { id: "fugowanie", name: "Fugowanie", price: 35, unit: "m2" },
+      { id: "silikonowanie-lazienka", name: "Silikonowanie", price: 32, unit: "mb" },
+      { id: "sufit-gk", name: "Sufit GK", price: 185, unit: "m2" },
+      { id: "zabudowa-stelaza", name: "Zabudowa stelaza", price: 600, unit: "szt" },
+      { id: "zabudowa-wanny", name: "Zabudowa wanny", price: 650, unit: "szt" },
+      { id: "nisza-lazienka", name: "Nisza", price: 700, unit: "szt" },
     ]
   },
   {
@@ -871,12 +895,72 @@ export default function KalkulatorPage() {
                       </div>
                     </div>
 
+                    {/* Oblicz koszt uslugi - detailed breakdown */}
+                    {selectedServices.length > 0 && (
+                      <div className="mb-4 p-4 bg-zinc-800/50 rounded-lg border border-zinc-700">
+                        <h4 className="text-sm font-semibold mb-3 flex items-center gap-2">
+                          <Calculator className="h-4 w-4 text-primary" />
+                          Oblicz koszt uslugi
+                        </h4>
+                        <div className="space-y-2 text-xs">
+                          {selectedServices.map((item) => {
+                            const category = serviceCategories.find(c => c.id === item.categoryId)
+                            return (
+                              <div key={item.serviceId} className="flex items-center justify-between py-1.5 border-b border-zinc-700/50 last:border-0">
+                                <div className="flex-1 min-w-0">
+                                  <span className="truncate block">{item.service.name}</span>
+                                  <span className="text-muted-foreground">
+                                    {item.quantity} {getUnitLabel(item.service.unit, item.quantity)} x {item.service.price} zl
+                                  </span>
+                                </div>
+                                <span className="font-semibold ml-2 text-primary">{item.service.price * item.quantity} zl</span>
+                              </div>
+                            )
+                          })}
+                        </div>
+                        <div className="mt-3 pt-3 border-t border-zinc-700 space-y-1.5 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Suma uslug:</span>
+                            <span>{totalPrice.services} zl</span>
+                          </div>
+                          {urgency === "pilna" && (
+                            <div className="flex justify-between text-red-400">
+                              <span>Pilnosc (+50%):</span>
+                              <span>+{Math.round(totalPrice.services * 0.5)} zl</span>
+                            </div>
+                          )}
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Dojazd:</span>
+                            <span>{totalPrice.delivery} zl</span>
+                          </div>
+                          {totalPrice.belowMinimum && (
+                            <div className="text-xs text-yellow-500 flex items-center gap-1">
+                              <Info className="h-3 w-3" />
+                              Min. wartosc zlecenia: 300 zl
+                            </div>
+                          )}
+                          <div className="flex justify-between font-bold text-base pt-2 border-t border-zinc-700">
+                            <span>RAZEM:</span>
+                            <span className="text-primary">{totalPrice.total} zl</span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     <p className="text-xs text-muted-foreground mb-4">
                       * Cena orientacyjna. Dokladna wycena po kontakcie telefonicznym lub oględzinach.
                       Ceny dotycza robocizny - materialy po stronie klienta.
                     </p>
 
                     <div className="space-y-3">
+                      {/* Zamow fachowca button */}
+                      <Link href="/zamow-fachowca">
+                        <Button size="lg" variant="outline" className="w-full bg-transparent border-primary/30 hover:bg-primary/10 mb-3">
+                          <ArrowRight className="mr-2 h-4 w-4" />
+                          Zamow fachowca online
+                        </Button>
+                      </Link>
+                      
                       {/* Phone Dialog */}
                       <Dialog open={phoneDialogOpen} onOpenChange={setPhoneDialogOpen}>
                         <DialogTrigger asChild>
