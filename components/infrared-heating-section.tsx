@@ -15,7 +15,7 @@ import Image from "next/image"
 const pricingData = {
   heatingSystems: [
     { name: "Montaż folii grzewczych pod panele laminowane i podłogi pływające", price: "80 zł / m²" },
-    { name: "Montaż mat grzewczych pod płytki i gres", price: "90 zł / m²" },
+    { name: "Montaż mat grzewczych pod płytki i gres", price: "95 zł / m²" },
   ],
   installation: [
     { name: "Montaż termostatu manualnego", price: "150 zł / szt." },
