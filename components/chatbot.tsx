@@ -123,7 +123,7 @@ export function Chatbot() {
               />
             </div>
             <div>
-              <h3 className="font-semibold">Asystent Zlotej Raczki</h3>
+              <h3 className="font-semibold">Asystent Złotej Rączki</h3>
               <p className="text-xs opacity-80">Zasilany przez ChatGPT</p>
             </div>
           </div>
@@ -149,7 +149,7 @@ export function Chatbot() {
               </div>
               <div className="max-w-[80%] rounded-2xl px-4 py-2 text-sm bg-card text-card-foreground shadow-sm">
                 <p className="whitespace-pre-line">
-                  Dzien dobry! Jestem wirtualnym asystentem Zlotej Raczki zasilanym przez AI. W czym moge Panstwu pomoc?
+                  Dzień dobry! Jestem wirtualnym asystentem Złotej Rączki zasilanym przez AI. W czym mogę Państwu pomóc?
                 </p>
               </div>
             </div>
@@ -224,7 +224,7 @@ export function Chatbot() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Napisz wiadomosc..."
+              placeholder="Napisz wiadomość..."
               className="flex-1 rounded-full border border-input bg-background px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               disabled={isLoading}
             />

@@ -50,12 +50,12 @@ export default async function OpiniePage() {
             <div className="max-w-3xl mx-auto text-center">
               <Badge variant="secondary" className="mb-4">
                 <Star className="w-3 h-3 mr-1 fill-current" />
-                Opinie klientow
+                Opinie klientów
               </Badge>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">Co mowia o nas klienci</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-4">Co mówią o nas klienci</h1>
               <p className="text-lg text-muted-foreground mb-8">
-                Dziekujemy za zaufanie! Przeczytaj opinie naszych zadowolonych klientow i podziel
-                sie wlasnym doswiadczeniem.
+                Dziękujemy za zaufanie! Przeczytaj opinie naszych zadowolonych klientów i podziel
+                się własnym doświadczeniem.
               </p>
 
               {/* Stats */}
@@ -70,7 +70,7 @@ export default async function OpiniePage() {
                       />
                     ))}
                   </div>
-                  <p className="text-sm text-muted-foreground">Srednia ocena</p>
+                  <p className="text-sm text-muted-foreground">Średnia ocena</p>
                 </div>
                 <div className="text-center">
                   <div className="text-4xl font-bold text-primary">{totalReviews}</div>
@@ -151,7 +151,7 @@ export default async function OpiniePage() {
                       </div>
                       {review.admin_response && (
                         <div className="mt-4 pl-4 border-l-2 border-primary/50 bg-primary/5 p-3 rounded-r-lg">
-                          <p className="text-xs font-semibold text-primary mb-1">Odpowiedz Zlotej Raczki:</p>
+                          <p className="text-xs font-semibold text-primary mb-1">Odpowiedź Złotej Rączki:</p>
                           <p className="text-sm text-muted-foreground leading-relaxed">{review.admin_response}</p>
                         </div>
                       )}
@@ -162,7 +162,7 @@ export default async function OpiniePage() {
                 <div className="col-span-full text-center py-12">
                   <Star className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
                   <h2 className="text-xl font-bold mb-2">Brak opinii</h2>
-                  <p className="text-muted-foreground">Badz pierwsza osoba, ktora wystawi opinie!</p>
+                  <p className="text-muted-foreground">Bądź pierwszą osobą, która wystawi opinię!</p>
                 </div>
               )}
             </div>
@@ -174,9 +174,9 @@ export default async function OpiniePage() {
           <div className="container mx-auto px-4">
             <div className="max-w-2xl mx-auto">
               <div className="text-center mb-8">
-                <h2 className="text-2xl font-bold mb-2">Dodaj swoja opinie</h2>
+                <h2 className="text-2xl font-bold mb-2">Dodaj swoją opinię</h2>
                 <p className="text-muted-foreground">
-                  Korzystales z naszych uslug? Podziel sie swoim doswiadczeniem!
+                  Korzystałeś z naszych usług? Podziel się swoim doświadczeniem!
                 </p>
               </div>
               <ReviewForm />
