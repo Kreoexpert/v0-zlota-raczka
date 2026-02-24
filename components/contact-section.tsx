@@ -209,7 +209,7 @@ export function ContactSection() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5" aria-label="Formularz kontaktowy">
+            <form onSubmit={handleSubmit} className="space-y-5" aria-label="Formularz kontaktowy" suppressHydrationWarning>
               <div>
                 <Label htmlFor="name" className="text-foreground">
                   Imię i nazwisko{" "}
