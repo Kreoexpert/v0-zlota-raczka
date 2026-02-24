@@ -14,9 +14,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch"
 import { 
   Calendar, Clock, Plus, Trash2, Check, X, Phone, Mail, User, Lock, LogOut, 
-  ChevronLeft, ChevronRight, FileText, Star, Edit, Eye, Save, MessageSquare, Upload, ImageIcon, Loader2, ArrowLeft, Home
+  ChevronLeft, ChevronRight, FileText, Star, Edit, Eye, Save, MessageSquare, Upload, ImageIcon, Loader2, ArrowLeft, Home, Layout
 } from "lucide-react"
 import Link from "next/link"
+import { AdminSectionsTab } from "@/components/admin-sections-tab"
 
 const ADMIN_PASSWORD = "1.Kuba1212"
 
@@ -885,8 +886,12 @@ export default function AdminPage() {
                   {pendingReviews.length}
                 </span>
               )}
-            </TabsTrigger>
-          </TabsList>
+</TabsTrigger>
+<TabsTrigger value="sections" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+  <Layout className="h-4 w-4 mr-1" />
+  Sekcje
+</TabsTrigger>
+</TabsList>
 
           {/* TERMINY TAB */}
           <TabsContent value="slots" className="space-y-6">
@@ -1646,6 +1651,11 @@ export default function AdminPage() {
                 )}
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Sections Tab */}
+          <TabsContent value="sections">
+            <AdminSectionsTab />
           </TabsContent>
         </Tabs>
       </main>

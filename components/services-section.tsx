@@ -35,20 +35,24 @@ const services = [
   },
 ]
 
-export function ServicesSection() {
+interface ServicesSectionProps {
+  title?: string
+  subtitle?: string
+  description?: string
+}
+
+export function ServicesSection({ title, subtitle, description }: ServicesSectionProps) {
   return (
     <section id="uslugi" className="py-16 md:py-24 bg-secondary/30" aria-labelledby="services-heading">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <header className="text-center mb-12 md:mb-16">
-          <span className="text-primary text-sm font-medium tracking-wider uppercase">Nasze usługi</span>
+          <span className="text-primary text-sm font-medium tracking-wider uppercase">{subtitle || "Nasze usługi"}</span>
           <h2 id="services-heading" className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4 text-balance">
-            Kompleksowe usługi techniczne w Warszawie i okolicach
+            {title || "Kompleksowe usługi techniczne w Warszawie i okolicach"}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Oferujemy szeroki zakres usług naprawczych i montażowych. Hydraulik, elektryk, złota rączka obsługujemy
-            mieszkania, domy, biura i lokale usługowe na terenie całej Warszawy: Mokotów, Ursynów, Wola, Ochota,
-            Śródmieście, Praga i inne dzielnice.
+            {description || "Oferujemy szeroki zakres usług naprawczych i montażowych. Hydraulik, elektryk, złota rączka obsługujemy mieszkania, domy, biura i lokale usługowe na terenie całej Warszawy: Mokotów, Ursynów, Wola, Ochota, Śródmieście, Praga i inne dzielnice."}
           </p>
         </header>
 

@@ -25,7 +25,13 @@ const services = [
   { value: "inne", label: "Inne" },
 ]
 
-export function ContactSection() {
+interface ContactSectionProps {
+  title?: string
+  subtitle?: string
+  description?: string
+}
+
+export function ContactSection({ title, subtitle, description }: ContactSectionProps) {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -107,13 +113,12 @@ export function ContactSection() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Contact Info */}
           <div>
-            <span className="text-primary text-sm font-medium tracking-wider uppercase">Kontakt</span>
+            <span className="text-primary text-sm font-medium tracking-wider uppercase">{subtitle || "Kontakt"}</span>
             <h2 id="contact-heading" className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-6 text-balance">
-              Potrzebujesz pomocy? Skontaktuj się z nami
+              {title || "Potrzebujesz pomocy? Skontaktuj się z nami"}
             </h2>
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              Zadzwoń lub napisz – odpowiemy na wszystkie pytania i umówimy usługę w dogodnym dla Ciebie terminie.
-              Działamy na terenie Warszawy i okolic.
+              {description || "Zadzwoń lub napisz – odpowiemy na wszystkie pytania i umówimy usługę w dogodnym dla Ciebie terminie. Działamy na terenie Warszawy i okolic."}
             </p>
 
             <div className="space-y-4 mb-8" itemScope itemType="https://schema.org/LocalBusiness">

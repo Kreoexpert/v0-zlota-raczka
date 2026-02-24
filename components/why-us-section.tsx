@@ -25,20 +25,25 @@ const reasons = [
   },
 ]
 
-export function WhyUsSection() {
+interface WhyUsSectionProps {
+  title?: string
+  subtitle?: string
+  description?: string
+}
+
+export function WhyUsSection({ title, subtitle, description }: WhyUsSectionProps) {
   return (
     <section id="dlaczego-my" className="py-16 md:py-24 overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Content */}
           <div>
-            <span className="text-primary text-sm font-medium tracking-wider uppercase">Dlaczego my</span>
+            <span className="text-primary text-sm font-medium tracking-wider uppercase">{subtitle || "Dlaczego my"}</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-6 text-balance">
-              Profesjonalizm i jakość w każdym detalu
+              {title || "Profesjonalizm i jakość w każdym detalu"}
             </h2>
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              Wyróżnia nas podejście do klienta i dbałość o jakość wykonania. Każde zlecenie traktujemy indywidualnie, a
-              Twoje zadowolenie jest dla nas najważniejsze.
+              {description || "Wyróżnia nas podejście do klienta i dbałość o jakość wykonania. Każde zlecenie traktujemy indywidualnie, a Twoje zadowolenie jest dla nas najważniejsze."}
             </p>
 
             <div className="grid sm:grid-cols-2 gap-6">

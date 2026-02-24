@@ -2,7 +2,12 @@ import { Phone, Calendar } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
-export function HeroSection() {
+interface HeroSectionProps {
+  title?: string
+  description?: string
+}
+
+export function HeroSection({ title, description }: HeroSectionProps) {
   return (
     <section
       id="start"
@@ -52,12 +57,11 @@ export function HeroSection() {
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 text-balance">
-            Usługi Techniczne i Remontowe <span className="text-primary">Warszawa i okolice</span>
+            {title || <>Usługi Techniczne i Remontowe <span className="text-primary">Warszawa i okolice</span></>}
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-            Profesjonalna pomoc techniczna w domu i firmie. Hydraulika, elektryka, montaż mebli, układanie paneli oraz
-            instalacja mat i folii grzewczych. Uczciwe ceny i gwarancja na wykonane prace.
+            {description || "Profesjonalna pomoc techniczna w domu i firmie. Hydraulika, elektryka, montaż mebli, układanie paneli oraz instalacja mat i folii grzewczych. Uczciwe ceny i gwarancja na wykonane prace."}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

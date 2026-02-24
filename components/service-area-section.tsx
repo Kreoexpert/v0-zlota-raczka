@@ -16,7 +16,13 @@ const districts = [
   "Włochy",
 ]
 
-export function ServiceAreaSection() {
+interface ServiceAreaSectionProps {
+  title?: string
+  subtitle?: string
+  description?: string
+}
+
+export function ServiceAreaSection({ title, subtitle, description }: ServiceAreaSectionProps) {
   return (
     <section
       id="obszar"
@@ -48,12 +54,12 @@ export function ServiceAreaSection() {
 
           {/* Content */}
           <div className="order-1 lg:order-2">
-            <span className="text-primary text-sm font-medium tracking-wider uppercase">Obszar działania</span>
+            <span className="text-primary text-sm font-medium tracking-wider uppercase">{subtitle || "Obszar działania"}</span>
             <h2 id="area-heading" className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-6 text-balance">
-              Hydraulik i elektryk Warszawa
+              {title || "Hydraulik i elektryk Warszawa"}
             </h2>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              Działamy na terenie całej Warszawy we wszystkich dzielnicach. Szybki dojazd do każdej lokalizacji.
+              {description || "Działamy na terenie całej Warszawy we wszystkich dzielnicach. Szybki dojazd do każdej lokalizacji."}
             </p>
 
             <div className="mb-6">

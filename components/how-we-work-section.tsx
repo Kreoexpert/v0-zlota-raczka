@@ -21,19 +21,24 @@ const steps = [
   },
 ]
 
-export function HowWeWorkSection() {
+interface HowWeWorkSectionProps {
+  title?: string
+  subtitle?: string
+  description?: string
+}
+
+export function HowWeWorkSection({ title, subtitle, description }: HowWeWorkSectionProps) {
   return (
     <section id="jak-dzialamy" className="py-16 md:py-24 bg-secondary/30">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12 md:mb-16">
-          <span className="text-primary text-sm font-medium tracking-wider uppercase">Jak działamy</span>
+          <span className="text-primary text-sm font-medium tracking-wider uppercase">{subtitle || "Jak działamy"}</span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4 text-balance">
-            Prosta współpraca w 3 krokach
+            {title || "Prosta współpraca w 3 krokach"}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Proces zlecenia jest prosty i przejrzysty. Od kontaktu do realizacji wszystko szybko i bez zbędnych
-            formalności.
+            {description || "Proces zlecenia jest prosty i przejrzysty. Od kontaktu do realizacji wszystko szybko i bez zbędnych formalności."}
           </p>
         </div>
 

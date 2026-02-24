@@ -68,19 +68,24 @@ const benefits = [
   },
 ]
 
-export function BathroomRenovationSection() {
+interface BathroomRenovationSectionProps {
+  title?: string
+  subtitle?: string
+  description?: string
+}
+
+export function BathroomRenovationSection({ title, subtitle, description }: BathroomRenovationSectionProps) {
   return (
     <section id="lazienki" className="py-16 md:py-24 bg-background" aria-labelledby="bathroom-heading">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <header className="text-center mb-12 md:mb-16">
-          <span className="text-primary text-sm font-medium tracking-wider uppercase">Nowość w ofercie</span>
+          <span className="text-primary text-sm font-medium tracking-wider uppercase">{subtitle || "Nowość w ofercie"}</span>
           <h2 id="bathroom-heading" className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4 text-balance">
-            Remonty lazienek i ukladanie plytek
+            {title || "Remonty lazienek i ukladanie plytek"}
           </h2>
           <p className="text-muted-foreground max-w-3xl mx-auto">
-            Specjalizujemy sie w remontach lazienek bez skuwania plytek oraz profesjonalnym ukladaniu plytek ceramicznych i gresowych. 
-            Pracujemy precyzyjnie, estetycznie i zgodnie ze sztuka budowlana. Czas realizacji od 5 do 14 dni w zaleznosci od powierzchni.
+            {description || "Specjalizujemy sie w remontach lazienek bez skuwania plytek oraz profesjonalnym ukladaniu plytek ceramicznych i gresowych. Pracujemy precyzyjnie, estetycznie i zgodnie ze sztuka budowlana. Czas realizacji od 5 do 14 dni w zaleznosci od powierzchni."}
           </p>
         </header>
 

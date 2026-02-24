@@ -39,7 +39,12 @@ const faqs = [
   }
 ]
 
-export function FaqSection() {
+interface FaqSectionProps {
+  title?: string
+  description?: string
+}
+
+export function FaqSection({ title, description }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   const toggleFaq = (index: number) => {
@@ -61,10 +66,10 @@ export function FaqSection() {
             <span className="text-sm font-medium">FAQ</span>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Najczęściej zadawane <span className="text-primary">pytania</span>
+            {title || <>Najczęściej zadawane <span className="text-primary">pytania</span></>}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Znajdź odpowiedzi na najpopularniejsze pytania. Jeśli nie znajdziesz tu odpowiedzi, skontaktuj się z nami.
+            {description || "Znajdź odpowiedzi na najpopularniejsze pytania. Jeśli nie znajdziesz tu odpowiedzi, skontaktuj się z nami."}
           </p>
         </motion.div>
 
