@@ -1,6 +1,7 @@
 "use client"
 
 import { Bath, Layers, CheckCircle2, Sparkles, Clock, ShieldCheck, FileText } from "lucide-react"
+import { BathroomBeforeAfter } from "@/components/bathroom-before-after"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -99,8 +100,11 @@ export function BathroomRenovationSection() {
           ))}
         </div>
 
+        {/* Before & After Section */}
+        <BathroomBeforeAfter />
+
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-8 mt-12">
           {/* Bathroom Renovation Card */}
           <article className="p-6 md:p-8 rounded-xl bg-card border border-border">
             <div className="flex items-center gap-4 mb-6">
