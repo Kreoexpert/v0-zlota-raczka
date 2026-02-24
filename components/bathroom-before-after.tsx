@@ -1,7 +1,9 @@
 "use client"
 
 import { useState, useRef, useCallback, useEffect } from "react"
-import { ArrowLeftRight, Flame, Droplets, ShieldCheck, Layers, Bath, Wrench } from "lucide-react"
+import { ArrowLeftRight, Flame, Droplets, ShieldCheck, Layers, Bath, Wrench, Phone, MessageSquare, ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 interface BeforeAfterItem {
   before: string
@@ -177,10 +179,32 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
         )}
       </div>
 
-      {/* Project label */}
-      <p className="text-center text-sm font-medium text-muted-foreground italic">
-        {label}
-      </p>
+      {/* Work details card directly under the photo */}
+      <div className="rounded-xl border border-border bg-card/50 overflow-hidden">
+        <div className="px-4 py-3 border-b border-border bg-primary/5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
+              <Wrench className="w-3.5 h-3.5 text-primary" />
+            </div>
+            <div>
+              <h4 className="font-semibold text-foreground text-sm">{label}</h4>
+              <p className="text-xs text-muted-foreground">Zakres wykonanych prac</p>
+            </div>
+          </div>
+        </div>
+        <div className="px-4 py-3">
+          <ul className="space-y-2">
+            {workDetails.map((detail, i) => (
+              <li key={i} className="flex items-center gap-2.5">
+                <span className="flex items-center justify-center w-6 h-6 rounded-md bg-primary/10 text-primary shrink-0">
+                  {detail.icon}
+                </span>
+                <span className="text-sm text-foreground/90">{detail.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   )
 }
@@ -297,30 +321,34 @@ export function BathroomBeforeAfter() {
             </p>
           </div>
 
-          {/* Work details card - scope of realized project */}
-          <div className="rounded-xl border border-border bg-card/50 overflow-hidden">
-            <div className="px-5 py-4 border-b border-border bg-primary/5">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <Wrench className="w-4 h-4 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-foreground text-sm">Ostatnia realizacja</h4>
-                  <p className="text-xs text-muted-foreground">Zakres wykonanych prac</p>
-                </div>
+          {/* CTA consultation card */}
+          <div className="p-6 rounded-xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border border-primary/20 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="relative">
+              <h4 className="text-lg font-semibold text-foreground mb-2">
+                Planujesz remont łazienki?
+              </h4>
+              <p className="text-sm text-muted-foreground mb-5">
+                Umów się na bezpłatną wycenę. Przyjedziemy, ocenimy zakres prac i przedstawimy dokładny kosztorys - bez zobowiązań.
+              </p>
+              <div className="space-y-3">
+                <Button asChild size="lg" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+                  <a href="tel:+48123456789">
+                    <Phone className="w-4 h-4 mr-2" />
+                    Zadzwoń: 123 456 789
+                  </a>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="w-full bg-transparent border-primary/30 hover:bg-primary/10 text-foreground">
+                  <Link href="#kontakt">
+                    <MessageSquare className="w-4 h-4 mr-2" />
+                    Napisz do nas
+                  </Link>
+                </Button>
               </div>
-            </div>
-            <div className="p-5">
-              <ul className="space-y-3">
-                {workDetails.map((detail, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary shrink-0">
-                      {detail.icon}
-                    </span>
-                    <span className="text-sm text-foreground/90 leading-snug">{detail.text}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+                <ArrowRight className="w-3 h-3 text-primary" />
+                <span>Odpowiadamy w ciągu 1 godziny</span>
+              </div>
             </div>
           </div>
         </div>
