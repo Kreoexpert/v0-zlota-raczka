@@ -185,15 +185,108 @@ export function BathroomBeforeAfter() {
         </p>
       </div>
 
-      {/* Before/After Grid */}
-      <div className="max-w-lg mx-auto">
-        {projects.map((project) => (
-          <BeforeAfterSlider key={project.label} {...project} />
-        ))}
+      {/* Main layout: slider + services info */}
+      <div className="grid lg:grid-cols-2 gap-8 items-start">
+        {/* Before/After Slider */}
+        <div className="max-w-lg mx-auto lg:max-w-none w-full">
+          {projects.map((project) => (
+            <BeforeAfterSlider key={project.label} {...project} />
+          ))}
+        </div>
+
+        {/* Services info panel */}
+        <div className="flex flex-col gap-6">
+          {/* Tile laying service */}
+          <div className="p-6 rounded-xl bg-card border border-border">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-primary"
+                >
+                  <rect x="2" y="2" width="8" height="8" rx="1" />
+                  <rect x="14" y="2" width="8" height="8" rx="1" />
+                  <rect x="2" y="14" width="8" height="8" rx="1" />
+                  <rect x="14" y="14" width="8" height="8" rx="1" />
+                </svg>
+              </div>
+              <h4 className="text-lg font-semibold text-foreground">
+                Ukladanie plytek ceramicznych i gresowych
+              </h4>
+            </div>
+            <p className="text-muted-foreground text-sm mb-4">
+              Oprócz remontów bez skuwania, profesjonalnie ukladamy plytki ceramiczne i gresowe na scianach oraz podlogach. Precyzyjny montaz, rowne fugi i trwale wykonanie - zarowno w lazienkach, kuchniach, jak i na tarasach.
+            </p>
+            <ul className="space-y-2">
+              {[
+                "Plytki ceramiczne scienne i podlogowe",
+                "Gres techniczny i dekoracyjny",
+                "Mozaika i plytki wielkoformatowe",
+                "Przygotowanie podloza i hydroizolacja",
+                "Fugowanie i impregnacja",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-2 text-sm text-foreground">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-primary shrink-0"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Renovation without tile removal info */}
+          <div className="p-6 rounded-xl bg-primary/5 border border-primary/20">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-primary"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h4 className="text-lg font-semibold text-foreground">
+                Remont bez skuwania plytek
+              </h4>
+            </div>
+            <p className="text-muted-foreground text-sm">
+              Montaz nowoczesnych okladzin bezposrednio na istniejace plytki. Bez kurzu, halasu i dlugiego remontu. Idealne rozwiazanie, gdy chcesz szybko odmienic lazienke bez generowania gruzu.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4 mt-8 max-w-2xl mx-auto">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10 max-w-3xl mx-auto">
         <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
           <div className="text-2xl md:text-3xl font-bold text-primary">50+</div>
           <div className="text-xs md:text-sm text-muted-foreground mt-1">
@@ -207,9 +300,15 @@ export function BathroomBeforeAfter() {
           </div>
         </div>
         <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
-          <div className="text-2xl md:text-3xl font-bold text-primary">3-5 dni</div>
+          <div className="text-2xl md:text-3xl font-bold text-primary">5-14 dni</div>
           <div className="text-xs md:text-sm text-muted-foreground mt-1">
-            Sredni czas realizacji
+            Czas realizacji
+          </div>
+        </div>
+        <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
+          <div className="text-2xl md:text-3xl font-bold text-primary">m2</div>
+          <div className="text-xs md:text-sm text-muted-foreground mt-1">
+            Zalezy od powierzchni
           </div>
         </div>
       </div>

@@ -76,11 +76,11 @@ export function BathroomRenovationSection() {
         <header className="text-center mb-12 md:mb-16">
           <span className="text-primary text-sm font-medium tracking-wider uppercase">Nowość w ofercie</span>
           <h2 id="bathroom-heading" className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4 text-balance">
-            Remonty łazienek bez skuwania płytek
+            Remonty lazienek i ukladanie plytek
           </h2>
           <p className="text-muted-foreground max-w-3xl mx-auto">
-            Specjalizujemy się w montażu nowoczesnych podłóg i okładzin ściennych, które całkowicie odmieniają wnętrze
-            bez zbędnych remontów i długiego bałaganu. Pracujemy precyzyjnie, estetycznie i zgodnie ze sztuką budowlaną.
+            Specjalizujemy sie w remontach lazienek bez skuwania plytek oraz profesjonalnym ukladaniu plytek ceramicznych i gresowych. 
+            Pracujemy precyzyjnie, estetycznie i zgodnie ze sztuka budowlana. Czas realizacji od 5 do 14 dni w zaleznosci od powierzchni.
           </p>
         </header>
 
@@ -178,7 +178,7 @@ export function BathroomRenovationSection() {
         {/* CTA */}
         <div className="text-center mt-12">
           <p className="text-muted-foreground mb-4">
-            Chcesz odmienić swoją łazienkę lub położyć nowe panele? Skontaktuj się z nami!
+            Chcesz odmienic swoja lazienke, polozyc nowe plytki lub panele? Skontaktuj sie z nami!
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Dialog>
