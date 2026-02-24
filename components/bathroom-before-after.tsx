@@ -177,25 +177,10 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
         )}
       </div>
 
-      {/* Project card with work details */}
-      <div className="rounded-xl border border-border bg-card/50 backdrop-blur-sm overflow-hidden">
-        <div className="px-5 py-4 border-b border-border bg-primary/5">
-          <h4 className="font-semibold text-foreground text-base">{label}</h4>
-          <p className="text-xs text-muted-foreground mt-0.5">Zakres wykonanych prac</p>
-        </div>
-        <div className="p-5">
-          <ul className="space-y-3">
-            {workDetails.map((detail, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <span className="mt-0.5 flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary shrink-0">
-                  {detail.icon}
-                </span>
-                <span className="text-sm text-foreground/90 leading-snug">{detail.text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      {/* Project label */}
+      <p className="text-center text-sm font-medium text-muted-foreground italic">
+        {label}
+      </p>
     </div>
   )
 }
@@ -310,6 +295,33 @@ export function BathroomBeforeAfter() {
             <p className="text-muted-foreground text-sm">
               Montaż nowoczesnych okładzin bezpośrednio na istniejące płytki. Bez kurzu, hałasu i długiego remontu. Idealne rozwiązanie, gdy chcesz szybko odmienić łazienkę bez generowania gruzu.
             </p>
+          </div>
+
+          {/* Work details card - scope of realized project */}
+          <div className="rounded-xl border border-border bg-card/50 overflow-hidden">
+            <div className="px-5 py-4 border-b border-border bg-primary/5">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Wrench className="w-4 h-4 text-primary" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-foreground text-sm">Ostatnia realizacja</h4>
+                  <p className="text-xs text-muted-foreground">Zakres wykonanych prac</p>
+                </div>
+              </div>
+            </div>
+            <div className="p-5">
+              <ul className="space-y-3">
+                {workDetails.map((detail, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary shrink-0">
+                      {detail.icon}
+                    </span>
+                    <span className="text-sm text-foreground/90 leading-snug">{detail.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
