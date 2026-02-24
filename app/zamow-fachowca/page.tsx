@@ -1,12 +1,12 @@
 "use client"
 
-import React, { useState, useMemo } from "react"
+import React, { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   Layers, Thermometer, Bath, PaintBucket, Zap, Droplets, Sofa, Hammer, DoorOpen, Wrench,
   Check, ChevronLeft, ChevronRight, Calendar, Clock, Sun, Sunset, Moon,
   Phone, User, Mail, MapPin, FileText, Send, Loader2, CheckCircle, AlertCircle,
-  ArrowLeft, ArrowRight, ShieldCheck, Star, BadgeCheck, HelpCircle, Calculator,
+  ArrowLeft, ArrowRight, ShieldCheck, Star, BadgeCheck, X, MessageSquareText, Pencil,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -34,18 +34,12 @@ const serviceCategories = [
     color: "text-amber-500",
     bgColor: "bg-amber-500/10",
     borderColor: "border-amber-500/30",
-    services: [
-      { id: "panele-laminowane-proste", name: "Panele laminowane (uklad prosty)", price: 55, unit: "m\u00B2" },
-      { id: "panele-laminowane-trudne", name: "Panele laminowane (duzo docinek)", price: 65, unit: "m\u00B2" },
-      { id: "panele-winylowe-click", name: "Panele winylowe na click", price: 65, unit: "m\u00B2" },
-      { id: "panele-winylowe-klejone", name: "Panele winylowe klejone", price: 80, unit: "m\u00B2" },
-      { id: "panele-winylowe-jodelka", name: "Panele winylowe w jodelke", price: 95, unit: "m\u00B2" },
-      { id: "demontaz-paneli", name: "Demontaz starych paneli / wykladziny", price: 15, unit: "m\u00B2" },
-      { id: "gruntowanie-podlogi", name: "Gruntowanie podloza", price: 8, unit: "m\u00B2" },
-      { id: "wyrownianie-podlogi", name: "Wyrownanie podloza (masa)", price: 35, unit: "m\u00B2" },
-      { id: "listwy-przypodlogowe", name: "Montaz listew przypodlogowych", price: 30, unit: "mb" },
-      { id: "listwa-progowa", name: "Montaz listwy progowej", price: 35, unit: "szt." },
+    hintTags: [
+      "Panele laminowane", "Panele winylowe", "Panele w jodelke",
+      "Demontaz starych paneli", "Wyrownanie podloza", "Listwy przypodlogowe",
+      "Listwa progowa", "Gruntowanie",
     ],
+    placeholder: "Opisz czego potrzebujesz, np. ulozyc panele winylowe w salonie 25m2, najpierw usunac stare panele...",
   },
   {
     id: "ogrzewanie",
@@ -55,51 +49,28 @@ const serviceCategories = [
     color: "text-red-500",
     bgColor: "bg-red-500/10",
     borderColor: "border-red-500/30",
-    services: [
-      { id: "folia-grzewcza", name: "Montaz folii grzewczej (pod panele)", price: 80, unit: "m\u00B2" },
-      { id: "mata-grzewcza", name: "Montaz mat grzewczych (pod plytki)", price: 95, unit: "m\u00B2" },
-      { id: "przygotowanie-ogrzewanie", name: "Przygotowanie podloza", price: 15, unit: "m\u00B2" },
-      { id: "termostat-manualny", name: "Montaz termostatu manualnego", price: 150, unit: "szt." },
-      { id: "termostat-wifi", name: "Montaz termostatu smart Wi-Fi", price: 250, unit: "szt." },
-      { id: "podlaczenie-elektryczne", name: "Podlaczenie do instalacji elektrycznej", price: 200, unit: "szt." },
+    hintTags: [
+      "Folia grzewcza pod panele", "Mata grzewcza pod plytki",
+      "Termostat manualny", "Termostat smart Wi-Fi",
+      "Podlaczenie do instalacji", "Przygotowanie podloza",
     ],
+    placeholder: "Opisz czego potrzebujesz, np. montaz ogrzewania podlogowego w lazience 8m2 pod plytki z termostatem Wi-Fi...",
   },
   {
     id: "lazienka",
     name: "Lazienki",
-    fullName: "Remonty lazienek - pelny cennik",
+    fullName: "Remonty lazienek",
     icon: Bath,
     color: "text-cyan-500",
     bgColor: "bg-cyan-500/10",
     borderColor: "border-cyan-500/30",
-    services: [
-      { id: "skucie-scienne", name: "Skucie plytek sciennych", price: 70, unit: "m\u00B2" },
-      { id: "skucie-podlogowe", name: "Skucie plytek podlogowych", price: 85, unit: "m\u00B2" },
-      { id: "demontaz-wanny", name: "Demontaz wanny", price: 325, unit: "szt." },
-      { id: "demontaz-kabiny", name: "Demontaz kabiny", price: 275, unit: "szt." },
-      { id: "demontaz-wc", name: "Demontaz WC", price: 200, unit: "szt." },
-      { id: "nowy-punkt-wodkan", name: "Nowy punkt wod-kan", price: 750, unit: "szt." },
-      { id: "montaz-stelaza-wc", name: "Montaz stelaza WC", price: 750, unit: "szt." },
-      { id: "montaz-wanny", name: "Montaz wanny", price: 800, unit: "szt." },
-      { id: "montaz-kabiny-prysznic", name: "Montaz kabiny prysznicowej", price: 700, unit: "szt." },
-      { id: "montaz-odplyw-liniowy", name: "Montaz odplywu liniowego", price: 550, unit: "szt." },
-      { id: "montaz-bateria-podtynkowa", name: "Montaz baterii podtynkowej", price: 550, unit: "szt." },
-      { id: "montaz-umywalka-szafka", name: "Montaz umywalki z szafka", price: 600, unit: "szt." },
-      { id: "gruntowanie-lazienka", name: "Gruntowanie", price: 20, unit: "m\u00B2" },
-      { id: "hydroizolacja", name: "Hydroizolacja", price: 45, unit: "m\u00B2" },
-      { id: "wyrownianie-scian-laz", name: "Wyrownanie scian", price: 65, unit: "m\u00B2" },
-      { id: "wylewka-lazienka", name: "Wylewka", price: 70, unit: "m\u00B2" },
-      { id: "plytki-do-60x60", name: "Plytki do 60x60", price: 140, unit: "m\u00B2" },
-      { id: "plytki-60x60", name: "Plytki 60x60", price: 170, unit: "m\u00B2" },
-      { id: "plytki-120x60", name: "Plytki 120x60", price: 225, unit: "m\u00B2" },
-      { id: "mozaika", name: "Mozaika", price: 285, unit: "m\u00B2" },
-      { id: "fugowanie", name: "Fugowanie", price: 35, unit: "m\u00B2" },
-      { id: "silikonowanie-lazienka", name: "Silikonowanie", price: 32, unit: "mb" },
-      { id: "sufit-gk", name: "Sufit GK", price: 185, unit: "m\u00B2" },
-      { id: "zabudowa-stelaza", name: "Zabudowa stelaza", price: 600, unit: "szt." },
-      { id: "zabudowa-wanny", name: "Zabudowa wanny", price: 650, unit: "szt." },
-      { id: "nisza-lazienka", name: "Nisza", price: 700, unit: "szt." },
+    hintTags: [
+      "Skucie plytek", "Wymiana wanny", "Montaz kabiny prysznicowej",
+      "Montaz WC", "Ukladanie plytek", "Hydroizolacja",
+      "Montaz umywalki", "Bateria podtynkowa", "Odplow liniowy",
+      "Sufit podwieszany GK", "Zabudowa stelaza", "Nisza w scianie",
     ],
+    placeholder: "Opisz co chcesz zrobic, np. remont lazienki 5m2 - skucie starych plytek, nowe plytki 60x60, wymiana wanny na kabine...",
   },
   {
     id: "malowanie",
@@ -109,13 +80,11 @@ const serviceCategories = [
     color: "text-purple-500",
     bgColor: "bg-purple-500/10",
     borderColor: "border-purple-500/30",
-    services: [
-      { id: "malowanie-scian", name: "Malowanie scian (2 warstwy)", price: 28, unit: "m\u00B2" },
-      { id: "malowanie-sufitow", name: "Malowanie sufitow (2 warstwy)", price: 32, unit: "m\u00B2" },
-      { id: "gruntowanie-malowanie", name: "Gruntowanie przed malowaniem", price: 6, unit: "m\u00B2" },
-      { id: "szpachlowanie", name: "Szpachlowanie drobnych ubytkow", price: 25, unit: "m\u00B2" },
-      { id: "gladz-gipsowa", name: "Gladz gipsowa (kompleksowo)", price: 45, unit: "m\u00B2" },
+    hintTags: [
+      "Malowanie scian", "Malowanie sufitow", "Gladz gipsowa",
+      "Szpachlowanie ubytkow", "Gruntowanie",
     ],
+    placeholder: "Opisz co chcesz pomalowac, np. malowanie 3 pokoi (ok. 45m2 scian), sufit w kuchni, wczesniej trzeba zaszpachlowac...",
   },
   {
     id: "elektryka",
@@ -125,15 +94,12 @@ const serviceCategories = [
     color: "text-yellow-500",
     bgColor: "bg-yellow-500/10",
     borderColor: "border-yellow-500/30",
-    services: [
-      { id: "gniazdko-wlacznik", name: "Wymiana gniazdka / wlacznika", price: 90, unit: "szt." },
-      { id: "lampa-sufitowa", name: "Montaz lampy sufitowej", price: 140, unit: "szt." },
-      { id: "kinkiet", name: "Montaz kinkietu", price: 120, unit: "szt." },
-      { id: "zyrandol", name: "Montaz zyrandola", price: 220, unit: "szt." },
-      { id: "tasma-led", name: "Montaz tasmy LED", price: 45, unit: "mb" },
-      { id: "diagnostyka-elektryka", name: "Diagnostyka usterki", price: 180, unit: "szt." },
-      { id: "bezpiecznik", name: "Wymiana bezpiecznika", price: 120, unit: "szt." },
+    hintTags: [
+      "Wymiana gniazdka", "Montaz lampy sufitowej", "Montaz kinkietu",
+      "Montaz zyrandola", "Tasma LED", "Diagnostyka usterki",
+      "Wymiana bezpiecznika",
     ],
+    placeholder: "Opisz czego potrzebujesz, np. wymiana 4 gniazdek w salonie, montaz lampy sufitowej i 3mb tasmy LED w kuchni...",
   },
   {
     id: "hydraulika",
@@ -143,15 +109,12 @@ const serviceCategories = [
     color: "text-blue-500",
     bgColor: "bg-blue-500/10",
     borderColor: "border-blue-500/30",
-    services: [
-      { id: "bateria", name: "Wymiana baterii kuchennej/lazienkowej", price: 150, unit: "szt." },
-      { id: "syfon", name: "Wymiana syfonu", price: 100, unit: "szt." },
-      { id: "pralka-zmywarka", name: "Podlaczenie pralki lub zmywarki", price: 160, unit: "szt." },
-      { id: "splluczka", name: "Naprawa splluczki WC", price: 170, unit: "szt." },
-      { id: "udroznienie-zlew", name: "Udroznienie odplywu", price: 150, unit: "szt." },
-      { id: "udroznienie-wc", name: "Udroznienie WC", price: 250, unit: "szt." },
-      { id: "silikonowanie-hydraulika", name: "Silikonowanie (wanna/kabina)", price: 40, unit: "mb" },
+    hintTags: [
+      "Wymiana baterii", "Wymiana syfonu", "Podlaczenie pralki",
+      "Naprawa splluczki", "Udroznienie odplywu", "Udroznienie WC",
+      "Silikonowanie",
     ],
+    placeholder: "Opisz problem lub usluge, np. cieknie bateria w kuchni, trzeba wymienic na nowa + podlaczyc zmywarke...",
   },
   {
     id: "meble",
@@ -161,20 +124,11 @@ const serviceCategories = [
     color: "text-orange-500",
     bgColor: "bg-orange-500/10",
     borderColor: "border-orange-500/30",
-    services: [
-      { id: "krzeslo", name: "Krzeslo / taboret", price: 50, unit: "szt." },
-      { id: "szafka-nocna", name: "Szafka nocna / mala szafka", price: 120, unit: "szt." },
-      { id: "komoda", name: "Komoda / szafka RTV", price: 160, unit: "szt." },
-      { id: "biurko", name: "Biurko / toaletka", price: 180, unit: "szt." },
-      { id: "regal", name: "Regal / witryna", price: 220, unit: "szt." },
-      { id: "lozko", name: "Lozko (standard)", price: 240, unit: "szt." },
-      { id: "szafa-2", name: "Szafa 2-drzwiowa", price: 280, unit: "szt." },
-      { id: "szafa-3", name: "Szafa 3-drzwiowa i wieksza", price: 350, unit: "szt." },
-      { id: "uchwyt-tv", name: "Montaz uchwytu TV", price: 200, unit: "szt." },
-      { id: "karnisz", name: "Montaz karnisza", price: 160, unit: "szt." },
-      { id: "polka", name: "Montaz polki", price: 100, unit: "szt." },
-      { id: "lustro", name: "Zawieszenie lustra", price: 140, unit: "szt." },
+    hintTags: [
+      "Szafa", "Komoda", "Lozko", "Biurko", "Regal",
+      "Uchwyt TV", "Karnisz", "Polka", "Lustro", "Kuchnia IKEA",
     ],
+    placeholder: "Opisz co trzeba zlozyc/zamontowac, np. szafa 3-drzwiowa IKEA PAX, lozko 160x200, 2 szafki nocne i uchwyt TV na sciane...",
   },
   {
     id: "wiercenie",
@@ -184,12 +138,11 @@ const serviceCategories = [
     color: "text-slate-400",
     bgColor: "bg-slate-500/10",
     borderColor: "border-slate-500/30",
-    services: [
-      { id: "wiercenie-beton", name: "Wiercenie w betonie/cegle", price: 50, unit: "punkt" },
-      { id: "wiercenie-plytki", name: "Wiercenie w plytkach", price: 80, unit: "punkt" },
-      { id: "akcesoria-lazienkowe", name: "Montaz akcesoriow lazienkowych", price: 120, unit: "zestaw" },
-      { id: "suszarka-lazienkowa", name: "Montaz suszarki lazienkowej", price: 160, unit: "szt." },
+    hintTags: [
+      "Wiercenie w betonie", "Wiercenie w plytkach",
+      "Akcesoria lazienkowe", "Suszarka lazienkowa", "Kolki i uchwyty",
     ],
+    placeholder: "Opisz co trzeba zamocowac/wywiercic, np. 6 otworow w betonie na kolki, montaz suszarki lazienkowej i zestawu wieszakow...",
   },
   {
     id: "drzwi-okna",
@@ -199,13 +152,11 @@ const serviceCategories = [
     color: "text-green-500",
     bgColor: "bg-green-500/10",
     borderColor: "border-green-500/30",
-    services: [
-      { id: "regulacja-drzwi", name: "Regulacja drzwi", price: 150, unit: "szt." },
-      { id: "regulacja-okna", name: "Regulacja okna", price: 160, unit: "szt." },
-      { id: "wymiana-klamki", name: "Wymiana klamki", price: 100, unit: "szt." },
-      { id: "wymiana-zamka", name: "Wymiana zamka", price: 220, unit: "szt." },
-      { id: "uszczelki-okienne", name: "Wymiana uszczelek okiennych", price: 70, unit: "szt." },
+    hintTags: [
+      "Regulacja drzwi", "Regulacja okna", "Wymiana klamki",
+      "Wymiana zamka", "Wymiana uszczelek",
     ],
+    placeholder: "Opisz problem, np. drzwi balkonowe nie domykaja sie, 2 okna do regulacji, wymiana zamka w drzwiach wejsciowych...",
   },
   {
     id: "naprawy",
@@ -215,12 +166,11 @@ const serviceCategories = [
     color: "text-teal-500",
     bgColor: "bg-teal-500/10",
     borderColor: "border-teal-500/30",
-    services: [
-      { id: "naprawa-mebli", name: "Naprawa mebli (zawiasy, prowadnice)", price: 150, unit: "element" },
-      { id: "wymiana-silikon", name: "Wymiana silikonow punktowo", price: 150, unit: "zlecenie" },
-      { id: "naprawa-listew", name: "Naprawa listew, progow", price: 150, unit: "zlecenie" },
-      { id: "montaz-akcesoriow", name: "Montaz akcesoriow (wieszaki, haczyki)", price: 120, unit: "zlecenie" },
+    hintTags: [
+      "Naprawa mebli", "Wymiana silikonow", "Naprawa listew",
+      "Montaz wieszakow", "Naprawa progow",
     ],
+    placeholder: "Opisz co wymaga naprawy, np. 2 szuflady nie domykaja sie, wymiana silikonow wokol wanny, naprawa listwy w korytarzu...",
   },
 ]
 
@@ -239,15 +189,14 @@ const TIME_SLOTS = [
   { value: "18:00-20:00", label: "18:00 - 20:00", icon: Moon },
 ]
 
-interface SelectedService {
+// Category description typed by the customer
+interface CategoryDescription {
   categoryId: string
-  serviceId: string
-  quantity: number
-  name: string
-  price: number
-  unit: string
   categoryName: string
   color: string
+  icon: React.ComponentType<{ className?: string }>
+  description: string
+  selectedTags: string[]
 }
 
 const STEPS = [
@@ -262,9 +211,12 @@ const STEPS = [
 export default function ZamowFachowcaPage() {
   const [step, setStep] = useState(1)
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
-  const [selectedServices, setSelectedServices] = useState<SelectedService[]>([])
+  const [categoryDescriptions, setCategoryDescriptions] = useState<CategoryDescription[]>([])
   const [isUrgent, setIsUrgent] = useState(false)
-  const [customServiceDescription, setCustomServiceDescription] = useState("")
+
+  // Temp state for current category being edited
+  const [currentDescription, setCurrentDescription] = useState("")
+  const [currentTags, setCurrentTags] = useState<string[]>([])
 
   // Calendar
   const [currentDate, setCurrentDate] = useState(new Date())
@@ -288,55 +240,72 @@ export default function ZamowFachowcaPage() {
 
   const supabase = createClient()
 
-  // ========== SERVICE LOGIC ==========
+  // ========== CATEGORY DESCRIPTION LOGIC ==========
 
-  const toggleService = (categoryId: string, service: { id: string; name: string; price: number; unit: string }) => {
-    const existing = selectedServices.find((s) => s.serviceId === service.id)
+  const openCategory = (catId: string) => {
+    if (selectedCategory === catId) {
+      setSelectedCategory(null)
+      return
+    }
+    setSelectedCategory(catId)
+    // Load existing description if any
+    const existing = categoryDescriptions.find((cd) => cd.categoryId === catId)
     if (existing) {
-      setSelectedServices((prev) => prev.filter((s) => s.serviceId !== service.id))
+      setCurrentDescription(existing.description)
+      setCurrentTags(existing.selectedTags)
     } else {
-      const category = serviceCategories.find((c) => c.id === categoryId)
-      setSelectedServices((prev) => [
-        ...prev,
-        {
-          categoryId,
-          serviceId: service.id,
-          quantity: 1,
-          name: service.name,
-          price: service.price,
-          unit: service.unit,
-          categoryName: category?.fullName || "",
-          color: category?.color || "",
-        },
-      ])
+      setCurrentDescription("")
+      setCurrentTags([])
     }
   }
 
-  const updateQuantity = (serviceId: string, delta: number) => {
-    setSelectedServices((prev) =>
-      prev
-        .map((s) => {
-          if (s.serviceId === serviceId) {
-            return { ...s, quantity: Math.max(0, s.quantity + delta) }
-          }
-          return s
-        })
-        .filter((s) => s.quantity > 0)
+  const toggleTag = (tag: string) => {
+    setCurrentTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
     )
   }
 
-  const totalPrice = useMemo(() => {
-    const servicesTotal = selectedServices.reduce((sum, s) => sum + s.price * s.quantity, 0)
-    const multiplier = isUrgent ? 1.5 : 1
-    const withUrgency = servicesTotal * multiplier
-    const delivery = 50
-    return {
-      services: servicesTotal,
-      withUrgency,
-      delivery,
-      total: withUrgency + delivery,
+  const saveCurrentCategory = () => {
+    if (!selectedCategory) return
+    const cat = serviceCategories.find((c) => c.id === selectedCategory)
+    if (!cat) return
+
+    // Only save if there's content
+    if (currentDescription.trim() === "" && currentTags.length === 0) return
+
+    setCategoryDescriptions((prev) => {
+      const others = prev.filter((cd) => cd.categoryId !== selectedCategory)
+      return [
+        ...others,
+        {
+          categoryId: selectedCategory,
+          categoryName: cat.fullName,
+          color: cat.color,
+          icon: cat.icon,
+          description: currentDescription.trim(),
+          selectedTags: currentTags,
+        },
+      ]
+    })
+  }
+
+  const removeCategory = (catId: string) => {
+    setCategoryDescriptions((prev) => prev.filter((cd) => cd.categoryId !== catId))
+    if (selectedCategory === catId) {
+      setSelectedCategory(null)
+      setCurrentDescription("")
+      setCurrentTags([])
     }
-  }, [selectedServices, isUrgent])
+  }
+
+  // Auto-save when switching categories
+  const handleCategoryClick = (catId: string) => {
+    // Save current before switching
+    if (selectedCategory && selectedCategory !== catId) {
+      saveCurrentCategory()
+    }
+    openCategory(catId)
+  }
 
   // ========== CALENDAR LOGIC ==========
 
@@ -415,25 +384,24 @@ export default function ZamowFachowcaPage() {
 
   const generateSummaryText = () => {
     let summary = "=== ZAMOWIENIE FACHOWCA ===\n\n"
-    summary += "WYBRANE USLUGI:\n"
+    summary += "OPIS ZLECENIA OD KLIENTA:\n"
     summary += "-".repeat(40) + "\n"
-    selectedServices.forEach((s) => {
-      summary += `[${s.categoryName}]\n`
-      summary += `${s.name} x${s.quantity} ${s.unit} = ${s.price * s.quantity} zl\n\n`
+    categoryDescriptions.forEach((cd) => {
+      summary += `\n[${cd.categoryName}]\n`
+      if (cd.selectedTags.length > 0) {
+        summary += `Wybrane podpowiedzi: ${cd.selectedTags.join(", ")}\n`
+      }
+      if (cd.description) {
+        summary += `Opis klienta: ${cd.description}\n`
+      }
     })
-    if (customServiceDescription.trim()) {
-      summary += `[Inna usluga - opis klienta]\n`
-      summary += `${customServiceDescription.trim()}\n\n`
-    }
-    summary += "-".repeat(40) + "\n"
-    summary += `Uslugi razem: ${totalPrice.services} zl\n`
-    if (isUrgent) summary += `Dodatek za pilnosc (+50%): +${Math.round(totalPrice.services * 0.5)} zl\n`
-    summary += `Dojazd: ${totalPrice.delivery} zl\n`
-    summary += `RAZEM (orientacyjnie): ${totalPrice.total} zl\n`
+    summary += "\n" + "-".repeat(40) + "\n"
+    summary += `Wycena: INDYWIDUALNA - do ustalenia\n`
+    if (isUrgent) summary += `UWAGA: Klient zaznaczyl PILNE/AWARIA\n`
     if (selectedDate) summary += `\nTermin: ${formatDate(selectedDate)}`
     if (selectedTime) summary += `, godz. ${selectedTime.replace("-", " - ")}`
     summary += `\nAdres: ${customerAddress}\n`
-    if (customerMessage) summary += `Opis: ${customerMessage}\n`
+    if (customerMessage) summary += `Dodatkowy opis: ${customerMessage}\n`
     return summary
   }
 
@@ -446,11 +414,12 @@ export default function ZamowFachowcaPage() {
     setSubmitStatus(null)
 
     const summaryText = generateSummaryText()
-    const servicesArr = selectedServices.map((s) => `${s.name} x${s.quantity}`)
-    if (customServiceDescription.trim()) {
-      servicesArr.push(`Inna usluga: ${customServiceDescription.trim()}`)
-    }
-    const servicesList = servicesArr.join(", ")
+    const servicesList = categoryDescriptions.map((cd) => {
+      const parts = [cd.categoryName]
+      if (cd.selectedTags.length > 0) parts.push(`(${cd.selectedTags.join(", ")})`)
+      if (cd.description) parts.push(`- ${cd.description}`)
+      return parts.join(" ")
+    }).join(" | ")
 
     try {
       // Web3Forms
@@ -466,12 +435,11 @@ export default function ZamowFachowcaPage() {
           email: customerEmail || "Nie podano",
           address: customerAddress,
           message: customerMessage || "Brak dodatkowego opisu",
-          custom_service: customServiceDescription.trim() || "Brak",
           order_details: summaryText,
-          total_price: `${totalPrice.total} zl`,
+          services: servicesList,
           preferred_date: selectedDate ? formatDate(selectedDate) : "Nie wybrano",
           preferred_time: selectedTime ? selectedTime.replace("-", " - ") : "Nie wybrano",
-          urgency: isUrgent ? "PILNE (+50%)" : "Standardowa",
+          urgency: isUrgent ? "PILNE" : "Standardowa",
         }),
       })
 
@@ -487,8 +455,8 @@ export default function ZamowFachowcaPage() {
         services: servicesList,
         preferredDate: selectedDate || "",
         preferredTime: selectedTime || "",
-        urgency: isUrgent ? "Pilna (+50%)" : "Standardowa",
-        totalEstimate: `${totalPrice.total} zl`,
+        urgency: isUrgent ? "Pilna" : "Standardowa",
+        totalEstimate: "Wycena indywidualna",
       })
 
       if (web3Result.success) {
@@ -505,9 +473,17 @@ export default function ZamowFachowcaPage() {
 
   // ========== VALIDATION ==========
 
-  const canGoToStep2 = selectedServices.length > 0 || customServiceDescription.trim().length > 0
+  const canGoToStep2 = categoryDescriptions.length > 0 || (selectedCategory !== null && (currentDescription.trim().length > 0 || currentTags.length > 0))
   const canGoToStep3 = true // termin opcjonalny
   const canGoToStep4 = customerName.trim() !== "" && customerPhone.trim() !== "" && customerAddress.trim() !== ""
+
+  // Save current category before going to next step
+  const handleNextStep = () => {
+    if (step === 1 && selectedCategory) {
+      saveCurrentCategory()
+    }
+    setStep(step + 1)
+  }
 
   // ========== SUCCESS SCREEN ==========
 
@@ -525,18 +501,18 @@ export default function ZamowFachowcaPage() {
                 <h2 className="text-3xl font-bold mb-3 text-green-500">Zamowienie wyslane!</h2>
                 <p className="text-lg text-foreground mb-2">Dziekujemy za zamowienie fachowca.</p>
                 <p className="text-muted-foreground mb-8">
-                  Skontaktujemy sie z Toba telefonicznie w ciagu 24 godzin, aby potwierdzic szczegoly.
+                  Skontaktujemy sie z Toba telefonicznie w ciagu 24 godzin, aby potwierdzic szczegoly i przygotowac wycene.
                 </p>
                 <div className="bg-zinc-800/50 rounded-lg p-4 mb-8 text-left">
                   <h3 className="font-semibold mb-2 text-sm text-muted-foreground uppercase tracking-wide">Co dalej?</h3>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2">
                       <span className="text-green-500 mt-0.5">1.</span>
-                      <span>Otrzymasz telefon z potwierdzeniem terminu</span>
+                      <span>Otrzymasz telefon z indywidualna wycena</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-green-500 mt-0.5">2.</span>
-                      <span>Ustalimy dokladna wycene i szczegoly</span>
+                      <span>Ustalimy dokladny termin i szczegoly</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-green-500 mt-0.5">3.</span>
@@ -549,7 +525,10 @@ export default function ZamowFachowcaPage() {
                     onClick={() => {
                       setSuccess(false)
                       setStep(1)
-                      setSelectedServices([])
+                      setCategoryDescriptions([])
+                      setSelectedCategory(null)
+                      setCurrentDescription("")
+                      setCurrentTags([])
                       setSelectedDate(null)
                       setSelectedTime("")
                       setCustomerName("")
@@ -559,7 +538,6 @@ export default function ZamowFachowcaPage() {
                       setCustomerMessage("")
                       setConsent(false)
                       setIsUrgent(false)
-                      setCustomServiceDescription("")
                     }}
                     className="w-full"
                     size="lg"
@@ -598,7 +576,7 @@ export default function ZamowFachowcaPage() {
               Zamow <span className="text-primary">fachowca</span>
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Wybierz uslugi, termin i dane kontaktowe. Potwierdzimy zamowienie telefonicznie.
+              Wybierz kategorie, opisz czego potrzebujesz i zostaw dane. Skontaktujemy sie z indywidualna wycena.
             </p>
           </motion.div>
 
@@ -613,7 +591,10 @@ export default function ZamowFachowcaPage() {
                   <React.Fragment key={s.number}>
                     <button
                       onClick={() => {
-                        if (isDone) setStep(s.number)
+                        if (isDone) {
+                          if (step === 1 && selectedCategory) saveCurrentCategory()
+                          setStep(s.number)
+                        }
                       }}
                       className={`flex flex-col items-center gap-1.5 transition-all ${isDone ? "cursor-pointer" : "cursor-default"}`}
                       disabled={!isDone && !isActive}
@@ -659,23 +640,28 @@ export default function ZamowFachowcaPage() {
                 {step === 1 && (
                   <motion.div key="step1" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
                     {/* Category tiles */}
-                    <h2 className="text-xl font-semibold mb-4">Co potrzebujesz?</h2>
+                    <h2 className="text-xl font-semibold mb-2">Czego potrzebujesz?</h2>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Wybierz kategorie i opisz swoimi slowami co trzeba zrobic. Mozesz wybrac kilka kategorii.
+                    </p>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-6">
                       {serviceCategories.map((cat) => {
                         const Icon = cat.icon
                         const isActive = selectedCategory === cat.id
-                        const hasSelected = selectedServices.some((s) => s.categoryId === cat.id)
+                        const hasDescription = categoryDescriptions.some((cd) => cd.categoryId === cat.id)
                         return (
                           <button
                             key={cat.id}
-                            onClick={() => setSelectedCategory(isActive ? null : cat.id)}
+                            onClick={() => handleCategoryClick(cat.id)}
                             className={`relative p-3 md:p-4 rounded-xl border-2 flex flex-col items-center gap-2 transition-all text-center ${
                               isActive
                                 ? `${cat.bgColor} ${cat.borderColor}`
-                                : "border-border hover:border-primary/30 bg-card"
+                                : hasDescription
+                                  ? `bg-card border-green-500/30`
+                                  : "border-border hover:border-primary/30 bg-card"
                             }`}
                           >
-                            {hasSelected && (
+                            {hasDescription && (
                               <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-green-500" />
                             )}
                             <div className={`w-10 h-10 rounded-lg ${cat.bgColor} flex items-center justify-center`}>
@@ -685,26 +671,9 @@ export default function ZamowFachowcaPage() {
                           </button>
                         )
                       })}
-                      {/* Custom service tile */}
-                      <button
-                        onClick={() => setSelectedCategory(selectedCategory === "custom" ? null : "custom")}
-                        className={`relative p-3 md:p-4 rounded-xl border-2 flex flex-col items-center gap-2 transition-all text-center ${
-                          selectedCategory === "custom"
-                            ? "bg-primary/10 border-primary/30"
-                            : "border-border hover:border-primary/30 bg-card"
-                        }`}
-                      >
-                        {customServiceDescription.trim().length > 0 && (
-                          <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-green-500" />
-                        )}
-                        <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                          <HelpCircle className="h-5 w-5 text-primary" />
-                        </div>
-                        <span className="text-xs md:text-sm font-medium leading-tight">Inna usluga</span>
-                      </button>
                     </div>
 
-                    {/* Services list for selected category */}
+                    {/* Category detail panel */}
                     <AnimatePresence mode="wait">
                       {selectedCategory && (
                         <motion.div
@@ -726,39 +695,66 @@ export default function ZamowFachowcaPage() {
                                     </div>
                                     {cat.fullName}
                                   </CardTitle>
-                                  <CardDescription>Zaznacz uslugi, ktore Cie interesuja</CardDescription>
+                                  <CardDescription>
+                                    Kliknij podpowiedzi lub opisz wlasnymi slowami czego potrzebujesz
+                                  </CardDescription>
                                 </CardHeader>
-                                <CardContent>
-                                  <div className="space-y-2">
-                                    {cat.services.map((service) => {
-                                      const isSelected = selectedServices.some((s) => s.serviceId === service.id)
-                                      return (
-                                        <button
-                                          key={service.id}
-                                          onClick={() => toggleService(cat.id, service)}
-                                          className={`w-full flex items-center justify-between p-3 rounded-lg transition-all text-left ${
-                                            isSelected
-                                              ? "bg-primary/10 border border-primary/30"
-                                              : "bg-zinc-800/50 hover:bg-zinc-800 border border-transparent"
-                                          }`}
-                                        >
-                                          <div className="flex items-center gap-3 min-w-0 flex-1">
-                                            <div
-                                              className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all shrink-0 ${
-                                                isSelected ? "bg-primary border-primary" : "border-muted-foreground/30"
-                                              }`}
-                                            >
-                                              {isSelected && <Check className="h-3 w-3 text-primary-foreground" />}
-                                            </div>
-                                            <span className="text-sm break-words">{service.name}</span>
-                                          </div>
-                                          <span className="text-sm font-semibold text-primary shrink-0 ml-2">
-                                            {service.price} zl / {service.unit}
-                                          </span>
-                                        </button>
-                                      )
-                                    })}
+                                <CardContent className="space-y-4">
+                                  {/* Hint tags */}
+                                  <div>
+                                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">
+                                      Podpowiedzi - kliknij co pasuje:
+                                    </p>
+                                    <div className="flex flex-wrap gap-2">
+                                      {cat.hintTags.map((tag) => {
+                                        const isSelected = currentTags.includes(tag)
+                                        return (
+                                          <button
+                                            key={tag}
+                                            onClick={() => toggleTag(tag)}
+                                            className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+                                              isSelected
+                                                ? `${cat.bgColor} ${cat.borderColor} border ${cat.color}`
+                                                : "bg-zinc-800/70 border border-zinc-700 text-muted-foreground hover:border-zinc-500 hover:text-foreground"
+                                            }`}
+                                          >
+                                            {isSelected && <Check className="inline h-3.5 w-3.5 mr-1 -mt-0.5" />}
+                                            {tag}
+                                          </button>
+                                        )
+                                      })}
+                                    </div>
                                   </div>
+
+                                  {/* Free text description */}
+                                  <div>
+                                    <Label className="text-foreground flex items-center gap-2 mb-2">
+                                      <Pencil className="h-4 w-4 text-primary" />
+                                      Opisz szczegoly
+                                    </Label>
+                                    <Textarea
+                                      placeholder={cat.placeholder}
+                                      value={currentDescription}
+                                      onChange={(e) => setCurrentDescription(e.target.value)}
+                                      className="min-h-[120px] bg-zinc-800/50 border-zinc-700 focus:border-primary"
+                                    />
+                                    <p className="text-xs text-muted-foreground mt-2">
+                                      Im wiecej szczegolow podasz, tym dokladniejsza bedzie wycena.
+                                    </p>
+                                  </div>
+
+                                  {/* Save button */}
+                                  <Button
+                                    onClick={() => {
+                                      saveCurrentCategory()
+                                      setSelectedCategory(null)
+                                    }}
+                                    disabled={currentDescription.trim() === "" && currentTags.length === 0}
+                                    className="w-full gap-2"
+                                  >
+                                    <Check className="h-4 w-4" />
+                                    Zapisz i dodaj do zamowienia
+                                  </Button>
                                 </CardContent>
                               </Card>
                             )
@@ -767,83 +763,56 @@ export default function ZamowFachowcaPage() {
                       )}
                     </AnimatePresence>
 
-                    {/* Custom service description panel */}
-                    <AnimatePresence mode="wait">
-                      {selectedCategory === "custom" && (
-                        <motion.div
-                          key="custom-service"
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -10 }}
-                          transition={{ duration: 0.2 }}
-                        >
-                          <Card className="bg-zinc-900/50 border-zinc-800">
-                            <CardHeader className="pb-3">
-                              <CardTitle className="flex items-center gap-3 text-lg">
-                                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                                  <HelpCircle className="h-5 w-5 text-primary" />
-                                </div>
-                                Nie znalazles uslugi?
-                              </CardTitle>
-                              <CardDescription>
-                                Opisz czego potrzebujesz, a my przygotujemy indywidualna wycene i skontaktujemy sie z Toba.
-                              </CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                              <Textarea
-                                placeholder="Opisz usluge, ktorej szukasz, np. montaz klimatyzacji, budowa tarasu, instalacja alarmu..."
-                                value={customServiceDescription}
-                                onChange={(e) => setCustomServiceDescription(e.target.value)}
-                                className="min-h-[120px] bg-zinc-800/50 border-zinc-700 focus:border-primary"
-                              />
-                              <p className="text-xs text-muted-foreground mt-2">
-                                Wycene przygotujemy indywidualnie po zapoznaniu sie z opisem.
-                              </p>
-                            </CardContent>
-                          </Card>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {/* Selected services with quantity */}
-                    {selectedServices.length > 0 && (
+                    {/* Saved category descriptions */}
+                    {categoryDescriptions.length > 0 && (
                       <div className="mt-6">
                         <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-                          Wybrane uslugi ({selectedServices.length})
+                          Twoje zlecenie ({categoryDescriptions.length} {categoryDescriptions.length === 1 ? "kategoria" : categoryDescriptions.length < 5 ? "kategorie" : "kategorii"})
                         </h3>
-                        <div className="space-y-2">
-                          {selectedServices.map((s) => (
-                            <div key={s.serviceId} className="flex items-center justify-between p-3 rounded-lg bg-card border border-border">
-                              <div className="flex-1 min-w-0 mr-3">
-                                <p className="text-sm font-medium truncate">{s.name}</p>
-                                <p className="text-xs text-muted-foreground">
-                                  {s.price} zl / {s.unit}
-                                </p>
+                        <div className="space-y-3">
+                          {categoryDescriptions.map((cd) => {
+                            const CatIcon = cd.icon
+                            return (
+                              <div key={cd.categoryId} className="p-4 rounded-xl bg-card border border-border">
+                                <div className="flex items-start justify-between gap-3 mb-2">
+                                  <div className="flex items-center gap-2">
+                                    <CatIcon className={`h-5 w-5 ${cd.color} shrink-0`} />
+                                    <span className="font-semibold text-sm">{cd.categoryName}</span>
+                                  </div>
+                                  <div className="flex items-center gap-1 shrink-0">
+                                    <button
+                                      onClick={() => handleCategoryClick(cd.categoryId)}
+                                      className="p-1.5 rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground"
+                                      aria-label="Edytuj"
+                                    >
+                                      <Pencil className="h-3.5 w-3.5" />
+                                    </button>
+                                    <button
+                                      onClick={() => removeCategory(cd.categoryId)}
+                                      className="p-1.5 rounded-lg hover:bg-destructive/10 transition-colors text-muted-foreground hover:text-destructive"
+                                      aria-label="Usun"
+                                    >
+                                      <X className="h-3.5 w-3.5" />
+                                    </button>
+                                  </div>
+                                </div>
+                                {cd.selectedTags.length > 0 && (
+                                  <div className="flex flex-wrap gap-1.5 mb-2">
+                                    {cd.selectedTags.map((tag) => (
+                                      <span key={tag} className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-medium">
+                                        {tag}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                                {cd.description && (
+                                  <p className="text-sm text-muted-foreground leading-relaxed">
+                                    {cd.description}
+                                  </p>
+                                )}
                               </div>
-                              <div className="flex items-center gap-2">
-                                <Button
-                                  variant="outline"
-                                  size="icon"
-                                  className="h-7 w-7 bg-transparent"
-                                  onClick={() => updateQuantity(s.serviceId, -1)}
-                                >
-                                  <span className="text-lg leading-none">-</span>
-                                </Button>
-                                <span className="w-8 text-center text-sm font-semibold">{s.quantity}</span>
-                                <Button
-                                  variant="outline"
-                                  size="icon"
-                                  className="h-7 w-7 bg-transparent"
-                                  onClick={() => updateQuantity(s.serviceId, 1)}
-                                >
-                                  <span className="text-lg leading-none">+</span>
-                                </Button>
-                                <span className="text-sm font-semibold text-primary w-16 text-right">
-                                  {s.price * s.quantity} zl
-                                </span>
-                              </div>
-                            </div>
-                          ))}
+                            )
+                          })}
                         </div>
                       </div>
                     )}
@@ -862,10 +831,25 @@ export default function ZamowFachowcaPage() {
                           </div>
                           <div className="text-left">
                             <p className="text-sm font-semibold text-red-500">Pilne / Awaria 24h</p>
-                            <p className="text-xs text-muted-foreground">+50% do ceny uslugi</p>
+                            <p className="text-xs text-muted-foreground">Szybsza reakcja - dokladna wycene ustalimy telefonicznie</p>
                           </div>
                         </div>
                       </button>
+                    </div>
+
+                    {/* Info box */}
+                    <div className="mt-4 p-4 rounded-xl bg-primary/5 border border-primary/20">
+                      <div className="flex items-start gap-3">
+                        <MessageSquareText className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <div>
+                          <p className="text-sm font-medium text-foreground">Indywidualna wycena</p>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            Na podstawie Twojego opisu przygotujemy dokladna wycene i skontaktujemy sie telefonicznie.
+                            Ceny znajdziesz rowniez w naszym{" "}
+                            <Link href="/cennik" className="text-primary hover:underline">cenniku</Link>.
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </motion.div>
                 )}
@@ -1052,11 +1036,11 @@ export default function ZamowFachowcaPage() {
 
                         <div>
                           <Label htmlFor="order-message" className="text-foreground">
-                            Opis problemu (opcjonalnie)
+                            Dodatkowe uwagi (opcjonalnie)
                           </Label>
                           <Textarea
                             id="order-message"
-                            placeholder="Opisz krotko, z czym potrzebujesz pomocy..."
+                            placeholder="Np. preferujesz kontakt SMS, masz psa, klucze u sasiada..."
                             value={customerMessage}
                             onChange={(e) => setCustomerMessage(e.target.value)}
                             className="mt-1.5 bg-secondary border-border min-h-[100px]"
@@ -1101,52 +1085,47 @@ export default function ZamowFachowcaPage() {
                       <CardHeader className="pb-3">
                         <CardTitle className="text-lg flex items-center gap-2">
                           <Wrench className="h-5 w-5 text-primary" />
-                          Wybrane uslugi
+                          Opis zlecenia
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <div className="space-y-2">
-                          {selectedServices.map((s) => (
-                            <div key={s.serviceId} className="flex items-center justify-between py-2 border-b border-zinc-800 last:border-0">
-                              <div>
-                                <p className="text-sm font-medium">{s.name}</p>
-                                <p className="text-xs text-muted-foreground">
-                                  {s.quantity} {s.unit} x {s.price} zl
-                                </p>
+                        <div className="space-y-4">
+                          {categoryDescriptions.map((cd) => {
+                            const CatIcon = cd.icon
+                            return (
+                              <div key={cd.categoryId} className="pb-4 border-b border-zinc-800 last:border-0 last:pb-0">
+                                <div className="flex items-center gap-2 mb-2">
+                                  <CatIcon className={`h-5 w-5 ${cd.color} shrink-0`} />
+                                  <span className="font-semibold text-sm">{cd.categoryName}</span>
+                                </div>
+                                {cd.selectedTags.length > 0 && (
+                                  <div className="flex flex-wrap gap-1.5 mb-2">
+                                    {cd.selectedTags.map((tag) => (
+                                      <span key={tag} className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-medium">
+                                        {tag}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                                {cd.description && (
+                                  <p className="text-sm text-muted-foreground leading-relaxed">{cd.description}</p>
+                                )}
                               </div>
-                              <span className="font-semibold text-sm">{s.price * s.quantity} zl</span>
-                            </div>
-                          ))}
-                          {customServiceDescription.trim() && (
-                            <div className="py-2 border-b border-zinc-800 last:border-0">
-                              <div className="flex items-center gap-2 mb-1">
-                                <HelpCircle className="h-4 w-4 text-primary shrink-0" />
-                                <p className="text-sm font-medium">Inna usluga</p>
-                              </div>
-                              <p className="text-xs text-muted-foreground pl-6">{customServiceDescription.trim()}</p>
-                              <p className="text-xs text-primary pl-6 mt-1">Wycena indywidualna</p>
-                            </div>
-                          )}
+                            )
+                          })}
                         </div>
-                        <div className="mt-4 pt-3 border-t border-zinc-700 space-y-1">
-                          <div className="flex justify-between text-sm">
-                            <span className="text-muted-foreground">Uslugi:</span>
-                            <span>{totalPrice.services} zl</span>
+                        <div className="mt-4 pt-3 border-t border-zinc-700">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-muted-foreground">Wycena:</span>
+                            <span className="font-semibold text-primary">Indywidualna - ustalimy telefonicznie</span>
                           </div>
                           {isUrgent && (
-                            <div className="flex justify-between text-sm text-red-500">
-                              <span>Pilnosc (+50%):</span>
-                              <span>+{Math.round(totalPrice.services * 0.5)} zl</span>
+                            <div className="flex items-center gap-2 mt-2">
+                              <Badge variant="outline" className="border-red-500/30 text-red-500">
+                                Pilne / Awaria
+                              </Badge>
                             </div>
                           )}
-                          <div className="flex justify-between text-sm">
-                            <span className="text-muted-foreground">Dojazd (Warszawa):</span>
-                            <span>{totalPrice.delivery} zl</span>
-                          </div>
-                          <div className="flex justify-between text-lg font-bold pt-2 border-t border-zinc-700">
-                            <span>Razem (orientacyjnie):</span>
-                            <span className="text-primary">{totalPrice.total} zl</span>
-                          </div>
                         </div>
                       </CardContent>
                     </Card>
@@ -1167,11 +1146,6 @@ export default function ZamowFachowcaPage() {
                             )}
                           </div>
                         </div>
-                        {isUrgent && (
-                          <Badge variant="outline" className="border-red-500/30 text-red-500">
-                            Pilne / Awaria
-                          </Badge>
-                        )}
                       </CardContent>
                     </Card>
 
@@ -1225,7 +1199,7 @@ export default function ZamowFachowcaPage() {
                     )}
 
                     <p className="text-xs text-muted-foreground mb-4 text-center">
-                      Podane ceny sa orientacyjne. Dokladna wycene potwierdzimy telefonicznie.
+                      Dokladna wycene przygotujemy indywidualnie i potwierdzimy telefonicznie.
                     </p>
 
                     <Button
@@ -1242,7 +1216,7 @@ export default function ZamowFachowcaPage() {
                       ) : (
                         <>
                           <Send className="w-5 h-5" />
-                          Zamow fachowca
+                          Wyslij zapytanie
                         </>
                       )}
                     </Button>
@@ -1255,7 +1229,10 @@ export default function ZamowFachowcaPage() {
                 <Button
                   variant="outline"
                   className="bg-transparent gap-2"
-                  onClick={() => setStep(Math.max(1, step - 1))}
+                  onClick={() => {
+                    if (step === 1 && selectedCategory) saveCurrentCategory()
+                    setStep(Math.max(1, step - 1))
+                  }}
                   disabled={step === 1}
                 >
                   <ArrowLeft className="h-4 w-4" />
@@ -1264,7 +1241,7 @@ export default function ZamowFachowcaPage() {
                 {step < 4 && (
                   <Button
                     className="gap-2"
-                    onClick={() => setStep(step + 1)}
+                    onClick={handleNextStep}
                     disabled={
                       (step === 1 && !canGoToStep2) ||
                       (step === 2 && !canGoToStep3) ||
@@ -1286,57 +1263,53 @@ export default function ZamowFachowcaPage() {
                   <CardTitle className="text-lg">Twoje zamowienie</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  {selectedServices.length === 0 && !customServiceDescription.trim() ? (
-                    <p className="text-sm text-muted-foreground py-4 text-center">
-                      Wybierz uslugi z listy
-                    </p>
+                  {categoryDescriptions.length === 0 ? (
+                    <div className="text-center py-6">
+                      <MessageSquareText className="h-8 w-8 text-muted-foreground/30 mx-auto mb-2" />
+                      <p className="text-sm text-muted-foreground">
+                        Wybierz kategorie i opisz czego potrzebujesz
+                      </p>
+                    </div>
                   ) : (
                     <>
-                      {/* Oblicz koszt uslugi - detailed breakdown */}
-                      <div className="mb-3 p-3 bg-zinc-800/50 rounded-lg border border-zinc-700">
-                        <h4 className="text-xs font-semibold mb-2 flex items-center gap-1.5 text-primary uppercase tracking-wide">
-                          <Calculator className="h-3.5 w-3.5" />
-                          Oblicz koszt uslugi
-                        </h4>
-                        <div className="space-y-1.5 max-h-48 overflow-y-auto scrollbar-thin">
-                          {selectedServices.map((s) => (
-                            <div key={s.serviceId} className="flex justify-between text-xs py-1 border-b border-zinc-700/50 last:border-0">
-                              <div className="flex-1 min-w-0 mr-2">
-                                <span className="text-muted-foreground truncate block">{s.name}</span>
-                                <span className="text-muted-foreground/70">{s.quantity} {s.unit} x {s.price} zl</span>
+                      <div className="space-y-3 max-h-64 overflow-y-auto scrollbar-thin">
+                        {categoryDescriptions.map((cd) => {
+                          const CatIcon = cd.icon
+                          return (
+                            <div key={cd.categoryId} className="p-3 bg-zinc-800/50 rounded-lg border border-zinc-700">
+                              <div className="flex items-center gap-2 mb-1.5">
+                                <CatIcon className={`h-4 w-4 ${cd.color} shrink-0`} />
+                                <span className="text-xs font-semibold truncate">{cd.categoryName}</span>
                               </div>
-                              <span className="font-medium shrink-0 text-primary">{s.price * s.quantity} zl</span>
+                              {cd.selectedTags.length > 0 && (
+                                <div className="flex flex-wrap gap-1 mb-1.5">
+                                  {cd.selectedTags.slice(0, 3).map((tag) => (
+                                    <span key={tag} className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-medium">
+                                      {tag}
+                                    </span>
+                                  ))}
+                                  {cd.selectedTags.length > 3 && (
+                                    <span className="text-[10px] text-muted-foreground">+{cd.selectedTags.length - 3}</span>
+                                  )}
+                                </div>
+                              )}
+                              {cd.description && (
+                                <p className="text-[11px] text-muted-foreground line-clamp-2">{cd.description}</p>
+                              )}
                             </div>
-                          ))}
-                          {customServiceDescription.trim() && (
-                            <div className="flex justify-between text-xs py-1">
-                              <span className="text-muted-foreground truncate mr-2">
-                                Inna usluga (opis)
-                              </span>
-                              <span className="font-medium shrink-0 text-primary text-xs">Wycena indyw.</span>
-                            </div>
-                          )}
-                        </div>
+                          )
+                        })}
                       </div>
-                      <div className="border-t border-zinc-700 pt-3 space-y-1">
-                        <div className="flex justify-between text-sm">
-                          <span className="text-muted-foreground">Uslugi:</span>
-                          <span>{totalPrice.services} zl</span>
+                      <div className="mt-3 pt-3 border-t border-zinc-700">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-muted-foreground">Wycena:</span>
+                          <span className="font-semibold text-primary">Indywidualna</span>
                         </div>
                         {isUrgent && (
-                          <div className="flex justify-between text-sm text-red-500">
-                            <span>Pilnosc (+50%):</span>
-                            <span>+{Math.round(totalPrice.services * 0.5)} zl</span>
-                          </div>
+                          <Badge variant="outline" className="mt-2 border-red-500/30 text-red-500 text-xs">
+                            Pilne / Awaria
+                          </Badge>
                         )}
-                        <div className="flex justify-between text-sm">
-                          <span className="text-muted-foreground">Dojazd:</span>
-                          <span>{totalPrice.delivery} zl</span>
-                        </div>
-                        <div className="flex justify-between font-bold pt-2 border-t border-zinc-700">
-                          <span>Razem:</span>
-                          <span className="text-primary">{totalPrice.total} zl</span>
-                        </div>
                       </div>
                     </>
                   )}
@@ -1359,13 +1332,13 @@ export default function ZamowFachowcaPage() {
                 </CardContent>
               </Card>
 
-              {/* Kalkulator link */}
+              {/* Cennik link */}
               <Card className="bg-zinc-900/50 border-zinc-800">
                 <CardContent className="pt-6">
-                  <Link href="/kalkulator">
+                  <Link href="/cennik">
                     <Button variant="outline" className="w-full bg-transparent border-primary/30 hover:bg-primary/10">
-                      <Calculator className="mr-2 h-4 w-4 text-primary" />
-                      Oblicz koszt w kalkulatorze
+                      <FileText className="mr-2 h-4 w-4 text-primary" />
+                      Zobacz pelny cennik
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </Link>
