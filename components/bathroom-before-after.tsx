@@ -99,7 +99,7 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
   }, [isDragging, updatePosition])
 
   return (
-    <div className="space-y-4">
+    <div>
       <div
         ref={containerRef}
         className="relative w-full aspect-[3/4] sm:aspect-[4/5] md:aspect-[3/4] rounded-xl overflow-hidden cursor-col-resize select-none border border-border"
@@ -179,33 +179,6 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
         )}
       </div>
 
-      {/* Work details card directly under the photo */}
-      <div className="rounded-xl border border-border bg-card/50 overflow-hidden">
-        <div className="px-4 py-3 border-b border-border bg-primary/5">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
-              <Wrench className="w-3.5 h-3.5 text-primary" />
-            </div>
-            <div>
-              <h4 className="font-semibold text-foreground text-sm">{label}</h4>
-              <p className="text-xs text-muted-foreground">Zakres wykonanych prac</p>
-            </div>
-          </div>
-        </div>
-        <div className="px-4 py-3">
-          <ul className="space-y-2">
-            {workDetails.map((detail, i) => (
-              <li key={i} className="flex items-center gap-2.5">
-                <span className="flex items-center justify-center w-6 h-6 rounded-md bg-primary/10 text-primary shrink-0">
-                  {detail.icon}
-                </span>
-                <span className="text-sm text-foreground/90">{detail.text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
     </div>
   )
 }
@@ -226,11 +199,41 @@ export function BathroomBeforeAfter() {
 
       {/* Main layout: slider + services info */}
       <div className="grid lg:grid-cols-2 gap-8 items-stretch">
-        {/* Before/After Slider */}
+        {/* Before/After Slider + Work Details */}
         <div className="max-w-lg mx-auto lg:max-w-none w-full flex flex-col gap-4">
           {projects.map((project) => (
             <BeforeAfterSlider key={project.label} {...project} />
           ))}
+
+          {/* Work details card */}
+          <div className="rounded-xl border border-border bg-card/50 overflow-hidden">
+            <div className="px-4 py-3 border-b border-border bg-primary/5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Wrench className="w-3.5 h-3.5 text-primary" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-foreground text-sm">Kompleksowy remont łazienki</h4>
+                  <p className="text-xs text-muted-foreground">Zakres wykonanych prac</p>
+                </div>
+              </div>
+            </div>
+            <div className="px-4 py-3">
+              <ul className="space-y-2">
+                {workDetails.map((detail, i) => (
+                  <li key={i} className="flex items-center gap-2.5">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-md bg-primary/10 text-primary shrink-0">
+                      {detail.icon}
+                    </span>
+                    <span className="text-sm text-foreground/90">{detail.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Spacer to push bottom alignment */}
+          <div className="flex-1" />
         </div>
 
         {/* Services info panel */}
