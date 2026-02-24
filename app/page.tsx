@@ -17,24 +17,51 @@ import { Chatbot } from "@/components/chatbot"
 import { ScrollToTop } from "@/components/scroll-to-top"
 import { CookieConsent } from "@/components/cookie-consent"
 import { DailyCounter } from "@/components/daily-counter"
+import { getVisibleSections, type PageSection } from "@/lib/sections"
 
-export default function HomePage() {
+function renderSection(section: PageSection) {
+  const props = {
+    title: section.title || undefined,
+    subtitle: section.subtitle || undefined,
+    description: section.description || undefined,
+  }
+
+  switch (section.section_key) {
+    case "hero":
+      return <HeroSection key={section.section_key} {...props} />
+    case "services":
+      return <ServicesSection key={section.section_key} {...props} />
+    case "bathroom":
+      return <BathroomRenovationSection key={section.section_key} {...props} />
+    case "infrared":
+      return <InfraredHeatingSection key={section.section_key} {...props} />
+    case "whyus":
+      return <WhyUsSection key={section.section_key} {...props} />
+    case "compare":
+      return <CompareSection key={section.section_key} {...props} />
+    case "howwework":
+      return <HowWeWorkSection key={section.section_key} {...props} />
+    case "servicearea":
+      return <ServiceAreaSection key={section.section_key} {...props} />
+    case "faq":
+      return <FaqSection key={section.section_key} {...props} />
+    case "contact":
+      return <ContactSection key={section.section_key} {...props} />
+    default:
+      return null
+  }
+}
+
+export default async function HomePage() {
+  const sections = await getVisibleSections()
+
   return (
     <>
       <JsonLd />
       <DistrictsTicker />
       <Header hasTickerBar />
       <main className="min-h-screen bg-background">
-        <HeroSection />
-        <ServicesSection />
-        <BathroomRenovationSection />
-        <InfraredHeatingSection />
-        <WhyUsSection />
-        <CompareSection />
-        <HowWeWorkSection />
-        <ServiceAreaSection />
-        <FaqSection />
-        <ContactSection />
+        {sections.map((section) => renderSection(section))}
       </main>
       <Footer />
       <QuickContactButton />

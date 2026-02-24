@@ -1,6 +1,7 @@
 "use client"
 
 import { Bath, Layers, CheckCircle2, Sparkles, Clock, ShieldCheck, FileText } from "lucide-react"
+import { BathroomBeforeAfter } from "@/components/bathroom-before-after"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -67,19 +68,24 @@ const benefits = [
   },
 ]
 
-export function BathroomRenovationSection() {
+interface BathroomRenovationSectionProps {
+  title?: string
+  subtitle?: string
+  description?: string
+}
+
+export function BathroomRenovationSection({ title, subtitle, description }: BathroomRenovationSectionProps) {
   return (
     <section id="lazienki" className="py-16 md:py-24 bg-background" aria-labelledby="bathroom-heading">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <header className="text-center mb-12 md:mb-16">
-          <span className="text-primary text-sm font-medium tracking-wider uppercase">Nowość w ofercie</span>
+          <span className="text-primary text-sm font-medium tracking-wider uppercase">{subtitle || "Nowość w ofercie"}</span>
           <h2 id="bathroom-heading" className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4 text-balance">
-            Remonty łazienek bez skuwania płytek
+            {title || "Remonty lazienek i ukladanie plytek"}
           </h2>
           <p className="text-muted-foreground max-w-3xl mx-auto">
-            Specjalizujemy się w montażu nowoczesnych podłóg i okładzin ściennych, które całkowicie odmieniają wnętrze
-            bez zbędnych remontów i długiego bałaganu. Pracujemy precyzyjnie, estetycznie i zgodnie ze sztuką budowlaną.
+            {description || "Specjalizujemy sie w remontach lazienek bez skuwania plytek oraz profesjonalnym ukladaniu plytek ceramicznych i gresowych. Pracujemy precyzyjnie, estetycznie i zgodnie ze sztuka budowlana. Czas realizacji od 5 do 14 dni w zaleznosci od powierzchni."}
           </p>
         </header>
 
@@ -99,8 +105,11 @@ export function BathroomRenovationSection() {
           ))}
         </div>
 
+        {/* Before & After Section */}
+        <BathroomBeforeAfter />
+
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-8 mt-12">
           {/* Bathroom Renovation Card */}
           <article className="p-6 md:p-8 rounded-xl bg-card border border-border">
             <div className="flex items-center gap-4 mb-6">
@@ -174,7 +183,7 @@ export function BathroomRenovationSection() {
         {/* CTA */}
         <div className="text-center mt-12">
           <p className="text-muted-foreground mb-4">
-            Chcesz odmienić swoją łazienkę lub położyć nowe panele? Skontaktuj się z nami!
+            Chcesz odmienic swoja lazienke, polozyc nowe plytki lub panele? Skontaktuj sie z nami!
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Dialog>

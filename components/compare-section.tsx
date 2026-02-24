@@ -257,7 +257,13 @@ function CompareTable() {
   )
 }
 
-export function CompareSection() {
+interface CompareSectionProps {
+  title?: string
+  subtitle?: string
+  description?: string
+}
+
+export function CompareSection({ title, subtitle, description }: CompareSectionProps) {
   const [view, setView] = useState<"cards" | "table">("cards")
 
   const zlotaItems = comparisonData.map((d) => d.zlotaRaczka)
@@ -275,13 +281,13 @@ export function CompareSection() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-primary text-sm font-medium tracking-wider uppercase">
-            Porównanie
+            {subtitle || "Porównanie"}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4 text-balance">
-            Dlaczego warto wybrać profesjonalistę?
+            {title || "Dlaczego warto wybrać profesjonalistę?"}
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            Zobacz jak wypadamy na tle alternatyw. Porównaj i przekonaj się, że profesjonalna usługa to najlepsza inwestycja.
+            {description || "Zobacz jak wypadamy na tle alternatyw. Porównaj i przekonaj się, że profesjonalna usługa to najlepsza inwestycja."}
           </p>
         </div>
 

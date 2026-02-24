@@ -63,19 +63,24 @@ const benefits = [
   },
 ]
 
-export function InfraredHeatingSection() {
+interface InfraredHeatingSectionProps {
+  title?: string
+  subtitle?: string
+  description?: string
+}
+
+export function InfraredHeatingSection({ title, subtitle, description }: InfraredHeatingSectionProps) {
   return (
     <section id="ogrzewanie" className="py-16 md:py-24 bg-secondary/30" aria-labelledby="heating-heading">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <header className="text-center mb-12 md:mb-16">
-          <span className="text-primary text-sm font-medium tracking-wider uppercase">Nowość w ofercie</span>
+          <span className="text-primary text-sm font-medium tracking-wider uppercase">{subtitle || "Nowość w ofercie"}</span>
           <h2 id="heating-heading" className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4 text-balance">
-            Montaż ogrzewania podłogowego na podczerwień
+            {title || "Montaż ogrzewania podłogowego na podczerwień"}
           </h2>
           <p className="text-muted-foreground max-w-3xl mx-auto">
-            Oferujemy profesjonalny montaż nowoczesnego ogrzewania elektrycznego na podczerwień – folii oraz mat grzewczych. 
-            To energooszczędne i bezemisyjne rozwiązanie, idealne do mieszkań, domów, biur oraz lokali usługowych.
+            {description || "Oferujemy profesjonalny montaż nowoczesnego ogrzewania elektrycznego na podczerwień – folii oraz mat grzewczych. To energooszczędne i bezemisyjne rozwiązanie, idealne do mieszkań, domów, biur oraz lokali usługowych."}
           </p>
         </header>
 
