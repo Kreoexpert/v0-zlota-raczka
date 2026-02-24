@@ -63,7 +63,7 @@ import Link from "next/link"
 const WEB3FORMS_ACCESS_KEY = "688dae4c-1fdd-43b7-8bd1-2c824d52529e"
 
 const phoneNumbers = [
-  { name: "Numer glowny (komorkowy)", number: "+48 453 633 382", href: "tel:+48453633382" },
+  { name: "Numer główny (komórkowy)", number: "+48 453 633 382", href: "tel:+48453633382" },
   { name: "Numer stacjonarny", number: "22 227 07 66", href: "tel:+48222270766" },
 ]
 
@@ -71,30 +71,30 @@ const phoneNumbers = [
 const serviceCategories = [
   {
     id: "podlogi",
-    name: "Podlogi - panele laminowane i winylowe",
+    name: "Podłogi - panele laminowane i winylowe",
     icon: Layers,
     color: "text-amber-500",
     bgColor: "bg-amber-500/10",
     services: [
-      { id: "panele-laminowane-proste", name: "Panele laminowane (uklad prosty)", price: 55, unit: "m2" },
-      { id: "panele-laminowane-trudne", name: "Panele laminowane (duzo docinek, wneki)", price: 65, unit: "m2" },
+      { id: "panele-laminowane-proste", name: "Panele laminowane (układ prosty)", price: 55, unit: "m2" },
+      { id: "panele-laminowane-trudne", name: "Panele laminowane (dużo docinek, wnęki)", price: 65, unit: "m2" },
       { id: "panele-winylowe-click", name: "Panele winylowe na click", price: 65, unit: "m2" },
       { id: "panele-winylowe-klejone", name: "Panele winylowe klejone", price: 80, unit: "m2" },
-      { id: "panele-winylowe-jodelka", name: "Panele winylowe w jodelke", price: 95, unit: "m2" },
-      { id: "demontaz-paneli", name: "Demontaz starych paneli / wykladziny", price: 15, unit: "m2" },
-      { id: "demontaz-parkietu", name: "Demontaz parkietu", price: 30, unit: "m2" },
-      { id: "gruntowanie-podlogi", name: "Gruntowanie podloza", price: 8, unit: "m2" },
-      { id: "podklad-podlogi", name: "Ulozenie podkladu", price: 8, unit: "m2" },
-      { id: "wyrownianie-podlogi", name: "Wyrownanie podloza (masa)", price: 35, unit: "m2" },
-      { id: "listwy-przypodlogowe", name: "Montaz listew przypodlogowych", price: 30, unit: "mb" },
-      { id: "listwy-aluminiowe", name: "Montaz listew aluminiowych", price: 35, unit: "mb" },
-      { id: "listwa-progowa", name: "Montaz listwy progowej", price: 35, unit: "szt" },
+      { id: "panele-winylowe-jodelka", name: "Panele winylowe w jodełkę", price: 95, unit: "m2" },
+      { id: "demontaz-paneli", name: "Demontaż starych paneli / wykładziny", price: 15, unit: "m2" },
+      { id: "demontaz-parkietu", name: "Demontaż parkietu", price: 30, unit: "m2" },
+      { id: "gruntowanie-podlogi", name: "Gruntowanie podłoża", price: 8, unit: "m2" },
+      { id: "podklad-podlogi", name: "Ułożenie podkładu", price: 8, unit: "m2" },
+      { id: "wyrownianie-podlogi", name: "Wyrównanie podłoża (masa)", price: 35, unit: "m2" },
+      { id: "listwy-przypodlogowe", name: "Montaż listew przypodłogowych", price: 30, unit: "mb" },
+      { id: "listwy-aluminiowe", name: "Montaż listew aluminiowych", price: 35, unit: "mb" },
+      { id: "listwa-progowa", name: "Montaż listwy progowej", price: 35, unit: "szt" },
       { id: "docinka-futryny", name: "Docinka pod futryny / trudne miejsca", price: 30, unit: "szt" },
     ]
   },
   {
     id: "ogrzewanie",
-    name: "Ogrzewanie podlogowe na podczerwien",
+    name: "Ogrzewanie podłogowe na podczerwień",
     icon: Thermometer,
     color: "text-red-500",
     bgColor: "bg-red-500/10",
