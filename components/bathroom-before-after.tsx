@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useRef, useCallback, useEffect } from "react"
-import { ArrowLeftRight, Flame, Droplets, ShieldCheck, Layers, Bath, Wrench, Phone, MessageSquare, ArrowRight } from "lucide-react"
+import { ArrowLeftRight, Flame, Droplets, ShieldCheck, Layers, Bath, Wrench, Phone, MessageSquare, ArrowRight, ClipboardList, HardHat, Paintbrush, ThumbsUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
@@ -319,6 +319,62 @@ export function BathroomBeforeAfter() {
             <p className="text-muted-foreground text-sm">
               Montaż nowoczesnych okładzin bezpośrednio na istniejące płytki. Bez kurzu, hałasu i długiego remontu. Idealne rozwiązanie, gdy chcesz szybko odmienić łazienkę bez generowania gruzu.
             </p>
+          </div>
+
+          {/* How renovation works - step by step */}
+          <div className="p-6 rounded-xl bg-card border border-border">
+            <h4 className="text-lg font-semibold text-foreground mb-1">
+              Jak przebiega remont łazienki?
+            </h4>
+            <p className="text-sm text-muted-foreground mb-5">
+              Każdy projekt realizujemy w 4 prostych krokach
+            </p>
+            <div className="space-y-5">
+              {[
+                {
+                  step: "01",
+                  icon: ClipboardList,
+                  title: "Wycena i planowanie",
+                  desc: "Przyjeżdżamy na miejsce, omawiamy wizję, mierzymy pomieszczenie i przygotowujemy szczegółowy kosztorys. Bezpłatnie i bez zobowiązań.",
+                },
+                {
+                  step: "02",
+                  icon: HardHat,
+                  title: "Prace przygotowawcze",
+                  desc: "Demontaż starej armatury, przygotowanie instalacji wodno-kanalizacyjnej, wyrównanie ścian i podłóg, hydroizolacja stref mokrych.",
+                },
+                {
+                  step: "03",
+                  icon: Paintbrush,
+                  title: "Montaż i wykończenie",
+                  desc: "Układanie płytek lub okładzin, montaż kabiny prysznicowej, armatury, oświetlenia i akcesoriów. Fugowanie i silikonowanie.",
+                },
+                {
+                  step: "04",
+                  icon: ThumbsUp,
+                  title: "Odbiór i gwarancja",
+                  desc: "Wspólny odbiór prac, sprzątanie po remoncie i przekazanie gotowej łazienki. Udzielamy gwarancji na wykonane prace.",
+                },
+              ].map((item) => (
+                <div key={item.step} className="flex gap-4">
+                  <div className="flex flex-col items-center">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                      <item.icon className="w-5 h-5 text-primary" />
+                    </div>
+                    {item.step !== "04" && (
+                      <div className="w-px flex-1 bg-border mt-2" />
+                    )}
+                  </div>
+                  <div className="pb-2">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xs font-bold text-primary">{item.step}</span>
+                      <h5 className="font-semibold text-foreground text-sm">{item.title}</h5>
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* CTA consultation card */}
