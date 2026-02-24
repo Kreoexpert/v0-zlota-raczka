@@ -5,7 +5,7 @@ import { CartContent } from "@/components/shop/cart-content"
 
 export const metadata: Metadata = {
   title: "Koszyk | Sklep Worcraft",
-  description: "Twoj koszyk zakupowy - elektronarzedzia Worcraft",
+  description: "Twój koszyk zakupowy - elektronarzędzia Worcraft",
 }
 
 export default function CartPage() {

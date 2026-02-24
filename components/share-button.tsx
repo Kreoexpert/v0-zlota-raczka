@@ -56,7 +56,7 @@ export function ShareButton({ title }: ShareButtonProps) {
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="sm" className="gap-2 bg-transparent">
           <Share2 className="w-4 h-4" />
-          Udostepnij
+          Udostępnij
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
@@ -84,7 +84,7 @@ export function ShareButton({ title }: ShareButtonProps) {
         {typeof navigator !== "undefined" && navigator.share && (
           <DropdownMenuItem onClick={handleNativeShare} className="cursor-pointer">
             <Share2 className="w-4 h-4 mr-2" />
-            Wiecej opcji...
+            Więcej opcji...
           </DropdownMenuItem>
         )}
       </DropdownMenuContent>

@@ -518,7 +518,7 @@ export default function AdminPage() {
         
         if (error) {
           console.error("[v0] Supabase update error:", error)
-          setSaveError(`Blad zapisu: ${error.message}`)
+          setSaveError(`Błąd zapisu: ${error.message}`)
           setLoading(false)
           return
         }
@@ -544,7 +544,7 @@ export default function AdminPage() {
         
         if (error) {
           console.error("[v0] Supabase insert error:", error)
-          setSaveError(`Blad zapisu: ${error.message}`)
+          setSaveError(`Błąd zapisu: ${error.message}`)
           setLoading(false)
           return
         }
@@ -739,7 +739,7 @@ export default function AdminPage() {
               className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              Powrot do strony glownej
+              Powrót do strony głównej
             </Link>
           </div>
 
@@ -751,7 +751,7 @@ export default function AdminPage() {
                 <div className="w-9 h-9 rounded-lg bg-primary/90 flex items-center justify-center">
                   <Home className="h-4 w-4 text-primary-foreground" />
                 </div>
-                <span className="text-foreground font-bold text-lg tracking-tight">Zlota Raczka</span>
+                <span className="text-foreground font-bold text-lg tracking-tight">Złota Rączka</span>
               </div>
 
               <div className="mb-8">
@@ -835,7 +835,7 @@ export default function AdminPage() {
                       <p className="font-semibold text-yellow-400">
                         {pendingBookings.length} {pendingBookings.length === 1 ? "rezerwacja oczekuje" : "rezerwacji oczekuje"}
                       </p>
-                      <p className="text-sm text-muted-foreground">Przejdz do zakladki Rezerwacje</p>
+                      <p className="text-sm text-muted-foreground">Przejdź do zakładki Rezerwacje</p>
                     </div>
                   </div>
                 </CardContent>
@@ -852,7 +852,7 @@ export default function AdminPage() {
                       <p className="font-semibold text-blue-400">
                         {pendingReviews.length} {pendingReviews.length === 1 ? "opinia oczekuje" : "opinii oczekuje"}
                       </p>
-                      <p className="text-sm text-muted-foreground">Przejdz do zakladki Opinie</p>
+                      <p className="text-sm text-muted-foreground">Przejdź do zakładki Opinie</p>
                     </div>
                   </div>
                 </CardContent>
@@ -1285,11 +1285,11 @@ export default function AdminPage() {
                                   const { url } = await response.json()
                                   setPostForm(prev => ({ ...prev, cover_image: url }))
                                 } else {
-                                  alert('Blad podczas uploadu obrazka')
+                                  alert('Błąd podczas uploadu obrazka')
                                 }
                               } catch (err) {
                                 console.error('Upload error:', err)
-                                alert('Blad podczas uploadu obrazka')
+                                alert('Błąd podczas uploadu obrazka')
                               } finally {
                                 setUploadingImage(false)
                               }

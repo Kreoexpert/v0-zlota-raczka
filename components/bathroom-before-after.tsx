@@ -275,7 +275,7 @@ export function BathroomBeforeAfter() {
                 </svg>
               </div>
               <h4 className="text-lg font-semibold text-foreground">
-                Remont bez skuwania plytek
+                Remont bez skuwania płytek
               </h4>
             </div>
             <p className="text-muted-foreground text-sm">

@@ -12,7 +12,7 @@ export default function AuthErrorPage() {
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Powrot do strony glownej
+          Powrót do strony głównej
         </Link>
       </div>
       <div className="flex-1 flex items-center justify-center p-6">
@@ -21,17 +21,17 @@ export default function AuthErrorPage() {
             <div className="mx-auto w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center mb-4">
               <AlertTriangle className="w-8 h-8 text-destructive" />
             </div>
-            <CardTitle className="text-2xl">Blad autoryzacji</CardTitle>
+            <CardTitle className="text-2xl">Błąd autoryzacji</CardTitle>
             <CardDescription>
-              Wystapil problem z potwierdzeniem konta. Link mogl wygasnac lub byc juz uzyty.
+              Wystąpił problem z potwierdzeniem konta. Link mógł wygasnąć lub być już użyty.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
             <Button asChild className="w-full">
-              <Link href="/auth/logowanie">Przejdz do logowania</Link>
+              <Link href="/auth/logowanie">Przejdź do logowania</Link>
             </Button>
             <Button asChild variant="outline" className="w-full">
-              <Link href="/auth/rejestracja">Zarejestruj sie ponownie</Link>
+              <Link href="/auth/rejestracja">Zarejestruj się ponownie</Link>
             </Button>
           </CardContent>
         </Card>

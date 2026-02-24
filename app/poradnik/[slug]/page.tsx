@@ -76,7 +76,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              Powrot do poradnika
+              Powrót do poradnika
             </Link>
           </div>
         </div>

@@ -288,7 +288,7 @@ export function OrderForm() {
           <div className="border-t border-border pt-3 flex flex-col gap-2 text-sm">
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">Produkty ({totalItems})</span>
-              <span className="text-foreground">{totalPrice.toFixed(2)} zl</span>
+              <span className="text-foreground">{totalPrice.toFixed(2)} zł</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">Dostawa</span>
@@ -296,13 +296,13 @@ export function OrderForm() {
                 {shippingCost === 0 ? (
                   <span className="text-green-500 font-medium">Gratis</span>
                 ) : (
-                  `${shippingCost.toFixed(2)} zl`
+                  `${shippingCost.toFixed(2)} zł`
                 )}
               </span>
             </div>
             <div className="border-t border-border pt-3 mt-1 flex items-center justify-between">
               <span className="font-bold text-foreground">Razem</span>
-              <span className="text-xl font-bold text-foreground">{grandTotal.toFixed(2)} zl</span>
+              <span className="text-xl font-bold text-foreground">{grandTotal.toFixed(2)} zł</span>
             </div>
           </div>
         </div>

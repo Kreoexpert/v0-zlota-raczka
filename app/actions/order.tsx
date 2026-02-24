@@ -72,6 +72,6 @@ export async function submitOrderForm(data: OrderFormData) {
     return { success: true }
   } catch (error) {
     console.error("Order form error:", error)
-    return { success: false, error: "Wystapil blad serwera." }
+    return { success: false, error: "Wystąpił błąd serwera." }
   }
 }

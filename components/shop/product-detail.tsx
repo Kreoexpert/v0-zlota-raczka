@@ -71,7 +71,7 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
-          Powrot do sklepu
+          Powrót do sklepu
         </Link>
 
         {/* Product main section */}
@@ -100,14 +100,14 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
                   <button
                     onClick={() => setActiveImageIdx((prev) => (prev === 0 ? images.length - 1 : prev - 1))}
                     className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-background/80 border border-border text-foreground hover:bg-background transition-colors"
-                    aria-label="Poprzednie zdjecie"
+                    aria-label="Poprzednie zdjęcie"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
                   <button
                     onClick={() => setActiveImageIdx((prev) => (prev === images.length - 1 ? 0 : prev + 1))}
                     className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-background/80 border border-border text-foreground hover:bg-background transition-colors"
-                    aria-label="Nastepne zdjecie"
+                    aria-label="Następne zdjęcie"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -170,16 +170,16 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
             {/* Price */}
             <div className="flex items-baseline gap-3 py-2">
               <span className="text-3xl font-bold text-foreground">
-                {product.price.toFixed(2)} zl
+                {product.price.toFixed(2)} zł
               </span>
               {hasDiscount && (
                 <span className="text-lg text-muted-foreground line-through">
-                  {product.original_price!.toFixed(2)} zl
+                  {product.original_price!.toFixed(2)} zł
                 </span>
               )}
               {hasDiscount && (
                 <Badge className="bg-destructive/10 text-destructive border-none">
-                  Oszczedzasz {(product.original_price! - product.price).toFixed(2)} zl
+                  Oszczędzasz {(product.original_price! - product.price).toFixed(2)} zł
                 </Badge>
               )}
             </div>
@@ -192,7 +192,7 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
                 }`}
               />
               <span className={`text-sm font-medium ${product.is_available ? "text-green-500" : "text-destructive"}`}>
-                {product.is_available ? "Dostepny" : "Niedostepny"}
+                {product.is_available ? "Dostępny" : "Niedostępny"}
               </span>
             </div>
 
@@ -207,7 +207,7 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   className="p-2.5 text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label="Zmniejsz ilosc"
+                  aria-label="Zmniejsz ilość"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -217,7 +217,7 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
                 <button
                   onClick={() => setQuantity(quantity + 1)}
                   className="p-2.5 text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label="Zwieksz ilosc"
+                  aria-label="Zwiększ ilość"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -230,7 +230,7 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
                 onClick={handleAddToCart}
               >
                 <ShoppingCart className="w-5 h-5" />
-                {product.is_available ? "Dodaj do koszyka" : "Niedostepny"}
+                {product.is_available ? "Dodaj do koszyka" : "Niedostępny"}
               </Button>
             </div>
 
@@ -241,14 +241,14 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
               onClick={() => {
                 toggleItem(product)
                 if (inCompare) {
-                  toast.info("Usunieto z porownania")
+                  toast.info("Usunięto z porównania")
                 } else {
-                  toast.success("Dodano do porownania")
+                  toast.success("Dodano do porównania")
                 }
               }}
             >
               {inCompare ? <Check className="w-4 h-4" /> : <GitCompareArrows className="w-4 h-4" />}
-              {inCompare ? "W porownaniu" : "Dodaj do porownania"}
+              {inCompare ? "W porównaniu" : "Dodaj do porównania"}
             </Button>
           </div>
         </div>

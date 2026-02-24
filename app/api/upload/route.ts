@@ -56,6 +56,6 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error("Delete error:", error)
-    return NextResponse.json({ error: "Blad podczas usuwania" }, { status: 500 })
+    return NextResponse.json({ error: "Błąd podczas usuwania" }, { status: 500 })
   }
 }

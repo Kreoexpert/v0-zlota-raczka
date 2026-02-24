@@ -616,7 +616,7 @@ export default function KalkulatorPage() {
                                 <div className="flex-1">
                                   <p className="font-medium text-sm">{service.name}</p>
                                   <p className="text-primary font-semibold">
-                                    {service.price} zl / {getUnitLabel(service.unit, 1)}
+                                    {service.price} zł / {getUnitLabel(service.unit, 1)}
                                   </p>
                                 </div>
                                 
@@ -707,7 +707,7 @@ export default function KalkulatorPage() {
                                 <div key={item.serviceId} className="flex items-center justify-between text-sm">
                                   <span className="flex-1 truncate">{item.service.name}</span>
                                   <span className="mx-2">{item.quantity} {getUnitLabel(item.service.unit, item.quantity)}</span>
-                                  <span className="font-semibold">{item.service.price * item.quantity} zl</span>
+                                  <span className="font-semibold">{item.service.price * item.quantity} zł</span>
                                   <Button
                                     variant="ghost"
                                     size="icon"
@@ -753,7 +753,7 @@ export default function KalkulatorPage() {
                         <SelectContent>
                           {deliveryOptions.map((option) => (
                             <SelectItem key={option.id} value={option.id}>
-                              {option.name} - {option.price} zl
+                              {option.name} - {option.price} zł
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -795,7 +795,7 @@ export default function KalkulatorPage() {
                     {selectedServices.length > 0 && (
                       <Button variant="ghost" size="sm" onClick={clearAll} className="text-xs">
                         <Trash2 className="h-3 w-3 mr-1" />
-                        Wyczysc
+                        Wyczyść
                       </Button>
                     )}
                   </CardHeader>
@@ -822,12 +822,12 @@ export default function KalkulatorPage() {
                                   </div>
                                   <p className="text-sm font-medium truncate">{item.service.name}</p>
                                   <p className="text-xs text-muted-foreground">
-                                    {item.quantity} {getUnitLabel(item.service.unit, item.quantity)} x {item.service.price} zl
+                                    {item.quantity} {getUnitLabel(item.service.unit, item.quantity)} x {item.service.price} zł
                                   </p>
                                 </div>
                                 <div className="text-right">
                                   <p className="font-semibold text-primary">
-                                    {item.service.price * item.quantity} zl
+                                    {item.service.price * item.quantity} zł
                                   </p>
                                   <Button
                                     variant="ghost"
@@ -860,27 +860,27 @@ export default function KalkulatorPage() {
                     
                     <div className="space-y-3 mb-6">
                       <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Uslugi:</span>
-                        <span>{totalPrice.services} zl</span>
+                        <span className="text-muted-foreground">Usługi:</span>
+                        <span>{totalPrice.services} zł</span>
                       </div>
                       
                       {urgency === "pilna" && (
                         <div className="flex justify-between text-sm">
-                          <span className="text-muted-foreground">Dodatek za pilnosc (+50%):</span>
-                          <span className="text-primary">+{Math.round(totalPrice.services * 0.5)} zl</span>
+                          <span className="text-muted-foreground">Dodatek za pilność (+50%):</span>
+                          <span className="text-primary">+{Math.round(totalPrice.services * 0.5)} zł</span>
                         </div>
                       )}
                       
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Dojazd:</span>
-                        <span>{totalPrice.delivery} zl</span>
+                        <span>{totalPrice.delivery} zł</span>
                       </div>
                       
                       {totalPrice.belowMinimum && (
                         <div className="flex items-start gap-2 p-2 bg-yellow-500/10 rounded-lg text-xs">
                           <Info className="h-4 w-4 text-yellow-500 shrink-0 mt-0.5" />
                           <span className="text-yellow-500">
-                            Minimalna wartosc zlecenia to 300 zl (bez dojazdu)
+                            Minimalna wartość zlecenia to 300 zł (bez dojazdu)
                           </span>
                         </div>
                       )}
@@ -889,7 +889,7 @@ export default function KalkulatorPage() {
                         <div className="flex justify-between items-end">
                           <span className="font-semibold">Razem (orientacyjnie):</span>
                           <span className="text-3xl font-bold text-primary">
-                            {selectedServices.length > 0 ? totalPrice.total : 0} zl
+                            {selectedServices.length > 0 ? totalPrice.total : 0} zł
                           </span>
                         </div>
                       </div>
@@ -900,7 +900,7 @@ export default function KalkulatorPage() {
                       <div className="mb-4 p-4 bg-zinc-800/50 rounded-lg border border-zinc-700">
                         <h4 className="text-sm font-semibold mb-3 flex items-center gap-2">
                           <Calculator className="h-4 w-4 text-primary" />
-                          Oblicz koszt uslugi
+                          Oblicz koszt usługi
                         </h4>
                         <div className="space-y-2 text-xs">
                           {selectedServices.map((item) => {
@@ -910,46 +910,46 @@ export default function KalkulatorPage() {
                                 <div className="flex-1 min-w-0">
                                   <span className="truncate block">{item.service.name}</span>
                                   <span className="text-muted-foreground">
-                                    {item.quantity} {getUnitLabel(item.service.unit, item.quantity)} x {item.service.price} zl
+                                    {item.quantity} {getUnitLabel(item.service.unit, item.quantity)} x {item.service.price} zł
                                   </span>
                                 </div>
-                                <span className="font-semibold ml-2 text-primary">{item.service.price * item.quantity} zl</span>
+                                <span className="font-semibold ml-2 text-primary">{item.service.price * item.quantity} zł</span>
                               </div>
                             )
                           })}
                         </div>
                         <div className="mt-3 pt-3 border-t border-zinc-700 space-y-1.5 text-sm">
                           <div className="flex justify-between">
-                            <span className="text-muted-foreground">Suma uslug:</span>
-                            <span>{totalPrice.services} zl</span>
+                            <span className="text-muted-foreground">Suma usług:</span>
+                            <span>{totalPrice.services} zł</span>
                           </div>
                           {urgency === "pilna" && (
                             <div className="flex justify-between text-red-400">
-                              <span>Pilnosc (+50%):</span>
-                              <span>+{Math.round(totalPrice.services * 0.5)} zl</span>
+                              <span>Pilność (+50%):</span>
+                              <span>+{Math.round(totalPrice.services * 0.5)} zł</span>
                             </div>
                           )}
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">Dojazd:</span>
-                            <span>{totalPrice.delivery} zl</span>
+                            <span>{totalPrice.delivery} zł</span>
                           </div>
                           {totalPrice.belowMinimum && (
                             <div className="text-xs text-yellow-500 flex items-center gap-1">
                               <Info className="h-3 w-3" />
-                              Min. wartosc zlecenia: 300 zl
+                              Min. wartość zlecenia: 300 zł
                             </div>
                           )}
                           <div className="flex justify-between font-bold text-base pt-2 border-t border-zinc-700">
                             <span>RAZEM:</span>
-                            <span className="text-primary">{totalPrice.total} zl</span>
+                            <span className="text-primary">{totalPrice.total} zł</span>
                           </div>
                         </div>
                       </div>
                     )}
 
                     <p className="text-xs text-muted-foreground mb-4">
-                      * Cena orientacyjna. Dokladna wycena po kontakcie telefonicznym lub oględzinach.
-                      Ceny dotycza robocizny - materialy po stronie klienta.
+                      * Cena orientacyjna. Dokładna wycena po kontakcie telefonicznym lub oględzinach.
+                      Ceny dotyczą robocizny - materiały po stronie klienta.
                     </p>
 
                     <div className="space-y-3">
@@ -1033,20 +1033,20 @@ export default function KalkulatorPage() {
                                 {selectedServices.map((item) => (
                                   <div key={item.serviceId} className="flex justify-between">
                                     <span className="truncate flex-1">{item.service.name}</span>
-                                    <span className="ml-2 font-medium">{item.service.price * item.quantity} zl</span>
+                                    <span className="ml-2 font-medium">{item.service.price * item.quantity} zł</span>
                                   </div>
                                 ))}
                               </div>
                               <div className="border-t border-zinc-700 mt-2 pt-2 flex justify-between font-bold">
                                 <span>Razem:</span>
-                                <span className="text-primary">{totalPrice.total} zl</span>
+                                <span className="text-primary">{totalPrice.total} zł</span>
                               </div>
                             </div>
                           )}
 
                           <div className="space-y-4">
                             <div>
-                              <Label htmlFor="quote-name">Imie i nazwisko *</Label>
+                              <Label htmlFor="quote-name">Imię i nazwisko *</Label>
                               <Input
                                 id="quote-name"
                                 value={customerName}

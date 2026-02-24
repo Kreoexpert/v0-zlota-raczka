@@ -372,7 +372,7 @@ export default function AdminShopPage() {
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Powrot do strony glownej
+            Powrót do strony głównej
           </Link>
         </div>
         <div className="flex-1 flex items-center justify-center">
@@ -719,7 +719,7 @@ export default function AdminShopPage() {
                       </div>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground">
                         {p.model && <span>Model: {p.model}</span>}
-                        <span>{p.price.toFixed(2)} zl</span>
+                        <span>{p.price.toFixed(2)} zł</span>
                         {p.images && p.images.length > 0 && (
                           <span className="flex items-center gap-1">
                             <ImageIcon className="w-3 h-3" />
@@ -884,12 +884,12 @@ export default function AdminShopPage() {
                           {order.items?.map((item, idx) => (
                             <div key={idx} className="flex items-center justify-between text-xs py-1">
                               <span className="text-foreground">{item.name} x{item.quantity}</span>
-                              <span className="text-foreground">{(item.price * item.quantity).toFixed(2)} zl</span>
+                              <span className="text-foreground">{(item.price * item.quantity).toFixed(2)} zł</span>
                             </div>
                           ))}
                           <div className="flex items-center justify-between text-sm font-bold text-foreground pt-2 border-t border-border mt-2">
                             <span>Razem:</span>
-                            <span>{order.total.toFixed(2)} zl</span>
+                            <span>{order.total.toFixed(2)} zł</span>
                           </div>
                         </div>
                       </CardContent>
