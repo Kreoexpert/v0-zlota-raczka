@@ -206,36 +206,6 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
         </div>
       </div>
 
-      {/* CTA consultation card - under the project */}
-      <div className="p-5 rounded-xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border border-primary/20 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="relative">
-          <h4 className="text-base font-semibold text-foreground mb-1.5">
-            Planujesz remont łazienki?
-          </h4>
-          <p className="text-sm text-muted-foreground mb-4">
-            Bezpłatna wycena i kosztorys - bez zobowiązań.
-          </p>
-          <div className="space-y-2.5">
-            <Button asChild size="default" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-              <a href="tel:+48453633382">
-                <Phone className="w-4 h-4 mr-2" />
-                Zadzwoń: 453 633 382
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="default" className="w-full bg-transparent border-primary/30 hover:bg-primary/10 text-foreground">
-              <Link href="#kontakt">
-                <MessageSquare className="w-4 h-4 mr-2" />
-                Napisz do nas
-              </Link>
-            </Button>
-          </div>
-          <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-            <ArrowRight className="w-3 h-3 text-primary" />
-            <span>Odpowiadamy w ciągu 1 godziny</span>
-          </div>
-        </div>
-      </div>
     </div>
   )
 }
@@ -408,7 +378,36 @@ export function BathroomBeforeAfter() {
             </div>
           </div>
 
-
+          {/* CTA consultation card */}
+          <div className="p-6 rounded-xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border border-primary/20 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="relative">
+              <h4 className="text-lg font-semibold text-foreground mb-2">
+                Planujesz remont łazienki?
+              </h4>
+              <p className="text-sm text-muted-foreground mb-5">
+                Umów się na bezpłatną wycenę. Przyjedziemy, ocenimy zakres prac i przedstawimy dokładny kosztorys - bez zobowiązań.
+              </p>
+              <div className="space-y-3">
+                <Button asChild size="lg" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+                  <a href="tel:+48453633382">
+                    <Phone className="w-4 h-4 mr-2" />
+                    Zadzwoń: 453 633 382
+                  </a>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="w-full bg-transparent border-primary/30 hover:bg-primary/10 text-foreground">
+                  <Link href="#kontakt">
+                    <MessageSquare className="w-4 h-4 mr-2" />
+                    Napisz do nas
+                  </Link>
+                </Button>
+              </div>
+              <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+                <ArrowRight className="w-3 h-3 text-primary" />
+                <span>Odpowiadamy w ciągu 1 godziny</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
