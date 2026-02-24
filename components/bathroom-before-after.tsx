@@ -282,6 +282,50 @@ export function BathroomBeforeAfter() {
               Montaż nowoczesnych okładzin bezpośrednio na istniejące płytki. Bez kurzu, hałasu i długiego remontu. Idealne rozwiązanie, gdy chcesz szybko odmienić łazienkę bez generowania gruzu.
             </p>
           </div>
+
+          {/* Process / How we work card */}
+          <div className="p-6 rounded-xl bg-card border border-border">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-primary"
+                >
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" x2="8" y1="13" y2="13" />
+                  <line x1="16" x2="8" y1="17" y2="17" />
+                  <line x1="10" x2="8" y1="9" y2="9" />
+                </svg>
+              </div>
+              <h4 className="text-lg font-semibold text-foreground">
+                Jak realizujemy projekt
+              </h4>
+            </div>
+            <div className="space-y-3">
+              {[
+                { step: "1", text: "Bezpłatna wycena i oględziny na miejscu" },
+                { step: "2", text: "Ustalenie zakresu prac i harmonogramu" },
+                { step: "3", text: "Realizacja z dbałością o szczegóły" },
+                { step: "4", text: "Odbiór prac i gwarancja na wykonanie" },
+              ].map((item) => (
+                <div key={item.step} className="flex items-center gap-3">
+                  <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <span className="text-xs font-bold text-primary">{item.step}</span>
+                  </div>
+                  <span className="text-sm text-foreground">{item.text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
