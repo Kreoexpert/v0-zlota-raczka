@@ -28,63 +28,63 @@ const WEB3FORMS_ACCESS_KEY = "688dae4c-1fdd-43b7-8bd1-2c824d52529e"
 const serviceCategories = [
   {
     id: "podlogi",
-    name: "Podlogi",
-    fullName: "Podlogi - panele laminowane i winylowe",
+    name: "Podłogi",
+    fullName: "Podłogi - panele laminowane i winylowe",
     icon: Layers,
     color: "text-amber-500",
     bgColor: "bg-amber-500/10",
     borderColor: "border-amber-500/30",
     hintTags: [
-      "Panele laminowane", "Panele winylowe", "Panele w jodelke",
-      "Demontaz starych paneli", "Wyrownanie podloza", "Listwy przypodlogowe",
+      "Panele laminowane", "Panele winylowe", "Panele w jodełkę",
+      "Demontaż starych paneli", "Wyrównanie podłoża", "Listwy przypodłogowe",
       "Listwa progowa", "Gruntowanie",
     ],
-    placeholder: "Opisz czego potrzebujesz, np. ulozyc panele winylowe w salonie 25m2, najpierw usunac stare panele...",
+    placeholder: "Opisz czego potrzebujesz, np. ułożyć panele winylowe w salonie 25m2, najpierw usunąć stare panele...",
   },
   {
     id: "ogrzewanie",
     name: "Ogrzewanie",
-    fullName: "Ogrzewanie podlogowe na podczerwien",
+    fullName: "Ogrzewanie podłogowe na podczerwień",
     icon: Thermometer,
     color: "text-red-500",
     bgColor: "bg-red-500/10",
     borderColor: "border-red-500/30",
     hintTags: [
-      "Folia grzewcza pod panele", "Mata grzewcza pod plytki",
+      "Folia grzewcza pod panele", "Mata grzewcza pod płytki",
       "Termostat manualny", "Termostat smart Wi-Fi",
-      "Podlaczenie do instalacji", "Przygotowanie podloza",
+      "Podłączenie do instalacji", "Przygotowanie podłoża",
     ],
-    placeholder: "Opisz czego potrzebujesz, np. montaz ogrzewania podlogowego w lazience 8m2 pod plytki z termostatem Wi-Fi...",
+    placeholder: "Opisz czego potrzebujesz, np. montaż ogrzewania podłogowego w łazience 8m2 pod płytki z termostatem Wi-Fi...",
   },
   {
     id: "lazienka",
-    name: "Lazienki",
-    fullName: "Remonty lazienek",
+    name: "Łazienki",
+    fullName: "Remonty łazienek",
     icon: Bath,
     color: "text-cyan-500",
     bgColor: "bg-cyan-500/10",
     borderColor: "border-cyan-500/30",
     hintTags: [
-      "Skucie plytek", "Wymiana wanny", "Montaz kabiny prysznicowej",
-      "Montaz WC", "Ukladanie plytek", "Hydroizolacja",
-      "Montaz umywalki", "Bateria podtynkowa", "Odplow liniowy",
-      "Sufit podwieszany GK", "Zabudowa stelaza", "Nisza w scianie",
+      "Skucie płytek", "Wymiana wanny", "Montaż kabiny prysznicowej",
+      "Montaż WC", "Układanie płytek", "Hydroizolacja",
+      "Montaż umywalki", "Bateria podtynkowa", "Odpływ liniowy",
+      "Sufit podwieszany GK", "Zabudowa stelaża", "Nisza w ścianie",
     ],
-    placeholder: "Opisz co chcesz zrobic, np. remont lazienki 5m2 - skucie starych plytek, nowe plytki 60x60, wymiana wanny na kabine...",
+    placeholder: "Opisz co chcesz zrobić, np. remont łazienki 5m2 - skucie starych płytek, nowe płytki 60x60, wymiana wanny na kabinę...",
   },
   {
     id: "malowanie",
     name: "Malowanie",
-    fullName: "Malowanie i gladzie",
+    fullName: "Malowanie i gładzie",
     icon: PaintBucket,
     color: "text-purple-500",
     bgColor: "bg-purple-500/10",
     borderColor: "border-purple-500/30",
     hintTags: [
-      "Malowanie scian", "Malowanie sufitow", "Gladz gipsowa",
-      "Szpachlowanie ubytkow", "Gruntowanie",
+      "Malowanie ścian", "Malowanie sufitów", "Gładź gipsowa",
+      "Szpachlowanie ubytków", "Gruntowanie",
     ],
-    placeholder: "Opisz co chcesz pomalowac, np. malowanie 3 pokoi (ok. 45m2 scian), sufit w kuchni, wczesniej trzeba zaszpachlowac...",
+    placeholder: "Opisz co chcesz pomalować, np. malowanie 3 pokoi (ok. 45m2 ścian), sufit w kuchni, wcześniej trzeba zaszpachlować...",
   },
   {
     id: "elektryka",
@@ -95,11 +95,11 @@ const serviceCategories = [
     bgColor: "bg-yellow-500/10",
     borderColor: "border-yellow-500/30",
     hintTags: [
-      "Wymiana gniazdka", "Montaz lampy sufitowej", "Montaz kinkietu",
-      "Montaz zyrandola", "Tasma LED", "Diagnostyka usterki",
+      "Wymiana gniazdka", "Montaż lampy sufitowej", "Montaż kinkietu",
+      "Montaż żyrandola", "Taśma LED", "Diagnostyka usterki",
       "Wymiana bezpiecznika",
     ],
-    placeholder: "Opisz czego potrzebujesz, np. wymiana 4 gniazdek w salonie, montaz lampy sufitowej i 3mb tasmy LED w kuchni...",
+    placeholder: "Opisz czego potrzebujesz, np. wymiana 4 gniazdek w salonie, montaż lampy sufitowej i 3mb taśmy LED w kuchni...",
   },
   {
     id: "hydraulika",
@@ -110,25 +110,25 @@ const serviceCategories = [
     bgColor: "bg-blue-500/10",
     borderColor: "border-blue-500/30",
     hintTags: [
-      "Wymiana baterii", "Wymiana syfonu", "Podlaczenie pralki",
-      "Naprawa splluczki", "Udroznienie odplywu", "Udroznienie WC",
+      "Wymiana baterii", "Wymiana syfonu", "Podłączenie pralki",
+      "Naprawa spłuczki", "Udrożnienie odpływu", "Udrożnienie WC",
       "Silikonowanie",
     ],
-    placeholder: "Opisz problem lub usluge, np. cieknie bateria w kuchni, trzeba wymienic na nowa + podlaczyc zmywarke...",
+    placeholder: "Opisz problem lub usługę, np. cieknie bateria w kuchni, trzeba wymienić na nową + podłączyć zmywarkę...",
   },
   {
     id: "meble",
     name: "Meble",
-    fullName: "Montaz mebli i wyposazenia",
+    fullName: "Montaż mebli i wyposażenia",
     icon: Sofa,
     color: "text-orange-500",
     bgColor: "bg-orange-500/10",
     borderColor: "border-orange-500/30",
     hintTags: [
-      "Szafa", "Komoda", "Lozko", "Biurko", "Regal",
-      "Uchwyt TV", "Karnisz", "Polka", "Lustro", "Kuchnia IKEA",
+      "Szafa", "Komoda", "Łóżko", "Biurko", "Regał",
+      "Uchwyt TV", "Karnisz", "Półka", "Lustro", "Kuchnia IKEA",
     ],
-    placeholder: "Opisz co trzeba zlozyc/zamontowac, np. szafa 3-drzwiowa IKEA PAX, lozko 160x200, 2 szafki nocne i uchwyt TV na sciane...",
+    placeholder: "Opisz co trzeba złożyć/zamontować, np. szafa 3-drzwiowa IKEA PAX, łóżko 160x200, 2 szafki nocne i uchwyt TV na ścianę...",
   },
   {
     id: "wiercenie",
@@ -139,10 +139,10 @@ const serviceCategories = [
     bgColor: "bg-slate-500/10",
     borderColor: "border-slate-500/30",
     hintTags: [
-      "Wiercenie w betonie", "Wiercenie w plytkach",
-      "Akcesoria lazienkowe", "Suszarka lazienkowa", "Kolki i uchwyty",
+      "Wiercenie w betonie", "Wiercenie w płytkach",
+      "Akcesoria łazienkowe", "Suszarka łazienkowa", "Kołki i uchwyty",
     ],
-    placeholder: "Opisz co trzeba zamocowac/wywiercic, np. 6 otworow w betonie na kolki, montaz suszarki lazienkowej i zestawu wieszakow...",
+    placeholder: "Opisz co trzeba zamocować/wywiercić, np. 6 otworów w betonie na kołki, montaż suszarki łazienkowej i zestawu wieszaków...",
   },
   {
     id: "drzwi-okna",
@@ -156,7 +156,7 @@ const serviceCategories = [
       "Regulacja drzwi", "Regulacja okna", "Wymiana klamki",
       "Wymiana zamka", "Wymiana uszczelek",
     ],
-    placeholder: "Opisz problem, np. drzwi balkonowe nie domykaja sie, 2 okna do regulacji, wymiana zamka w drzwiach wejsciowych...",
+    placeholder: "Opisz problem, np. drzwi balkonowe nie domykają się, 2 okna do regulacji, wymiana zamka w drzwiach wejściowych...",
   },
   {
     id: "naprawy",
@@ -167,17 +167,17 @@ const serviceCategories = [
     bgColor: "bg-teal-500/10",
     borderColor: "border-teal-500/30",
     hintTags: [
-      "Naprawa mebli", "Wymiana silikonow", "Naprawa listew",
-      "Montaz wieszakow", "Naprawa progow",
+      "Naprawa mebli", "Wymiana silikonów", "Naprawa listew",
+      "Montaż wieszaków", "Naprawa progów",
     ],
-    placeholder: "Opisz co wymaga naprawy, np. 2 szuflady nie domykaja sie, wymiana silikonow wokol wanny, naprawa listwy w korytarzu...",
+    placeholder: "Opisz co wymaga naprawy, np. 2 szuflady nie domykają się, wymiana silikonów wokół wanny, naprawa listwy w korytarzu...",
   },
 ]
 
-const DAYS = ["Pon", "Wt", "Sr", "Czw", "Pt", "Sob", "Nd"]
+const DAYS = ["Pon", "Wt", "Śr", "Czw", "Pt", "Sob", "Nd"]
 const MONTHS = [
-  "Styczen", "Luty", "Marzec", "Kwiecien", "Maj", "Czerwiec",
-  "Lipiec", "Sierpien", "Wrzesien", "Pazdziernik", "Listopad", "Grudzien",
+  "Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec",
+  "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień",
 ]
 
 const TIME_SLOTS = [
@@ -200,7 +200,7 @@ interface CategoryDescription {
 }
 
 const STEPS = [
-  { number: 1, label: "Uslugi", icon: Wrench },
+  { number: 1, label: "Usługi", icon: Wrench },
   { number: 2, label: "Termin", icon: Calendar },
   { number: 3, label: "Dane", icon: User },
   { number: 4, label: "Podsumowanie", icon: FileText },
@@ -383,7 +383,7 @@ export default function ZamowFachowcaPage() {
   // ========== SUBMIT ==========
 
   const generateSummaryText = () => {
-    let summary = "=== ZAMOWIENIE FACHOWCA ===\n\n"
+    let summary = "=== ZAMÓWIENIE FACHOWCA ===\n\n"
     summary += "OPIS ZLECENIA OD KLIENTA:\n"
     summary += "-".repeat(40) + "\n"
     categoryDescriptions.forEach((cd) => {
@@ -397,7 +397,7 @@ export default function ZamowFachowcaPage() {
     })
     summary += "\n" + "-".repeat(40) + "\n"
     summary += `Wycena: INDYWIDUALNA - do ustalenia\n`
-    if (isUrgent) summary += `UWAGA: Klient zaznaczyl PILNE/AWARIA\n`
+    if (isUrgent) summary += `UWAGA: Klient zaznaczył PILNE/AWARIA\n`
     if (selectedDate) summary += `\nTermin: ${formatDate(selectedDate)}`
     if (selectedTime) summary += `, godz. ${selectedTime.replace("-", " - ")}`
     summary += `\nAdres: ${customerAddress}\n`
@@ -407,7 +407,7 @@ export default function ZamowFachowcaPage() {
 
   const handleSubmit = async () => {
     if (!consent) {
-      setSubmitStatus({ type: "error", message: "Musisz wyrazic zgode na przetwarzanie danych." })
+      setSubmitStatus({ type: "error", message: "Musisz wyrazić zgodę na przetwarzanie danych." })
       return
     }
     setIsSubmitting(true)
@@ -428,8 +428,8 @@ export default function ZamowFachowcaPage() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Nowe zamowienie fachowca - ${customerName}`,
-          from_name: "Zlota Raczka - Zamow Fachowca",
+          subject: `Nowe zamówienie fachowca - ${customerName}`,
+          from_name: "Złota Rączka - Zamów Fachowca",
           name: customerName,
           phone: customerPhone,
           email: customerEmail || "Nie podano",
@@ -462,10 +462,10 @@ export default function ZamowFachowcaPage() {
       if (web3Result.success) {
         setSuccess(true)
       } else {
-        setSubmitStatus({ type: "error", message: "Nie udalo sie wyslac. Sprobuj ponownie lub zadzwon." })
+        setSubmitStatus({ type: "error", message: "Nie udało się wysłać. Spróbuj ponownie lub zadzwoń." })
       }
     } catch {
-      setSubmitStatus({ type: "error", message: "Wystapil blad. Sprobuj ponownie lub zadzwon pod +48 453 633 382." })
+      setSubmitStatus({ type: "error", message: "Wystąpił błąd. Spróbuj ponownie lub zadzwoń pod +48 453 633 382." })
     }
 
     setIsSubmitting(false)
@@ -498,25 +498,25 @@ export default function ZamowFachowcaPage() {
                 <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
                   <CheckCircle className="h-10 w-10 text-green-500" />
                 </div>
-                <h2 className="text-3xl font-bold mb-3 text-green-500">Zamowienie wyslane!</h2>
-                <p className="text-lg text-foreground mb-2">Dziekujemy za zamowienie fachowca.</p>
+                <h2 className="text-3xl font-bold mb-3 text-green-500">Zamówienie wysłane!</h2>
+                <p className="text-lg text-foreground mb-2">Dziękujemy za zamówienie fachowca.</p>
                 <p className="text-muted-foreground mb-8">
-                  Skontaktujemy sie z Toba telefonicznie w ciagu 24 godzin, aby potwierdzic szczegoly i przygotowac wycene.
+                  Skontaktujemy się z Tobą telefonicznie w ciągu 24 godzin, aby potwierdzić szczegóły i przygotować wycenę.
                 </p>
                 <div className="bg-zinc-800/50 rounded-lg p-4 mb-8 text-left">
                   <h3 className="font-semibold mb-2 text-sm text-muted-foreground uppercase tracking-wide">Co dalej?</h3>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2">
                       <span className="text-green-500 mt-0.5">1.</span>
-                      <span>Otrzymasz telefon z indywidualna wycena</span>
+                      <span>Otrzymasz telefon z indywidualną wyceną</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-green-500 mt-0.5">2.</span>
-                      <span>Ustalimy dokladny termin i szczegoly</span>
+                      <span>Ustalimy dokładny termin i szczegóły</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-green-500 mt-0.5">3.</span>
-                      <span>Fachowiec przyjedzie w umowionym terminie</span>
+                      <span>Fachowiec przyjedzie w umówionym terminie</span>
                     </li>
                   </ul>
                 </div>
@@ -542,12 +542,12 @@ export default function ZamowFachowcaPage() {
                     className="w-full"
                     size="lg"
                   >
-                    Zamow kolejna usluge
+                    Zamów kolejną usługę
                   </Button>
                   <Link href="/">
                     <Button variant="outline" className="w-full bg-transparent" size="lg">
                       <ArrowLeft className="mr-2 h-4 w-4" />
-                      Wroc na strone glowna
+                      Wróć na stronę główną
                     </Button>
                   </Link>
                 </div>
@@ -573,10 +573,10 @@ export default function ZamowFachowcaPage() {
               Szybkie zamawianie
             </Badge>
             <h1 className="text-3xl md:text-5xl font-bold mb-3 text-balance">
-              Zamow <span className="text-primary">fachowca</span>
+              Zamów <span className="text-primary">fachowca</span>
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Wybierz kategorie, opisz czego potrzebujesz i zostaw dane. Skontaktujemy sie z indywidualna wycena.
+              Wybierz kategorię, opisz czego potrzebujesz i zostaw dane. Skontaktujemy się z indywidualną wyceną.
             </p>
           </motion.div>
 
@@ -642,7 +642,7 @@ export default function ZamowFachowcaPage() {
                     {/* Category tiles */}
                     <h2 className="text-xl font-semibold mb-2">Czego potrzebujesz?</h2>
                     <p className="text-sm text-muted-foreground mb-4">
-                      Wybierz kategorie i opisz swoimi slowami co trzeba zrobic. Mozesz wybrac kilka kategorii.
+                      Wybierz kategorię i opisz swoimi słowami co trzeba zrobić. Możesz wybrać kilka kategorii.
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-6">
                       {serviceCategories.map((cat) => {
@@ -696,7 +696,7 @@ export default function ZamowFachowcaPage() {
                                     {cat.fullName}
                                   </CardTitle>
                                   <CardDescription>
-                                    Kliknij podpowiedzi lub opisz wlasnymi slowami czego potrzebujesz
+                                    Kliknij podpowiedzi lub opisz własnymi słowami czego potrzebujesz
                                   </CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
@@ -730,7 +730,7 @@ export default function ZamowFachowcaPage() {
                                   <div>
                                     <Label className="text-foreground flex items-center gap-2 mb-2">
                                       <Pencil className="h-4 w-4 text-primary" />
-                                      Opisz szczegoly
+                                      Opisz szczegóły
                                     </Label>
                                     <Textarea
                                       placeholder={cat.placeholder}
@@ -739,7 +739,7 @@ export default function ZamowFachowcaPage() {
                                       className="min-h-[120px] bg-zinc-800/50 border-zinc-700 focus:border-primary"
                                     />
                                     <p className="text-xs text-muted-foreground mt-2">
-                                      Im wiecej szczegolow podasz, tym dokladniejsza bedzie wycena.
+                                      Im więcej szczegółów podasz, tym dokładniejsza będzie wycena.
                                     </p>
                                   </div>
 
@@ -753,7 +753,7 @@ export default function ZamowFachowcaPage() {
                                     className="w-full gap-2"
                                   >
                                     <Check className="h-4 w-4" />
-                                    Zapisz i dodaj do zamowienia
+                                    Zapisz i dodaj do zamówienia
                                   </Button>
                                 </CardContent>
                               </Card>
@@ -831,7 +831,7 @@ export default function ZamowFachowcaPage() {
                           </div>
                           <div className="text-left">
                             <p className="text-sm font-semibold text-red-500">Pilne / Awaria 24h</p>
-                            <p className="text-xs text-muted-foreground">Szybsza reakcja - dokladna wycene ustalimy telefonicznie</p>
+                            <p className="text-xs text-muted-foreground">Szybsza reakcja - dokładną wycenę ustalimy telefonicznie</p>
                           </div>
                         </div>
                       </button>
@@ -844,8 +844,8 @@ export default function ZamowFachowcaPage() {
                         <div>
                           <p className="text-sm font-medium text-foreground">Indywidualna wycena</p>
                           <p className="text-xs text-muted-foreground mt-1">
-                            Na podstawie Twojego opisu przygotujemy dokladna wycene i skontaktujemy sie telefonicznie.
-                            Ceny znajdziesz rowniez w naszym{" "}
+                            Na podstawie Twojego opisu przygotujemy dokładną wycenę i skontaktujemy się telefonicznie.
+                            Ceny znajdziesz również w naszym{" "}
                             <Link href="/cennik" className="text-primary hover:underline">cenniku</Link>.
                           </p>
                         </div>
@@ -857,9 +857,9 @@ export default function ZamowFachowcaPage() {
                 {/* ========== STEP 2: CALENDAR ========== */}
                 {step === 2 && (
                   <motion.div key="step2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                    <h2 className="text-xl font-semibold mb-4">Kiedy mamy przyjechac?</h2>
+                    <h2 className="text-xl font-semibold mb-4">Kiedy mamy przyjechać?</h2>
                     <p className="text-sm text-muted-foreground mb-6">
-                      Wybierz preferowany termin. Potwierdzimy dostepnosc telefonicznie.
+                      Wybierz preferowany termin. Potwierdzimy dostępność telefonicznie.
                     </p>
 
                     <Card className="mb-6">
@@ -932,7 +932,7 @@ export default function ZamowFachowcaPage() {
                             {loadingSlots ? (
                               <div className="flex items-center justify-center py-8">
                                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
-                                <span className="ml-2 text-muted-foreground">Sprawdzanie dostepnosci...</span>
+                                <span className="ml-2 text-muted-foreground">Sprawdzanie dostępności...</span>
                               </div>
                             ) : (
                               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -974,7 +974,7 @@ export default function ZamowFachowcaPage() {
                       <CardContent className="pt-6 space-y-5">
                         <div>
                           <Label htmlFor="order-name" className="text-foreground">
-                            Imie i nazwisko <span className="text-destructive">*</span>
+                            Imię i nazwisko <span className="text-destructive">*</span>
                           </Label>
                           <Input
                             id="order-name"
@@ -1025,7 +1025,7 @@ export default function ZamowFachowcaPage() {
                           </Label>
                           <Input
                             id="order-address"
-                            placeholder="np. Mokotow, ul. Przykladowa 15"
+                            placeholder="np. Mokotów, ul. Przykładowa 15"
                             value={customerAddress}
                             onChange={(e) => setCustomerAddress(e.target.value)}
                             className="mt-1.5 bg-secondary border-border"
@@ -1040,7 +1040,7 @@ export default function ZamowFachowcaPage() {
                           </Label>
                           <Textarea
                             id="order-message"
-                            placeholder="Np. preferujesz kontakt SMS, masz psa, klucze u sasiada..."
+                            placeholder="Np. preferujesz kontakt SMS, masz psa, klucze u sąsiada..."
                             value={customerMessage}
                             onChange={(e) => setCustomerMessage(e.target.value)}
                             className="mt-1.5 bg-secondary border-border min-h-[100px]"
@@ -1056,13 +1056,13 @@ export default function ZamowFachowcaPage() {
                               className="mt-0.5 shrink-0 border-muted-foreground data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                             />
                             <Label htmlFor="order-consent" className="text-sm text-foreground cursor-pointer leading-relaxed">
-                              Wyrazam zgode na przetwarzanie moich danych osobowych w celu realizacji zamowienia i kontaktu zwrotnego.
+                              Wyrażam zgodę na przetwarzanie moich danych osobowych w celu realizacji zamówienia i kontaktu zwrotnego.
                               <span className="text-destructive ml-1">*</span>
                             </Label>
                           </div>
                           <div className="flex items-center gap-3 pl-7 text-sm">
                             <Link href="/polityka-prywatnosci" className="text-primary hover:underline" target="_blank">
-                              Polityka Prywatnosci
+                              Polityka Prywatności
                             </Link>
                             <span className="text-muted-foreground">{"•"}</span>
                             <Link href="/rodo" className="text-primary hover:underline" target="_blank">
@@ -1078,7 +1078,7 @@ export default function ZamowFachowcaPage() {
                 {/* ========== STEP 4: SUMMARY ========== */}
                 {step === 4 && (
                   <motion.div key="step4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                    <h2 className="text-xl font-semibold mb-4">Podsumowanie zamowienia</h2>
+                    <h2 className="text-xl font-semibold mb-4">Podsumowanie zamówienia</h2>
 
                     {/* Services summary */}
                     <Card className="mb-4 bg-zinc-900/50 border-zinc-800">
@@ -1199,7 +1199,7 @@ export default function ZamowFachowcaPage() {
                     )}
 
                     <p className="text-xs text-muted-foreground mb-4 text-center">
-                      Dokladna wycene przygotujemy indywidualnie i potwierdzimy telefonicznie.
+                      Dokładną wycenę przygotujemy indywidualnie i potwierdzimy telefonicznie.
                     </p>
 
                     <Button
@@ -1211,12 +1211,12 @@ export default function ZamowFachowcaPage() {
                       {isSubmitting ? (
                         <>
                           <Loader2 className="w-5 h-5 animate-spin" />
-                          Wysylanie zamowienia...
+                          Wysyłanie zamówienia...
                         </>
                       ) : (
                         <>
                           <Send className="w-5 h-5" />
-                          Wyslij zapytanie
+                          Wyślij zapytanie
                         </>
                       )}
                     </Button>
@@ -1260,7 +1260,7 @@ export default function ZamowFachowcaPage() {
               {/* Mini summary */}
               <Card className="sticky top-28 bg-zinc-900/50 border-zinc-800">
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">Twoje zamowienie</CardTitle>
+                  <CardTitle className="text-lg">Twoje zamówienie</CardTitle>
                 </CardHeader>
                 <CardContent>
                   {categoryDescriptions.length === 0 ? (
@@ -1338,7 +1338,7 @@ export default function ZamowFachowcaPage() {
                   <Link href="/cennik">
                     <Button variant="outline" className="w-full bg-transparent border-primary/30 hover:bg-primary/10">
                       <FileText className="mr-2 h-4 w-4 text-primary" />
-                      Zobacz pelny cennik
+                      Zobacz pełny cennik
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </Link>
@@ -1353,8 +1353,8 @@ export default function ZamowFachowcaPage() {
                       <ShieldCheck className="h-5 w-5 text-green-500" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium">Gwarancja na uslugi</p>
-                      <p className="text-xs text-muted-foreground">12 miesiecy gwarancji</p>
+                      <p className="text-sm font-medium">Gwarancja na usługi</p>
+                      <p className="text-xs text-muted-foreground">12 miesięcy gwarancji</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -1362,7 +1362,7 @@ export default function ZamowFachowcaPage() {
                       <Star className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium">Doswiadczeni fachowcy</p>
+                      <p className="text-sm font-medium">Doświadczeni fachowcy</p>
                       <p className="text-xs text-muted-foreground">Ponad 1000 realizacji</p>
                     </div>
                   </div>
@@ -1372,7 +1372,7 @@ export default function ZamowFachowcaPage() {
                     </div>
                     <div>
                       <p className="text-sm font-medium">Darmowa wycena</p>
-                      <p className="text-xs text-muted-foreground">Wycena przed rozpoczeciem</p>
+                      <p className="text-xs text-muted-foreground">Wycena przed rozpoczęciem</p>
                     </div>
                   </div>
                   <div className="pt-3 border-t border-zinc-700">
@@ -1382,7 +1382,7 @@ export default function ZamowFachowcaPage() {
                       </div>
                       <div>
                         <p className="text-sm font-medium group-hover:text-primary transition-colors">+48 453 633 382</p>
-                        <p className="text-xs text-muted-foreground">Zadzwon, jesli masz pytania</p>
+                        <p className="text-xs text-muted-foreground">Zadzwoń, jeśli masz pytania</p>
                       </div>
                     </a>
                   </div>

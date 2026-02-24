@@ -20,9 +20,12 @@ export const SECTION_COMPONENTS: Record<string, string> = {
   bathroom: "BathroomRenovationSection",
   infrared: "InfraredHeatingSection",
   whyus: "WhyUsSection",
+  "why-us": "WhyUsSection",
   compare: "CompareSection",
   howwework: "HowWeWorkSection",
+  "how-we-work": "HowWeWorkSection",
   servicearea: "ServiceAreaSection",
+  "service-area": "ServiceAreaSection",
   faq: "FaqSection",
   contact: "ContactSection",
 }

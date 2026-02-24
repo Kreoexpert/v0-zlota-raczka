@@ -36,12 +36,15 @@ function renderSection(section: PageSection) {
     case "infrared":
       return <InfraredHeatingSection key={section.section_key} {...props} />
     case "whyus":
+    case "why-us":
       return <WhyUsSection key={section.section_key} {...props} />
     case "compare":
       return <CompareSection key={section.section_key} {...props} />
     case "howwework":
+    case "how-we-work":
       return <HowWeWorkSection key={section.section_key} {...props} />
     case "servicearea":
+    case "service-area":
       return <ServiceAreaSection key={section.section_key} {...props} />
     case "faq":
       return <FaqSection key={section.section_key} {...props} />
