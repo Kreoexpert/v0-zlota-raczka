@@ -395,10 +395,10 @@ export default function KalkulatorPage() {
       case "m2": return "m\u00B2"
       case "mb": return "mb"
       case "szt": return quantity === 1 ? "szt." : "szt."
-      case "punkt": return quantity === 1 ? "punkt" : "punktow"
-      case "zestaw": return quantity === 1 ? "zestaw" : "zestawow"
-      case "element": return quantity === 1 ? "element" : "elementow"
-      case "zlecenie": return quantity === 1 ? "zlecenie" : "zlecen"
+      case "punkt": return quantity === 1 ? "punkt" : "punktów"
+      case "zestaw": return quantity === 1 ? "zestaw" : "zestawów"
+      case "element": return quantity === 1 ? "element" : "elementów"
+      case "zlecenie": return quantity === 1 ? "zlecenie" : "zleceń"
       default: return unit
     }
   }
@@ -408,27 +408,27 @@ export default function KalkulatorPage() {
     const urgencyOption = urgencyOptions.find(u => u.id === urgency)
     
     let summary = "=== WYCENA Z KALKULATORA ===\n\n"
-    summary += "WYBRANE USLUGI:\n"
+    summary += "WYBRANE USŁUGI:\n"
     summary += "-".repeat(40) + "\n"
     
     selectedServices.forEach((item) => {
       const category = serviceCategories.find(c => c.id === item.categoryId)
       summary += `[${category?.name || ""}]\n`
       summary += `${item.service.name}\n`
-      summary += `Ilosc: ${item.quantity} ${getUnitLabel(item.service.unit, item.quantity)}\n`
-      summary += `Cena: ${item.service.price} zl x ${item.quantity} = ${item.service.price * item.quantity} zl\n\n`
+      summary += `Ilość: ${item.quantity} ${getUnitLabel(item.service.unit, item.quantity)}\n`
+      summary += `Cena: ${item.service.price} zł x ${item.quantity} = ${item.service.price * item.quantity} zł\n\n`
     })
     
     summary += "-".repeat(40) + "\n"
-    summary += `Uslugi razem: ${totalPrice.services} zl\n`
+    summary += `Usługi razem: ${totalPrice.services} zł\n`
     if (urgency === "pilna") {
-      summary += `Dodatek za pilnosc (+50%): +${Math.round(totalPrice.services * 0.5)} zl\n`
+      summary += `Dodatek za pilność (+50%): +${Math.round(totalPrice.services * 0.5)} zł\n`
     }
-    summary += `Dojazd (${deliveryOption?.name}): ${totalPrice.delivery} zl\n`
+    summary += `Dojazd (${deliveryOption?.name}): ${totalPrice.delivery} zł\n`
     if (totalPrice.belowMinimum) {
-      summary += `(Minimalna wartosc zlecenia: 300 zl)\n`
+      summary += `(Minimalna wartość zlecenia: 300 zł)\n`
     }
-    summary += `\nRAZEM (orientacyjnie): ${totalPrice.total} zl\n`
+    summary += `\nRAZEM (orientacyjnie): ${totalPrice.total} zł\n`
     summary += "\n" + "=".repeat(40) + "\n"
     
     return summary
@@ -438,7 +438,7 @@ export default function KalkulatorPage() {
     if (!customerName || !customerPhone) {
       setSendStatus({
         type: "error",
-        message: "Podaj imie i numer telefonu."
+        message: "Podaj imię i numer telefonu."
       })
       return
     }
@@ -446,7 +446,7 @@ export default function KalkulatorPage() {
     if (selectedServices.length === 0) {
       setSendStatus({
         type: "error",
-        message: "Wybierz przynajmniej jedna usluge."
+        message: "Wybierz przynajmniej jedną usługę."
       })
       return
     }
@@ -454,7 +454,7 @@ export default function KalkulatorPage() {
     if (!consent) {
       setSendStatus({
         type: "error",
-        message: "Musisz wyrazic zgode na przetwarzanie danych osobowych."
+        message: "Musisz wyrazić zgodę na przetwarzanie danych osobowych."
       })
       return
     }
@@ -468,13 +468,13 @@ export default function KalkulatorPage() {
       const formData = {
         access_key: WEB3FORMS_ACCESS_KEY,
         subject: `Nowa wycena z kalkulatora - ${customerName}`,
-        from_name: "Zlota Raczka - Kalkulator",
+        from_name: "Złota Rączka - Kalkulator",
         name: customerName,
         phone: customerPhone,
         email: customerEmail || "Nie podano",
-        message: customerMessage || "Brak dodatkowej wiadomosci",
+        message: customerMessage || "Brak dodatkowej wiadomości",
         quote_details: quoteSummary,
-        total_price: `${totalPrice.total} zl`,
+        total_price: `${totalPrice.total} zł`,
       }
 
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -491,7 +491,7 @@ export default function KalkulatorPage() {
       if (result.success) {
         setSendStatus({
           type: "success",
-          message: "Wycena zostala wyslana! Odezwiemy sie wkrotce."
+          message: "Wycena została wysłana! Odezwiemy się wkrótce."
         })
         setCustomerName("")
         setCustomerPhone("")
@@ -505,13 +505,13 @@ export default function KalkulatorPage() {
       } else {
         setSendStatus({
           type: "error",
-          message: "Nie udalo sie wyslac. Sprobuj ponownie lub zadzwon pod +48 453 633 382."
+          message: "Nie udało się wysłać. Spróbuj ponownie lub zadzwoń pod +48 453 633 382."
         })
       }
     } catch (error) {
       setSendStatus({
         type: "error",
-        message: "Wystapil blad polaczenia. Sprobuj ponownie lub zadzwon pod +48 453 633 382."
+        message: "Wystąpił błąd połączenia. Spróbuj ponownie lub zadzwoń pod +48 453 633 382."
       })
     }
 
@@ -535,11 +535,11 @@ export default function KalkulatorPage() {
               <span className="text-sm font-medium">Kalkulator wyceny</span>
             </div>
             <h1 className="text-3xl md:text-5xl font-bold mb-4">
-              Oblicz <span className="text-primary">koszt uslugi</span>
+              Oblicz <span className="text-primary">koszt usługi</span>
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Wybierz uslugi, podaj metraz lub ilosc i sprawdz orientacyjny koszt. 
-              Dokladna wycena po kontakcie telefonicznym.
+              Wybierz usługi, podaj metraż lub ilość i sprawdź orientacyjny koszt. 
+              Dokładna wycena po kontakcie telefonicznym.
             </p>
           </motion.div>
 
@@ -556,7 +556,7 @@ export default function KalkulatorPage() {
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                       <FileText className="h-5 w-5 text-primary" />
-                      Wybierz kategorie uslug
+                      Wybierz kategorię usług
                     </CardTitle>
                   </CardHeader>
                   <CardContent>

@@ -41,12 +41,12 @@ export default function Page() {
     } catch (error: unknown) {
       if (error instanceof Error) {
         if (error.message.includes('Invalid login credentials')) {
-          setError('Nieprawidlowy email lub haslo')
+          setError('Nieprawidłowy email lub hasło')
         } else {
           setError(error.message)
         }
       } else {
-        setError('Wystapil blad podczas logowania')
+        setError('Wystąpił błąd podczas logowania')
       }
     } finally {
       setIsLoading(false)
@@ -61,7 +61,7 @@ export default function Page() {
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Powrot do strony glownej
+          Powrót do strony głównej
         </Link>
       </div>
 
@@ -72,9 +72,9 @@ export default function Page() {
               <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
                 <LogIn className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle className="text-2xl">Zaloguj sie</CardTitle>
+              <CardTitle className="text-2xl">Zaloguj się</CardTitle>
               <CardDescription>
-                Wpisz dane logowania aby przejsc do Strefy Klienta
+                Wpisz dane logowania aby przejść do Strefy Klienta
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -93,7 +93,7 @@ export default function Page() {
                     />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="password">Haslo</Label>
+                    <Label htmlFor="password">Hasło</Label>
                     <Input
                       id="password"
                       type="password"
@@ -113,7 +113,7 @@ export default function Page() {
                     className="w-full h-11 text-base"
                     disabled={isLoading}
                   >
-                    {isLoading ? 'Logowanie...' : 'Zaloguj sie'}
+                    {isLoading ? 'Logowanie...' : 'Zaloguj się'}
                   </Button>
                 </div>
                 <div className="mt-6 text-center text-sm text-muted-foreground">
@@ -122,7 +122,7 @@ export default function Page() {
                     href="/auth/rejestracja"
                     className="text-primary font-medium hover:underline"
                   >
-                    Zarejestruj sie
+                    Zarejestruj się
                   </Link>
                 </div>
               </form>

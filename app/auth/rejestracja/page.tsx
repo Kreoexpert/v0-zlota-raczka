@@ -37,31 +37,31 @@ export default function Page() {
     setError(null)
 
     if (formData.password !== formData.repeatPassword) {
-      setError('Hasla nie sa identyczne')
+      setError('Hasła nie są identyczne')
       setIsLoading(false)
       return
     }
 
     if (formData.password.length < 8) {
-      setError('Haslo musi miec minimum 8 znakow')
+      setError('Hasło musi mieć minimum 8 znaków')
       setIsLoading(false)
       return
     }
 
     if (!/[A-Z]/.test(formData.password)) {
-      setError('Haslo musi zawierac co najmniej jedna duza litere')
+      setError('Hasło musi zawierać co najmniej jedną dużą literę')
       setIsLoading(false)
       return
     }
 
     if (!/[0-9]/.test(formData.password)) {
-      setError('Haslo musi zawierac co najmniej jedna cyfre')
+      setError('Hasło musi zawierać co najmniej jedną cyfrę')
       setIsLoading(false)
       return
     }
 
     if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(formData.password)) {
-      setError('Haslo musi zawierac co najmniej jeden znak specjalny (np. !@#$%)')
+      setError('Hasło musi zawierać co najmniej jeden znak specjalny (np. !@#$%)')
       setIsLoading(false)
       return
     }
@@ -85,12 +85,12 @@ export default function Page() {
     } catch (error: unknown) {
       if (error instanceof Error) {
         if (error.message.includes('already registered')) {
-          setError('Ten email jest juz zarejestrowany')
+          setError('Ten email jest już zarejestrowany')
         } else {
           setError(error.message)
         }
       } else {
-        setError('Wystapil blad podczas rejestracji')
+        setError('Wystąpił błąd podczas rejestracji')
       }
     } finally {
       setIsLoading(false)
@@ -105,7 +105,7 @@ export default function Page() {
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Powrot do strony glownej
+          Powrót do strony głównej
         </Link>
       </div>
 
@@ -116,16 +116,16 @@ export default function Page() {
               <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
                 <UserPlus className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle className="text-2xl">Zaloz konto</CardTitle>
+              <CardTitle className="text-2xl">Załóż konto</CardTitle>
               <CardDescription>
-                Dolacz do programu lojalnosciowego i zarzadzaj swoimi zleceniami
+                Dołącz do programu lojalnościowego i zarządzaj swoimi zleceniami
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSignUp}>
                 <div className="flex flex-col gap-4">
                   <div className="grid gap-2">
-                    <Label htmlFor="fullName">Imie i nazwisko</Label>
+                    <Label htmlFor="fullName">Imię i nazwisko</Label>
                     <Input
                       id="fullName"
                       type="text"
@@ -166,7 +166,7 @@ export default function Page() {
                     />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="password">Haslo</Label>
+                    <Label htmlFor="password">Hasło</Label>
                     <Input
                       id="password"
                       type="password"
@@ -180,11 +180,11 @@ export default function Page() {
                       className="h-11"
                     />
                     <p className="text-xs text-muted-foreground">
-                      Min. 8 znakow, duza litera, cyfra i znak specjalny
+                      Min. 8 znaków, duża litera, cyfra i znak specjalny
                     </p>
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="repeat-password">Powtorz haslo</Label>
+                    <Label htmlFor="repeat-password">Powtórz hasło</Label>
                     <Input
                       id="repeat-password"
                       type="password"
@@ -211,16 +211,16 @@ export default function Page() {
                     className="w-full h-11 text-base mt-2"
                     disabled={isLoading}
                   >
-                    {isLoading ? 'Tworzenie konta...' : 'Zaloz konto'}
+                    {isLoading ? 'Tworzenie konta...' : 'Załóż konto'}
                   </Button>
                 </div>
                 <div className="mt-6 text-center text-sm text-muted-foreground">
-                  Masz juz konto?{' '}
+                  Masz już konto?{' '}
                   <Link
                     href="/auth/logowanie"
                     className="text-primary font-medium hover:underline"
                   >
-                    Zaloguj sie
+                    Zaloguj się
                   </Link>
                 </div>
               </form>

@@ -12,7 +12,7 @@ export default function Page() {
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Powrot do strony glownej
+          Powrót do strony głównej
         </Link>
       </div>
 
@@ -23,21 +23,21 @@ export default function Page() {
               <div className="mx-auto w-20 h-20 bg-destructive/10 rounded-full flex items-center justify-center mb-4">
                 <AlertTriangle className="w-10 h-10 text-destructive" />
               </div>
-              <CardTitle className="text-2xl">Wystapil blad</CardTitle>
+              <CardTitle className="text-2xl">Wystąpił błąd</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <p className="text-muted-foreground">
-                Cos poszlo nie tak podczas autoryzacji. Sprobuj ponownie lub
-                skontaktuj sie z nami jesli problem sie powtarza.
+                Coś poszło nie tak podczas autoryzacji. Spróbuj ponownie lub
+                skontaktuj się z nami jeśli problem się powtarza.
               </p>
 
               <div className="flex flex-col gap-3">
                 <Link href="/auth/logowanie">
-                  <Button className="w-full">Sprobuj ponownie</Button>
+                  <Button className="w-full">Spróbuj ponownie</Button>
                 </Link>
                 <Link href="/">
                   <Button variant="outline" className="w-full bg-transparent">
-                    Wróc na strone glowna
+                    Wróć na stronę główną
                   </Button>
                 </Link>
               </div>

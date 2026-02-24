@@ -227,7 +227,7 @@ export default async function ProgramLojalnosciowyPage() {
                       <div className="text-lg font-bold text-primary">
                         {reward.discount_percent
                           ? `-${reward.discount_percent}% rabatu`
-                          : `-${reward.discount_amount} zl`}
+                          : `-${reward.discount_amount} zł`}
                       </div>
                     </CardContent>
                   </Card>

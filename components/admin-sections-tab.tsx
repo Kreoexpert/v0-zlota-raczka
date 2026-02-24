@@ -36,13 +36,13 @@ interface PageSection {
 
 const SECTION_LABELS: Record<string, string> = {
   hero: "Sekcja Hero (powitanie)",
-  services: "Nasze Uslugi",
-  bathroom: "Remonty Lazienek",
-  infrared: "Ogrzewanie na Podczerwien",
+  services: "Nasze Usługi",
+  bathroom: "Remonty Łazienek",
+  infrared: "Ogrzewanie na Podczerwień",
   whyus: "Dlaczego My",
-  compare: "Porownanie",
+  compare: "Porównanie",
   howwework: "Jak Pracujemy",
-  servicearea: "Obszar Dzialania",
+  servicearea: "Obszar Działania",
   faq: "FAQ",
   contact: "Kontakt",
 }
@@ -74,7 +74,7 @@ export function AdminSectionsTab() {
       setSections(data)
     }
     if (error) {
-      console.error("Blad pobierania sekcji:", error)
+      console.error("Błąd pobierania sekcji:", error)
     }
     setLoading(false)
   }
@@ -101,7 +101,7 @@ export function AdminSectionsTab() {
       .eq("id", section.id)
 
     if (error) {
-      console.error("Blad zapisu:", error)
+      console.error("Błąd zapisu:", error)
     } else {
       setSavedId(section.id)
       setTimeout(() => setSavedId(null), 2000)
@@ -153,7 +153,7 @@ export function AdminSectionsTab() {
     return (
       <div className="flex items-center justify-center py-12">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <span className="ml-2 text-muted-foreground">Ladowanie sekcji...</span>
+        <span className="ml-2 text-muted-foreground">Ładowanie sekcji...</span>
       </div>
     )
   }
@@ -167,10 +167,10 @@ export function AdminSectionsTab() {
             <Layout className="h-5 w-5 text-primary" />
             <div>
               <p className="text-sm font-medium text-foreground">
-                Zarzadzaj sekcjami strony glownej
+                Zarządzaj sekcjami strony głównej
               </p>
               <p className="text-xs text-muted-foreground">
-                Edytuj tytuly, opisy, zmieniaj kolejnosc strzalkami i wlaczaj/wylaczaj sekcje. Zmiany widoczne po odswiezeniu strony glownej.
+                Edytuj tytuły, opisy, zmieniaj kolejność strzałkami i włączaj/wyłączaj sekcje. Zmiany widoczne po odświeżeniu strony głównej.
               </p>
             </div>
           </div>
@@ -195,7 +195,7 @@ export function AdminSectionsTab() {
                     className="h-6 w-6"
                     disabled={index === 0 || reordering}
                     onClick={() => moveSection(index, "up")}
-                    aria-label="Przenies w gore"
+                    aria-label="Przenieś w górę"
                   >
                     <ArrowUp className="h-3 w-3" />
                   </Button>
@@ -205,7 +205,7 @@ export function AdminSectionsTab() {
                     className="h-6 w-6"
                     disabled={index === sections.length - 1 || reordering}
                     onClick={() => moveSection(index, "down")}
-                    aria-label="Przenies w dol"
+                    aria-label="Przenieś w dół"
                   >
                     <ArrowDown className="h-3 w-3" />
                   </Button>
@@ -231,7 +231,7 @@ export function AdminSectionsTab() {
                   <Switch
                     checked={section.is_visible}
                     onCheckedChange={() => toggleVisibility(section)}
-                    aria-label={`${section.is_visible ? "Ukryj" : "Pokaz"} sekcje ${SECTION_LABELS[section.section_key]}`}
+                    aria-label={`${section.is_visible ? "Ukryj" : "Pokaż"} sekcję ${SECTION_LABELS[section.section_key]}`}
                   />
                 </div>
 
@@ -259,28 +259,28 @@ export function AdminSectionsTab() {
             {/* Title */}
             <div>
               <Label htmlFor={`title-${section.id}`} className="text-xs text-muted-foreground">
-                Tytul sekcji
+                Tytuł sekcji
               </Label>
               <Input
                 id={`title-${section.id}`}
                 value={section.title || ""}
                 onChange={(e) => updateSection(section.id, "title", e.target.value)}
                 className="mt-1 bg-secondary border-border"
-                placeholder="Tytul sekcji..."
+                placeholder="Tytuł sekcji..."
               />
             </div>
 
             {/* Subtitle */}
             <div>
               <Label htmlFor={`subtitle-${section.id}`} className="text-xs text-muted-foreground">
-                Podtytul / etykieta
+                Podtytuł / etykieta
               </Label>
               <Input
                 id={`subtitle-${section.id}`}
                 value={section.subtitle || ""}
                 onChange={(e) => updateSection(section.id, "subtitle", e.target.value || null)}
                 className="mt-1 bg-secondary border-border"
-                placeholder="Podtytul (opcjonalny)..."
+                placeholder="Podtytuł (opcjonalny)..."
               />
             </div>
 
@@ -305,7 +305,7 @@ export function AdminSectionsTab() {
       <div className="flex justify-center pt-4">
         <Button variant="outline" onClick={fetchSections} className="gap-2">
           <RotateCcw className="h-4 w-4" />
-          Odswiez dane
+          Odśwież dane
         </Button>
       </div>
     </div>

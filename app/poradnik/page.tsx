@@ -66,10 +66,10 @@ export default async function PoradnikPage({ searchParams }: PageProps) {
                 <BookOpen className="w-3 h-3 mr-1" />
                 Blog i poradnik
               </Badge>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">Poradnik Zlotej Raczki</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-4">Poradnik Złotej Rączki</h1>
               <p className="text-lg text-muted-foreground">
-                Praktyczne porady, wskazowki i instrukcje dotyczace napraw domowych. Dowiedz sie jak
-                dbac o swoj dom i samodzielnie wykonywac drobne naprawy.
+                Praktyczne porady, wskazówki i instrukcje dotyczące napraw domowych. Dowiedz się jak
+                dbać o swój dom i samodzielnie wykonywać drobne naprawy.
               </p>
             </div>
           </div>
@@ -88,14 +88,14 @@ export default async function PoradnikPage({ searchParams }: PageProps) {
             {!posts || posts.length === 0 ? (
               <div className="text-center py-16">
                 <BookOpen className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                <h2 className="text-2xl font-bold mb-2">Wkrotce pojawia sie artykuly</h2>
+                <h2 className="text-2xl font-bold mb-2">Wkrótce pojawią się artykuły</h2>
                 <p className="text-muted-foreground mb-6">
-                  Pracujemy nad przygotowaniem wartosciowych poradnikow dla naszych klientow.
+                  Pracujemy nad przygotowaniem wartościowych poradników dla naszych klientów.
                 </p>
                 <Link href="/">
                   <Badge variant="outline" className="cursor-pointer">
                     <ArrowLeft className="w-3 h-3 mr-1" />
-                    Powrot do strony glownej
+                    Powrót do strony głównej
                   </Badge>
                 </Link>
               </div>
@@ -160,21 +160,21 @@ export default async function PoradnikPage({ searchParams }: PageProps) {
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-4">Potrzebujesz pomocy fachowca?</h2>
             <p className="text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
-              Jesli nie chcesz robic naprawy samodzielnie lub problem jest zbyt skomplikowany -
-              zadzwon do nas! Chetnie pomozemy.
+              Jeśli nie chcesz robić naprawy samodzielnie lub problem jest zbyt skomplikowany -
+              zadzwoń do nas! Chętnie pomożemy.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="tel:+48453633382"
                 className="inline-flex items-center justify-center px-6 py-3 bg-background text-foreground rounded-lg font-medium hover:bg-background/90 transition-colors"
               >
-                Zadzwon teraz
+                Zadzwoń teraz
               </Link>
               <Link
                 href="/#kontakt"
                 className="inline-flex items-center justify-center px-6 py-3 border border-primary-foreground/30 rounded-lg font-medium hover:bg-primary-foreground/10 transition-colors"
               >
-                Wyslij wiadomosc
+                Wyślij wiadomość
               </Link>
             </div>
           </div>

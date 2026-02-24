@@ -15,7 +15,7 @@ const projects: BeforeAfterItem[] = [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_8241-Zn1FhDdfxFkqWWQCzWSJNx7nMmraLH.jpeg",
     after:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/6EE67D3D-2774-4779-B13B-C190DA103519-xU05TUDIG8uOZsGqby8wu7MQKQF6Al.png",
-    label: "Kompleksowy remont lazienki",
+    label: "Kompleksowy remont łazienki",
   },
 ]
 
@@ -157,7 +157,7 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
         {!isDragging && sliderPosition === 50 && (
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 animate-pulse">
             <span className="px-3 py-1.5 rounded-lg bg-background/70 backdrop-blur-sm text-foreground text-xs font-medium border border-border/50">
-              Przeciagnij suwak
+              Przeciągnij suwak
             </span>
           </div>
         )}
@@ -180,8 +180,8 @@ export function BathroomBeforeAfter() {
           Zobacz efekty naszej pracy
         </h3>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          Przeciagnij suwak, zeby zobaczyc jak wyglada lazienka przed i po naszym remoncie.
-          Kazdy projekt realizujemy z dbalocia o kazdy szczegol.
+          Przeciągnij suwak, żeby zobaczyć jak wygląda łazienka przed i po naszym remoncie.
+          Każdy projekt realizujemy z dbałością o każdy szczegół.
         </p>
       </div>
 
@@ -219,18 +219,18 @@ export function BathroomBeforeAfter() {
                 </svg>
               </div>
               <h4 className="text-lg font-semibold text-foreground">
-                Ukladanie plytek ceramicznych i gresowych
+                Układanie płytek ceramicznych i gresowych
               </h4>
             </div>
             <p className="text-muted-foreground text-sm mb-4">
-              Oprócz remontów bez skuwania, profesjonalnie ukladamy plytki ceramiczne i gresowe na scianach oraz podlogach. Precyzyjny montaz, rowne fugi i trwale wykonanie - zarowno w lazienkach, kuchniach, jak i na tarasach.
+              Oprócz remontów bez skuwania, profesjonalnie układamy płytki ceramiczne i gresowe na ścianach oraz podłogach. Precyzyjny montaż, równe fugi i trwałe wykonanie - zarówno w łazienkach, kuchniach, jak i na tarasach.
             </p>
             <ul className="space-y-2">
               {[
-                "Plytki ceramiczne scienne i podlogowe",
+                "Płytki ceramiczne ścienne i podłogowe",
                 "Gres techniczny i dekoracyjny",
-                "Mozaika i plytki wielkoformatowe",
-                "Przygotowanie podloza i hydroizolacja",
+                "Mozaika i płytki wielkoformatowe",
+                "Przygotowanie podłoża i hydroizolacja",
                 "Fugowanie i impregnacja",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2 text-sm text-foreground">
@@ -279,7 +279,7 @@ export function BathroomBeforeAfter() {
               </h4>
             </div>
             <p className="text-muted-foreground text-sm">
-              Montaz nowoczesnych okladzin bezposrednio na istniejace plytki. Bez kurzu, halasu i dlugiego remontu. Idealne rozwiazanie, gdy chcesz szybko odmienic lazienke bez generowania gruzu.
+              Montaż nowoczesnych okładzin bezpośrednio na istniejące płytki. Bez kurzu, hałasu i długiego remontu. Idealne rozwiązanie, gdy chcesz szybko odmienić łazienkę bez generowania gruzu.
             </p>
           </div>
         </div>
@@ -290,13 +290,13 @@ export function BathroomBeforeAfter() {
         <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
           <div className="text-2xl md:text-3xl font-bold text-primary">50+</div>
           <div className="text-xs md:text-sm text-muted-foreground mt-1">
-            Zrealizowanych projektow
+            Zrealizowanych projektów
           </div>
         </div>
         <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
           <div className="text-2xl md:text-3xl font-bold text-primary">100%</div>
           <div className="text-xs md:text-sm text-muted-foreground mt-1">
-            Zadowolonych klientow
+            Zadowolonych klientów
           </div>
         </div>
         <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
@@ -308,7 +308,7 @@ export function BathroomBeforeAfter() {
         <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
           <div className="text-2xl md:text-3xl font-bold text-primary">m2</div>
           <div className="text-xs md:text-sm text-muted-foreground mt-1">
-            Zalezy od powierzchni
+            Zależy od powierzchni
           </div>
         </div>
       </div>

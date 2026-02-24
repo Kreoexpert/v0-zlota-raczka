@@ -62,7 +62,7 @@ export function OrderForm() {
       setOrderNumber(result.orderNumber)
       setStep("payment")
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Wystapil blad podczas tworzenia zamowienia")
+      setError(err instanceof Error ? err.message : "Wystąpił błąd podczas tworzenia zamówienia")
     } finally {
       setLoading(false)
     }
@@ -79,12 +79,12 @@ export function OrderForm() {
         <ShoppingBag className="w-20 h-20 text-muted-foreground/20" />
         <h2 className="text-xl font-semibold text-foreground">Koszyk jest pusty</h2>
         <p className="text-muted-foreground text-center">
-          Dodaj produkty do koszyka, aby zlozyc zamowienie.
+          Dodaj produkty do koszyka, aby złożyć zamówienie.
         </p>
         <Link href="/sklep">
           <Button className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90">
             <ArrowLeft className="w-4 h-4" />
-            Przejdz do sklepu
+            Przejdź do sklepu
           </Button>
         </Link>
       </div>
@@ -95,15 +95,15 @@ export function OrderForm() {
     return (
       <div className="flex flex-col items-center justify-center py-20 gap-6 max-w-lg mx-auto text-center">
         <CheckCircle className="w-20 h-20 text-green-500" />
-        <h2 className="text-2xl font-bold text-foreground">Zamowienie przyjete!</h2>
+        <h2 className="text-2xl font-bold text-foreground">Zamówienie przyjęte!</h2>
         {orderNumber && (
           <p className="text-muted-foreground">
-            Numer zamowienia: <span className="text-foreground font-semibold">{orderNumber}</span>
+            Numer zamówienia: <span className="text-foreground font-semibold">{orderNumber}</span>
           </p>
         )}
         <p className="text-muted-foreground">
-          Dziekujemy za zakup! Potwierdzenie zostanie wyslane na podany adres email.
-          Skontaktujemy sie w sprawie dostawy.
+          Dziękujemy za zakup! Potwierdzenie zostanie wysłane na podany adres email.
+          Skontaktujemy się w sprawie dostawy.
         </p>
         <Link href="/sklep">
           <Button className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90">
@@ -122,9 +122,9 @@ export function OrderForm() {
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
-          Powrot do formularza
+          Powrót do formularza
         </button>
-        <h2 className="text-lg font-bold text-foreground mb-4">Platnosc</h2>
+        <h2 className="text-lg font-bold text-foreground mb-4">Płatność</h2>
         <div className="bg-card border border-border rounded-lg p-4 overflow-hidden">
           <EmbeddedCheckoutProvider
             stripe={stripePromise}
@@ -149,7 +149,7 @@ export function OrderForm() {
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="name" className="text-sm text-muted-foreground">
-                Imie i nazwisko *
+                Imię i nazwisko *
               </label>
               <input
                 id="name"
@@ -229,7 +229,7 @@ export function OrderForm() {
             </div>
             <div className="flex flex-col gap-1.5 sm:col-span-2">
               <label htmlFor="notes" className="text-sm text-muted-foreground">
-                Uwagi do zamowienia
+                Uwagi do zamówienia
               </label>
               <textarea
                 id="notes"
@@ -261,7 +261,7 @@ export function OrderForm() {
               Przetwarzanie...
             </>
           ) : (
-            "Przejdz do platnosci"
+            "Przejdź do płatności"
           )}
         </Button>
       </form>
@@ -269,7 +269,7 @@ export function OrderForm() {
       {/* Summary */}
       <div className="lg:col-span-1">
         <div className="bg-card border border-border rounded-lg p-6 sticky top-28">
-          <h2 className="text-lg font-bold text-foreground mb-4">Twoje zamowienie</h2>
+          <h2 className="text-lg font-bold text-foreground mb-4">Twoje zamówienie</h2>
 
           <div className="flex flex-col gap-3 mb-4">
             {items.map((item) => (
@@ -279,7 +279,7 @@ export function OrderForm() {
                   <p className="text-xs text-muted-foreground">x{item.quantity}</p>
                 </div>
                 <span className="text-foreground shrink-0">
-                  {(item.product.price * item.quantity).toFixed(2)} zl
+                  {(item.product.price * item.quantity).toFixed(2)} zł
                 </span>
               </div>
             ))}
