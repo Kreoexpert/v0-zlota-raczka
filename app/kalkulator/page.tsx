@@ -953,11 +953,11 @@ export default function KalkulatorPage() {
                     </p>
 
                     <div className="space-y-3">
-                      {/* Zamow fachowca button */}
+                      {/* Zamów fachowca button */}
                       <Link href="/zamow-fachowca">
                         <Button size="lg" variant="outline" className="w-full bg-transparent border-primary/30 hover:bg-primary/10 mb-3">
                           <ArrowRight className="mr-2 h-4 w-4" />
-                          Zamow fachowca online
+                          Zamów fachowca online
                         </Button>
                       </Link>
                       
@@ -966,7 +966,7 @@ export default function KalkulatorPage() {
                         <DialogTrigger asChild>
                           <Button size="lg" className="w-full">
                             <Phone className="mr-2 h-4 w-4" />
-                            Zadzwon po wycene
+                            Zadzwoń po wycenę
                           </Button>
                         </DialogTrigger>
                         <DialogContent className="max-w-md">
@@ -1000,12 +1000,12 @@ export default function KalkulatorPage() {
                         <DialogTrigger asChild>
                           <Button variant="outline" size="lg" className="w-full bg-transparent">
                             <Send className="mr-2 h-4 w-4" />
-                            Wyslij wycene na email
+                            Wyślij wycenę na email
                           </Button>
                         </DialogTrigger>
                         <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
                           <DialogHeader>
-                            <DialogTitle className="text-xl font-bold">Wyslij wycene</DialogTitle>
+                            <DialogTitle className="text-xl font-bold">Wyślij wycenę</DialogTitle>
                           </DialogHeader>
                           
                           {sendStatus && (
@@ -1129,12 +1129,12 @@ export default function KalkulatorPage() {
                               {isSending ? (
                                 <>
                                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                                  Wysylanie...
+                                  Wysyłanie...
                                 </>
                               ) : (
                                 <>
                                   <Send className="w-4 h-4 mr-2" />
-                                  Wyslij wycene
+                                  Wyślij wycenę
                                 </>
                               )}
                             </Button>
@@ -1145,7 +1145,7 @@ export default function KalkulatorPage() {
                       <Button asChild variant="ghost" size="sm" className="w-full">
                         <Link href="/cennik">
                           <FileText className="mr-2 h-4 w-4" />
-                          Zobacz pelny cennik
+                          Zobacz pełny cennik
                         </Link>
                       </Button>
                     </div>
@@ -1164,12 +1164,12 @@ export default function KalkulatorPage() {
                     <div className="flex items-start gap-3">
                       <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                       <div className="text-sm text-muted-foreground">
-                        <p className="font-medium text-foreground mb-1">Jak to dziala?</p>
+                        <p className="font-medium text-foreground mb-1">Jak to działa?</p>
                         <ul className="space-y-1 list-disc list-inside">
-                          <li>Wybierz kategorie i uslugi</li>
-                          <li>Podaj metraz lub ilosc</li>
-                          <li>Wybierz opcje dojazdu</li>
-                          <li>Zadzwon lub wyslij zapytanie</li>
+                          <li>Wybierz kategorię i usługi</li>
+                          <li>Podaj metraż lub ilość</li>
+                          <li>Wybierz opcję dojazdu</li>
+                          <li>Zadzwoń lub wyślij zapytanie</li>
                         </ul>
                       </div>
                     </div>

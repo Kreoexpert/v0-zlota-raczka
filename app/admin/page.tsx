@@ -558,14 +558,14 @@ export default function AdminPage() {
       setTimeout(() => setSaveSuccess(false), 3000)
     } catch (err) {
       console.error("[v0] Save post error:", err)
-      setSaveError(`Nieoczekiwany blad: ${err instanceof Error ? err.message : 'Sprobuj ponownie'}`)
+      setSaveError(`Nieoczekiwany błąd: ${err instanceof Error ? err.message : 'Spróbuj ponownie'}`)
     } finally {
       setLoading(false)
     }
   }
 
   const deletePost = async (id: string) => {
-    if (confirm("Czy na pewno chcesz usunac ten post?")) {
+    if (confirm("Czy na pewno chcesz usunąć ten post?")) {
       await supabase.from("blog_posts").delete().eq("id", id)
       fetchBlogPosts()
     }
@@ -611,7 +611,7 @@ export default function AdminPage() {
   }
 
   const deleteReview = async (id: string) => {
-    if (confirm("Czy na pewno chcesz usunac te opinie?")) {
+    if (confirm("Czy na pewno chcesz usunąć tę opinię?")) {
       await supabase.from("reviews").delete().eq("id", id)
       fetchReviews()
     }
@@ -699,14 +699,14 @@ export default function AdminPage() {
               <div className="w-10 h-10 rounded-lg bg-primary/90 flex items-center justify-center">
                 <Home className="h-5 w-5 text-primary-foreground" />
               </div>
-              <span className="text-foreground font-bold text-xl tracking-tight">Zlota Raczka</span>
+              <span className="text-foreground font-bold text-xl tracking-tight">Złota Rączka</span>
             </div>
             <h2 className="text-3xl xl:text-4xl font-bold text-foreground leading-tight text-balance">
-              Panel zarzadzania<br />
+              Panel zarządzania<br />
               <span className="text-primary">Twoja firma, Twoje zasady.</span>
             </h2>
             <p className="mt-3 text-muted-foreground text-base max-w-md leading-relaxed">
-              Zarzadzaj rezerwacjami, opiniami i blogiem z jednego miejsca.
+              Zarządzaj rezerwacjami, opiniami i blogiem z jednego miejsca.
             </p>
           </div>
         </div>
@@ -727,7 +727,7 @@ export default function AdminPage() {
                 className="inline-flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors text-sm font-medium bg-black/30 backdrop-blur-sm rounded-lg px-3 py-1.5"
               >
                 <ArrowLeft className="w-4 h-4" />
-                Powrot
+                Powrót
               </Link>
             </div>
           </div>
@@ -1299,7 +1299,7 @@ export default function AdminPage() {
                             {uploadingImage ? (
                               <>
                                 <Loader2 className="h-4 w-4 animate-spin" />
-                                <span>Wysylanie...</span>
+                                <span>Wysyłanie...</span>
                               </>
                             ) : (
                               <>
@@ -1325,37 +1325,37 @@ export default function AdminPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="excerpt">Krotki opis (zajawka)</Label>
+                    <Label htmlFor="excerpt">Krótki opis (zajawka)</Label>
                     <DebouncedTextarea
                       id="excerpt"
                       value={postForm.excerpt}
                       onChange={(value) => setPostForm(prev => ({ ...prev, excerpt: value }))}
-                      placeholder="Krotki opis artykulu wyswietlany na liscie..."
+                      placeholder="Krótki opis artykułu wyświetlany na liście..."
                       className="bg-background border-border h-20"
                       delay={150}
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="content">Tresc (Markdown)</Label>
+                    <Label htmlFor="content">Treść (Markdown)</Label>
                     <DebouncedTextarea
                       id="content"
                       value={postForm.content}
                       onChange={(value) => setPostForm(prev => ({ ...prev, content: value }))}
-                      placeholder="# Naglowek&#10;&#10;Tresc artykulu...&#10;&#10;## Podnaglowek&#10;&#10;- punkt 1&#10;- punkt 2"
+                      placeholder="# Nagłówek&#10;&#10;Treść artykułu...&#10;&#10;## Podnagłówek&#10;&#10;- punkt 1&#10;- punkt 2"
                       className="bg-background border-border min-h-[300px] font-mono text-sm"
                       required
                       delay={150}
                     />
                     <p className="text-xs text-muted-foreground">
-                      Mozesz uzywac Markdown: # naglowki, **pogrubienie**, *kursywa*, - listy, [link](url)
+                      Możesz używać Markdown: # nagłówki, **pogrubienie**, *kursywa*, - listy, [link](url)
                     </p>
                   </div>
 
-                  {/* Komunikaty o bledach/sukcesie */}
+                  {/* Komunikaty o błędach/sukcesie */}
                   {saveError && (
                     <div className="p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-400">
-                      <p className="font-semibold">Blad!</p>
+                      <p className="font-semibold">Błąd!</p>
                       <p className="text-sm">{saveError}</p>
                     </div>
                   )}
@@ -1607,19 +1607,19 @@ export default function AdminPage() {
 
                           {review.admin_response && respondingToReview !== review.id && (
                             <div className="mt-3 pl-4 border-l-2 border-primary/50 bg-primary/5 p-3 rounded-r-lg">
-                              <p className="text-xs font-semibold text-primary mb-1">Odpowiedz Zlotej Raczki:</p>
+                              <p className="text-xs font-semibold text-primary mb-1">Odpowiedź Złotej Rączki:</p>
                               <p className="text-sm">{review.admin_response}</p>
                             </div>
                           )}
 
                           {respondingToReview === review.id && (
                             <div className="mt-3 space-y-2 p-3 bg-muted/50 rounded-lg">
-                              <Label htmlFor={`response-${review.id}`}>Twoja odpowiedz:</Label>
+                              <Label htmlFor={`response-${review.id}`}>Twoja odpowiedź:</Label>
                               <Textarea
                                 id={`response-${review.id}`}
                                 value={adminResponse}
                                 onChange={(e) => setAdminResponse(e.target.value)}
-                                placeholder="Dziekujemy za opinie..."
+                                placeholder="Dziękujemy za opinię..."
                                 className="bg-background border-border"
                               />
                               <div className="flex gap-2">

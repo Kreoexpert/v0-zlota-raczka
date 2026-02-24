@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: PageProps) {
     .single()
 
   if (!post) {
-    return { title: 'Artykul nie znaleziony' }
+    return { title: 'Artykuł nie znaleziony' }
   }
 
   return {
-    title: `${post.title} | Poradnik Zlota Raczka`,
+    title: `${post.title} | Poradnik Złota Rączka`,
     description: post.excerpt,
   }
 }
@@ -121,8 +121,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <User className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-medium">{post.author || 'Zespol Zlota Raczka'}</p>
-                    <p className="text-sm text-muted-foreground">Autor artykulu</p>
+                    <p className="font-medium">{post.author || 'Zespół Złota Rączka'}</p>
+                    <p className="text-sm text-muted-foreground">Autor artykułu</p>
                   </div>
                 </div>
                 <ShareButton title={post.title} />
@@ -241,7 +241,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-2xl font-bold mb-4">Potrzebujesz pomocy z tym problemem?</h2>
             <p className="text-primary-foreground/80 mb-6">
-              Zadzwon do nas - chetnie pomozemy!
+              Zadzwoń do nas - chętnie pomożemy!
             </p>
             <Link
               href="tel:+48453633382"

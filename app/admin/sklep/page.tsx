@@ -302,7 +302,7 @@ export default function AdminShopPage() {
   }
 
   const deleteProduct = async (id: string) => {
-    if (!confirm("Czy na pewno chcesz usunac ten produkt?")) return
+    if (!confirm("Czy na pewno chcesz usunąć ten produkt?")) return
     await supabase.from("shop_products").delete().eq("id", id)
     await fetchData()
   }
@@ -351,7 +351,7 @@ export default function AdminShopPage() {
   }
 
   const deleteCategory = async (id: string) => {
-    if (!confirm("Czy na pewno chcesz usunac te kategorie?")) return
+    if (!confirm("Czy na pewno chcesz usunąć tę kategorię?")) return
     await supabase.from("shop_categories").delete().eq("id", id)
     await fetchData()
   }
@@ -443,7 +443,7 @@ export default function AdminShopPage() {
               </TabsTrigger>
               <TabsTrigger value="orders" className="gap-2">
                 <ShoppingCart className="w-4 h-4" />
-                Zamowienia ({orders.length})
+                Zamówienia ({orders.length})
               </TabsTrigger>
             </TabsList>
 
@@ -670,7 +670,7 @@ export default function AdminShopPage() {
                             checked={productForm.is_available}
                             onCheckedChange={(v) => setProductForm({ ...productForm, is_available: v })}
                           />
-                          <Label className="text-sm text-foreground">Dostepny</Label>
+                          <Label className="text-sm text-foreground">Dostępny</Label>
                         </div>
                         <div className="flex items-center gap-2">
                           <Switch

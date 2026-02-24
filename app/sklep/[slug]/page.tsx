@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${product.name} | Sklep Worcraft`,
-    description: product.description || `${product.brand} ${product.model} - kup w sklepie Zlota Raczka`,
+    description: product.description || `${product.brand} ${product.model} - kup w sklepie Złota Rączka`,
   }
 }
 
