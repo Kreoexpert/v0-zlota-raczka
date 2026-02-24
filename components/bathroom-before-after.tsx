@@ -7,6 +7,7 @@ interface BeforeAfterItem {
   before: string
   after: string
   label: string
+  description: string
 }
 
 const projects: BeforeAfterItem[] = [
@@ -16,10 +17,11 @@ const projects: BeforeAfterItem[] = [
     after:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/6EE67D3D-2774-4779-B13B-C190DA103519-xU05TUDIG8uOZsGqby8wu7MQKQF6Al.png",
     label: "Kompleksowy remont łazienki",
+    description: "Dokonano całkowitej modernizacji łazienki. Usunięto stare grzejniki centralnego ogrzewania i zamontowano nowoczesne ogrzewanie podłogowe. Wymieniono instalację wodną i kanalizacyjną, położono hydroizolację oraz nowe płytki gresowe wielkoformatowe na podłodze i ścianach. Zamontowano podtynkową armaturę prysznicową, kabinę walk-in ze szkła hartowanego oraz podwieszaną miskę WC. Całość wykończono w nowoczesnym stylu z ciemnymi akcentami kamiennymi.",
   },
 ]
 
-function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
+function BeforeAfterSlider({ before, after, label, description }: BeforeAfterItem) {
   const [sliderPosition, setSliderPosition] = useState(50)
   const [isDragging, setIsDragging] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -163,10 +165,15 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
         )}
       </div>
 
-      {/* Project label */}
-      <p className="text-center text-sm font-medium text-muted-foreground">
-        {label}
-      </p>
+      {/* Project label and description */}
+      <div className="text-center space-y-2">
+        <p className="text-sm font-semibold text-foreground">
+          {label}
+        </p>
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mx-auto">
+          {description}
+        </p>
+      </div>
     </div>
   )
 }
