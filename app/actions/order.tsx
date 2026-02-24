@@ -25,7 +25,7 @@ export async function submitOrderForm(data: OrderFormData) {
       customer_phone: data.phone,
       customer_email: data.email || null,
       service: data.services,
-      message: `[Zamowienie z formularza]\nAdres: ${data.address}\nPilnosc: ${data.urgency}\nOrientacyjna kwota: ${data.totalEstimate}\n\n${data.message || "Brak dodatkowego opisu"}`,
+      message: `[Zamówienie z formularza]\nAdres: ${data.address}\nPilność: ${data.urgency}\nOrientacyjna kwota: ${data.totalEstimate}\n\n${data.message || "Brak dodatkowego opisu"}`,
       preferred_date: data.preferredDate || null,
       preferred_time: data.preferredTime || null,
       status: "pending",
@@ -33,10 +33,10 @@ export async function submitOrderForm(data: OrderFormData) {
 
     if (error) {
       console.error("Supabase error:", error)
-      return { success: false, error: "Nie udalo sie zapisac zamowienia." }
+      return { success: false, error: "Nie udało się zapisać zamówienia." }
     }
 
-    // Wyslij email z powiadomieniem
+    // Wyślij email z powiadomieniem
     try {
       const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_URL
         ? `https://${process.env.VERCEL_URL}`
@@ -72,6 +72,6 @@ export async function submitOrderForm(data: OrderFormData) {
     return { success: true }
   } catch (error) {
     console.error("Order form error:", error)
-    return { success: false, error: "Wystapil blad serwera." }
+    return { success: false, error: "Wystąpił błąd serwera." }
   }
 }

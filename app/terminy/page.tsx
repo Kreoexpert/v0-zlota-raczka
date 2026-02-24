@@ -44,10 +44,10 @@ const MONTHS = [
 const TIME_SLOTS = [
   { value: "08:00-10:00", label: "08:00 - 10:00", period: "rano", icon: Sun },
   { value: "10:00-12:00", label: "10:00 - 12:00", period: "rano", icon: Sun },
-  { value: "12:00-14:00", label: "12:00 - 14:00", period: "poludnie", icon: Sun },
-  { value: "14:00-16:00", label: "14:00 - 16:00", period: "popoludnie", icon: Sunset },
-  { value: "16:00-18:00", label: "16:00 - 18:00", period: "popoludnie", icon: Sunset },
-  { value: "18:00-20:00", label: "18:00 - 20:00", period: "wieczor", icon: Moon },
+  { value: "12:00-14:00", label: "12:00 - 14:00", period: "południe", icon: Sun },
+  { value: "14:00-16:00", label: "14:00 - 16:00", period: "popołudnie", icon: Sunset },
+  { value: "16:00-18:00", label: "16:00 - 18:00", period: "popołudnie", icon: Sunset },
+  { value: "18:00-20:00", label: "18:00 - 20:00", period: "wieczór", icon: Moon },
 ]
 
 export default function TerminyPage() {
@@ -169,7 +169,7 @@ export default function TerminyPage() {
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
           subject: `Nowa rezerwacja terminu: ${form.service} - ${form.name}`,
-          from_name: "Zlota Raczka - Rezerwacja Terminu",
+          from_name: "Złota Rączka - Rezerwacja Terminu",
           name: form.name,
           phone: form.phone,
           email: form.email || "Nie podano",
@@ -177,7 +177,7 @@ export default function TerminyPage() {
           message: form.description || "Brak opisu",
           preferred_date: formatDate(selectedDate),
           preferred_time: form.preferredTime.replace("-", " - "),
-          booking_details: `Data: ${formatDate(selectedDate)}\nGodzina: ${form.preferredTime.replace("-", " - ")}\nUsluga: ${form.service}\nTelefon: ${form.phone}\nEmail: ${form.email || "Nie podano"}\n\nOpis: ${form.description || "Brak"}`,
+          booking_details: `Data: ${formatDate(selectedDate)}\nGodzina: ${form.preferredTime.replace("-", " - ")}\nUsługa: ${form.service}\nTelefon: ${form.phone}\nEmail: ${form.email || "Nie podano"}\n\nOpis: ${form.description || "Brak"}`,
         }),
       })
 
@@ -185,7 +185,7 @@ export default function TerminyPage() {
 
       if (!web3formsResult.success) {
         console.error("Web3Forms error:", web3formsResult)
-        setError("Nie udalo sie wyslac wiadomosci. Sprobuj ponownie lub zadzwon pod +48 453 633 382.")
+        setError("Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń pod +48 453 633 382.")
         setSubmitting(false)
         return
       }
@@ -214,7 +214,7 @@ export default function TerminyPage() {
       setSelectedDate(null)
     } catch (err) {
       console.error("Unexpected error:", err)
-      setError("Wystapil blad. Sprobuj ponownie lub zadzwon pod +48 453 633 382.")
+      setError("Wystąpił błąd. Spróbuj ponownie lub zadzwoń pod +48 453 633 382.")
     }
 
     setSubmitting(false)
@@ -396,15 +396,15 @@ export default function TerminyPage() {
                   {loadingSlots ? (
                     <div className="flex items-center justify-center py-8">
                       <Loader2 className="h-6 w-6 animate-spin text-primary" />
-                      <span className="ml-2 text-muted-foreground">Sprawdzanie dostepnosci...</span>
+                      <span className="ml-2 text-muted-foreground">Sprawdzanie dostępności...</span>
                     </div>
                   ) : (
                     <>
                       {TIME_SLOTS.filter(slot => !bookedTimes.includes(slot.value) && !isSlotPassed(slot.value, selectedDate!)).length === 0 ? (
                         <div className="text-center py-8">
                           <Clock className="h-10 w-10 mx-auto mb-3 text-muted-foreground/50" />
-                          <p className="font-semibold text-muted-foreground">Brak wolnych terminow w tym dniu</p>
-                          <p className="text-sm text-muted-foreground mt-1">Wybierz inny dzien z kalendarza</p>
+                          <p className="font-semibold text-muted-foreground">Brak wolnych terminów w tym dniu</p>
+                          <p className="text-sm text-muted-foreground mt-1">Wybierz inny dzień z kalendarza</p>
                         </div>
                       ) : (
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -432,7 +432,7 @@ export default function TerminyPage() {
                         </div>
                       )}
                       <p className="text-xs text-muted-foreground text-center mt-4">
-                        Wyswietlane sa tylko wolne terminy. Potwierdzimy wizyte telefonicznie.
+                        Wyświetlane są tylko wolne terminy. Potwierdzimy wizytę telefonicznie.
                       </p>
                     </>
                   )}

@@ -80,10 +80,10 @@ interface ClientDashboardProps {
 }
 
 const statusConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
-  pending: { label: 'Oczekujace', icon: Clock, color: 'bg-yellow-100 text-yellow-800' },
+  pending: { label: 'Oczekujące', icon: Clock, color: 'bg-yellow-100 text-yellow-800' },
   confirmed: { label: 'Potwierdzone', icon: CheckCircle, color: 'bg-blue-100 text-blue-800' },
   in_progress: { label: 'W realizacji', icon: AlertCircle, color: 'bg-orange-100 text-orange-800' },
-  completed: { label: 'Zakonczone', icon: CheckCircle, color: 'bg-green-100 text-green-800' },
+  completed: { label: 'Zakończone', icon: CheckCircle, color: 'bg-green-100 text-green-800' },
   cancelled: { label: 'Anulowane', icon: XCircle, color: 'bg-red-100 text-red-800' },
 }
 
@@ -109,7 +109,7 @@ export function ClientDashboard({
   const loyaltyPoints = profile?.loyalty_points || 0
   const nextTierPoints = loyaltyPoints < 500 ? 500 : loyaltyPoints < 1500 ? 1500 : 3000
   const currentTier =
-    loyaltyPoints >= 3000 ? 'Zloty' : loyaltyPoints >= 1500 ? 'Srebrny' : loyaltyPoints >= 500 ? 'Brazowy' : 'Startowy'
+    loyaltyPoints >= 3000 ? 'Złoty' : loyaltyPoints >= 1500 ? 'Srebrny' : loyaltyPoints >= 500 ? 'Brązowy' : 'Startowy'
   const progressToNextTier = Math.min((loyaltyPoints / nextTierPoints) * 100, 100)
 
   return (
@@ -123,11 +123,11 @@ export function ClientDashboard({
               className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              Powrot do strony glownej
+              Powrót do strony głównej
             </Link>
             <Button variant="outline" onClick={handleLogout} disabled={isLoggingOut} className="gap-2 bg-transparent">
               <LogOut className="w-4 h-4" />
-              {isLoggingOut ? 'Wylogowywanie...' : 'Wyloguj sie'}
+              {isLoggingOut ? 'Wylogowywanie...' : 'Wyloguj się'}
             </Button>
           </div>
         </div>
@@ -139,7 +139,7 @@ export function ClientDashboard({
           <h1 className="text-3xl font-bold mb-2">
             Witaj, {profile?.full_name || user.email?.split('@')[0]}!
           </h1>
-          <p className="text-muted-foreground">Zarzadzaj swoimi zleceniami i punktami lojalnosciowymi</p>
+          <p className="text-muted-foreground">Zarządzaj swoimi zleceniami i punktami lojalnościowymi</p>
         </div>
 
         {/* Stats Cards */}
@@ -202,14 +202,14 @@ export function ClientDashboard({
         <Card className="mb-8">
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-medium">Postep do nastepnego poziomu</span>
+              <span className="text-sm font-medium">Postęp do następnego poziomu</span>
               <span className="text-sm text-muted-foreground">
                 {loyaltyPoints} / {nextTierPoints} pkt
               </span>
             </div>
             <Progress value={progressToNextTier} className="h-3" />
             <p className="text-sm text-muted-foreground mt-2">
-              Jeszcze {nextTierPoints - loyaltyPoints} punktow do kolejnego poziomu!
+              Jeszcze {nextTierPoints - loyaltyPoints} punktów do kolejnego poziomu!
             </p>
           </CardContent>
         </Card>
@@ -236,15 +236,15 @@ export function ClientDashboard({
             <Card>
               <CardHeader>
                 <CardTitle>Twoje zlecenia</CardTitle>
-                <CardDescription>Historia i status Twoich zlecen</CardDescription>
+                <CardDescription>Historia i status Twoich zleceń</CardDescription>
               </CardHeader>
               <CardContent>
                 {orders.length === 0 ? (
                   <div className="text-center py-12">
                     <Package className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                    <p className="text-muted-foreground">Nie masz jeszcze zadnych zlecen</p>
+                    <p className="text-muted-foreground">Nie masz jeszcze żadnych zleceń</p>
                     <Link href="/#kontakt">
-                      <Button className="mt-4">Zloz pierwsze zlecenie</Button>
+                      <Button className="mt-4">Złóż pierwsze zlecenie</Button>
                     </Link>
                   </div>
                 ) : (
@@ -277,7 +277,7 @@ export function ClientDashboard({
                               {status.label}
                             </Badge>
                             {order.total_amount && (
-                              <p className="text-sm font-medium mt-2">{order.total_amount} zl</p>
+                              <p className="text-sm font-medium mt-2">{order.total_amount} zł</p>
                             )}
                           </div>
                         </div>
@@ -294,8 +294,8 @@ export function ClientDashboard({
             <div className="grid gap-6 md:grid-cols-2">
               <Card>
                 <CardHeader>
-                  <CardTitle>Dostepne nagrody</CardTitle>
-                  <CardDescription>Wymien punkty na znizki i bonusy</CardDescription>
+                <CardTitle>Dostępne nagrody</CardTitle>
+                <CardDescription>Wymień punkty na zniżki i bonusy</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -316,11 +316,11 @@ export function ClientDashboard({
                           <div className="flex items-center justify-between">
                             <span className="text-sm font-medium text-primary">
                               {reward.discount_percent
-                                ? `-${reward.discount_percent}%`
-                                : `-${reward.discount_amount} zl`}
+                              ? `-${reward.discount_percent}%`
+                              : `-${reward.discount_amount} zł`}
                             </span>
                             <Button size="sm" disabled={!canAfford}>
-                              {canAfford ? 'Odbierz' : 'Za malo punktow'}
+                              {canAfford ? 'Odbierz' : 'Za mało punktów'}
                             </Button>
                           </div>
                         </div>
@@ -339,7 +339,7 @@ export function ClientDashboard({
                   {userRewards.length === 0 ? (
                     <div className="text-center py-8">
                       <Gift className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-                      <p className="text-sm text-muted-foreground">Nie masz jeszcze zadnych nagrod</p>
+                      <p className="text-sm text-muted-foreground">Nie masz jeszcze żadnych nagród</p>
                     </div>
                   ) : (
                     <div className="space-y-3">
@@ -367,8 +367,8 @@ export function ClientDashboard({
           <TabsContent value="history">
             <Card>
               <CardHeader>
-                <CardTitle>Historia punktow</CardTitle>
-                <CardDescription>Zdobyte i wydane punkty lojalnosciowe</CardDescription>
+                <CardTitle>Historia punktów</CardTitle>
+                <CardDescription>Zdobyte i wydane punkty lojalnościowe</CardDescription>
               </CardHeader>
               <CardContent>
                 {loyaltyTransactions.length === 0 ? (

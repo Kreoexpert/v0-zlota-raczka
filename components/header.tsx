@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/button"
 import { CartIcon } from "@/components/shop/cart-icon"
 
 const navLinks = [
-  { href: "/#uslugi", label: "Uslugi", number: "01" },
-  { href: "/zamow-fachowca", label: "Zamow fachowca", number: "02" },
+  { href: "/#uslugi", label: "Usługi", number: "01" },
+  { href: "/zamow-fachowca", label: "Zamów fachowca", number: "02" },
   { href: "/kalkulator", label: "Kalkulator", number: "03" },
   { href: "/cennik", label: "Cennik", number: "04" },
-  { href: "/sprzatanie-po-remoncie", label: "Sprzatanie", number: "05" },
+  { href: "/sprzatanie-po-remoncie", label: "Sprzątanie", number: "05" },
   { href: "/sklep", label: "Sklep", number: "06" },
   { href: "/poradnik", label: "Poradnik", number: "07" },
   { href: "/opinie", label: "Opinie", number: "08" },
@@ -21,7 +21,7 @@ const navLinks = [
 
 const quickLinks = [
   { href: "/strefa-klienta", label: "Strefa klienta", icon: User },
-  { href: "/program-lojalnosciowy", label: "Program lojalnosciowy", icon: ShoppingBag },
+  { href: "/program-lojalnosciowy", label: "Program lojalnościowy", icon: ShoppingBag },
   { href: "/dla-firm", label: "Dla firm", icon: Wrench },
 ]
 
@@ -30,7 +30,7 @@ function HamburgerButton({ isOpen, onClick }: { isOpen: boolean; onClick: () => 
     <button
       onClick={onClick}
       className="relative z-[60] flex flex-col items-center justify-center w-10 h-10 gap-[5px] group"
-      aria-label={isOpen ? "Zamknij menu" : "Otworz menu"}
+      aria-label={isOpen ? "Zamknij menu" : "Otwórz menu"}
       aria-expanded={isOpen}
     >
       <span
@@ -161,7 +161,7 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
       <div className="fixed inset-0 h-full flex flex-col pt-28 md:pt-28 pb-6 px-4 md:px-12 lg:px-20 overflow-y-auto">
         <div className="flex flex-col lg:flex-row lg:gap-20 flex-1">
           {/* Main navigation */}
-          <nav className="flex-1 flex flex-col lg:justify-center" aria-label="Menu glowne">
+          <nav className="flex-1 flex flex-col lg:justify-center" aria-label="Menu główne">
             <ul className="flex flex-col gap-0">
               {navLinks.map((link, index) => (
                 <li
@@ -270,7 +270,7 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
             <a href="tel:+48453633382" className="lg:block hidden">
               <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 gap-2 h-12 text-base">
                 <Phone className="w-4 h-4" />
-                Zadzwon teraz
+                Zadzwoń teraz
               </Button>
             </a>
           </div>
@@ -314,7 +314,7 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
             <Link href="/" className="flex items-center relative z-[60]" onClick={closeMenu}>
               <Image
                 src="/images/logo-zlota-raczka.png"
-                alt="Zlota Raczka - Uslugi Techniczne Warszawa"
+                alt="Złota Rączka - Usługi Techniczne Warszawa"
                 width={240}
                 height={80}
                 className="h-14 md:h-18 w-auto"
@@ -330,7 +330,7 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors duration-300"
               >
                 <Wrench className="w-4 h-4" />
-                <span>Zamow fachowca</span>
+                <span>Zamów fachowca</span>
               </Link>
               <Link
                 href="/kalkulator"
@@ -357,7 +357,7 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
               <a
                 href="tel:+48453633382"
                 className="lg:hidden p-2 text-primary hover:text-primary/80 transition-colors"
-                aria-label="Zadzwon"
+                aria-label="Zadzwoń"
               >
                 <Phone className="w-5 h-5" />
               </a>

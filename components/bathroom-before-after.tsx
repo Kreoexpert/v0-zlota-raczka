@@ -1,12 +1,19 @@
 "use client"
 
 import { useState, useRef, useCallback, useEffect } from "react"
-import { ArrowLeftRight } from "lucide-react"
+import { ArrowLeftRight, Flame, Droplets, ShieldCheck, Layers, Bath, Wrench, Phone, MessageSquare, ArrowRight, ClipboardList, HardHat, Paintbrush, ThumbsUp } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 interface BeforeAfterItem {
   before: string
   after: string
   label: string
+}
+
+interface WorkDetail {
+  icon: React.ReactNode
+  text: string
 }
 
 const projects: BeforeAfterItem[] = [
@@ -15,8 +22,17 @@ const projects: BeforeAfterItem[] = [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_8241-Zn1FhDdfxFkqWWQCzWSJNx7nMmraLH.jpeg",
     after:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/6EE67D3D-2774-4779-B13B-C190DA103519-xU05TUDIG8uOZsGqby8wu7MQKQF6Al.png",
-    label: "Kompleksowy remont lazienki",
+    label: "Kompleksowy remont łazienki",
   },
+]
+
+const workDetails: WorkDetail[] = [
+  { icon: <Flame className="w-4 h-4" />, text: "Demontaż starego C.O. i montaż ogrzewania podłogowego" },
+  { icon: <Droplets className="w-4 h-4" />, text: "Wymiana instalacji wodnej i kanalizacyjnej" },
+  { icon: <ShieldCheck className="w-4 h-4" />, text: "Hydroizolacja i przygotowanie podłoża" },
+  { icon: <Layers className="w-4 h-4" />, text: "Płytki gresowe wielkoformatowe na podłodze i ścianach" },
+  { icon: <Bath className="w-4 h-4" />, text: "Kabina walk-in, armatura podtynkowa, WC podwieszane" },
+  { icon: <Wrench className="w-4 h-4" />, text: "Wykończenie w nowoczesnym stylu z akcentami kamiennymi" },
 ]
 
 function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
@@ -83,7 +99,7 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
   }, [isDragging, updatePosition])
 
   return (
-    <div className="space-y-4">
+    <div>
       <div
         ref={containerRef}
         className="relative w-full aspect-[3/4] sm:aspect-[4/5] md:aspect-[3/4] rounded-xl overflow-hidden cursor-col-resize select-none border border-border"
@@ -157,16 +173,12 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
         {!isDragging && sliderPosition === 50 && (
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 animate-pulse">
             <span className="px-3 py-1.5 rounded-lg bg-background/70 backdrop-blur-sm text-foreground text-xs font-medium border border-border/50">
-              Przeciagnij suwak
+              Przeciągnij suwak
             </span>
           </div>
         )}
       </div>
 
-      {/* Project label */}
-      <p className="text-center text-sm font-medium text-muted-foreground">
-        {label}
-      </p>
     </div>
   )
 }
@@ -180,18 +192,48 @@ export function BathroomBeforeAfter() {
           Zobacz efekty naszej pracy
         </h3>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          Przeciagnij suwak, zeby zobaczyc jak wyglada lazienka przed i po naszym remoncie.
-          Kazdy projekt realizujemy z dbalocia o kazdy szczegol.
+          Przeciągnij suwak, żeby zobaczyć jak wygląda łazienka przed i po naszym remoncie.
+          Każdy projekt realizujemy z dbałością o każdy szczegół.
         </p>
       </div>
 
       {/* Main layout: slider + services info */}
-      <div className="grid lg:grid-cols-2 gap-8 items-start">
-        {/* Before/After Slider */}
-        <div className="max-w-lg mx-auto lg:max-w-none w-full">
+      <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+        {/* Before/After Slider + Work Details */}
+        <div className="max-w-lg mx-auto lg:max-w-none w-full flex flex-col gap-4">
           {projects.map((project) => (
             <BeforeAfterSlider key={project.label} {...project} />
           ))}
+
+          {/* Work details card */}
+          <div className="rounded-xl border border-border bg-card/50 overflow-hidden">
+            <div className="px-4 py-3 border-b border-border bg-primary/5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Wrench className="w-3.5 h-3.5 text-primary" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-foreground text-sm">Kompleksowy remont łazienki</h4>
+                  <p className="text-xs text-muted-foreground">Zakres wykonanych prac</p>
+                </div>
+              </div>
+            </div>
+            <div className="px-4 py-3">
+              <ul className="space-y-2">
+                {workDetails.map((detail, i) => (
+                  <li key={i} className="flex items-center gap-2.5">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-md bg-primary/10 text-primary shrink-0">
+                      {detail.icon}
+                    </span>
+                    <span className="text-sm text-foreground/90">{detail.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Spacer to push bottom alignment */}
+          <div className="flex-1" />
         </div>
 
         {/* Services info panel */}
@@ -219,18 +261,18 @@ export function BathroomBeforeAfter() {
                 </svg>
               </div>
               <h4 className="text-lg font-semibold text-foreground">
-                Ukladanie plytek ceramicznych i gresowych
+                Układanie płytek ceramicznych i gresowych
               </h4>
             </div>
             <p className="text-muted-foreground text-sm mb-4">
-              Oprócz remontów bez skuwania, profesjonalnie ukladamy plytki ceramiczne i gresowe na scianach oraz podlogach. Precyzyjny montaz, rowne fugi i trwale wykonanie - zarowno w lazienkach, kuchniach, jak i na tarasach.
+              Oprócz remontów bez skuwania, profesjonalnie układamy płytki ceramiczne i gresowe na ścianach oraz podłogach. Precyzyjny montaż, równe fugi i trwałe wykonanie - zarówno w łazienkach, kuchniach, jak i na tarasach.
             </p>
             <ul className="space-y-2">
               {[
-                "Plytki ceramiczne scienne i podlogowe",
+                "Płytki ceramiczne ścienne i podłogowe",
                 "Gres techniczny i dekoracyjny",
-                "Mozaika i plytki wielkoformatowe",
-                "Przygotowanie podloza i hydroizolacja",
+                "Mozaika i płytki wielkoformatowe",
+                "Przygotowanie podłoża i hydroizolacja",
                 "Fugowanie i impregnacja",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2 text-sm text-foreground">
@@ -275,12 +317,99 @@ export function BathroomBeforeAfter() {
                 </svg>
               </div>
               <h4 className="text-lg font-semibold text-foreground">
-                Remont bez skuwania plytek
+                Remont bez skuwania płytek
               </h4>
             </div>
             <p className="text-muted-foreground text-sm">
-              Montaz nowoczesnych okladzin bezposrednio na istniejace plytki. Bez kurzu, halasu i dlugiego remontu. Idealne rozwiazanie, gdy chcesz szybko odmienic lazienke bez generowania gruzu.
+              Montaż nowoczesnych okładzin bezpośrednio na istniejące płytki. Bez kurzu, hałasu i długiego remontu. Idealne rozwiązanie, gdy chcesz szybko odmienić łazienkę bez generowania gruzu.
             </p>
+          </div>
+
+          {/* How renovation works - step by step */}
+          <div className="p-6 rounded-xl bg-card border border-border">
+            <h4 className="text-lg font-semibold text-foreground mb-1">
+              Jak przebiega remont łazienki?
+            </h4>
+            <p className="text-sm text-muted-foreground mb-5">
+              Każdy projekt realizujemy w 4 prostych krokach
+            </p>
+            <div className="space-y-5">
+              {[
+                {
+                  step: "01",
+                  icon: ClipboardList,
+                  title: "Wycena i planowanie",
+                  desc: "Przyjeżdżamy na miejsce, omawiamy wizję, mierzymy pomieszczenie i przygotowujemy szczegółowy kosztorys. Bezpłatnie i bez zobowiązań.",
+                },
+                {
+                  step: "02",
+                  icon: HardHat,
+                  title: "Prace przygotowawcze",
+                  desc: "Demontaż starej armatury, przygotowanie instalacji wodno-kanalizacyjnej, wyrównanie ścian i podłóg, hydroizolacja stref mokrych.",
+                },
+                {
+                  step: "03",
+                  icon: Paintbrush,
+                  title: "Montaż i wykończenie",
+                  desc: "Układanie płytek lub okładzin, montaż kabiny prysznicowej, armatury, oświetlenia i akcesoriów. Fugowanie i silikonowanie.",
+                },
+                {
+                  step: "04",
+                  icon: ThumbsUp,
+                  title: "Odbiór i gwarancja",
+                  desc: "Wspólny odbiór prac, sprzątanie po remoncie i przekazanie gotowej łazienki. Udzielamy gwarancji na wykonane prace.",
+                },
+              ].map((item) => (
+                <div key={item.step} className="flex gap-4">
+                  <div className="flex flex-col items-center">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                      <item.icon className="w-5 h-5 text-primary" />
+                    </div>
+                    {item.step !== "04" && (
+                      <div className="w-px flex-1 bg-border mt-2" />
+                    )}
+                  </div>
+                  <div className="pb-2">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xs font-bold text-primary">{item.step}</span>
+                      <h5 className="font-semibold text-foreground text-sm">{item.title}</h5>
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* CTA consultation card */}
+          <div className="mt-auto p-6 rounded-xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border border-primary/20 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="relative">
+              <h4 className="text-lg font-semibold text-foreground mb-2">
+                Planujesz remont łazienki?
+              </h4>
+              <p className="text-sm text-muted-foreground mb-5">
+                Umów się na bezpłatną wycenę. Przyjedziemy, ocenimy zakres prac i przedstawimy dokładny kosztorys - bez zobowiązań.
+              </p>
+              <div className="space-y-3">
+                <Button asChild size="lg" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+                  <a href="tel:+48453633382">
+                    <Phone className="w-4 h-4 mr-2" />
+                    Zadzwoń: 453 633 382
+                  </a>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="w-full bg-transparent border-primary/30 hover:bg-primary/10 text-foreground">
+                  <Link href="#kontakt">
+                    <MessageSquare className="w-4 h-4 mr-2" />
+                    Napisz do nas
+                  </Link>
+                </Button>
+              </div>
+              <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+                <ArrowRight className="w-3 h-3 text-primary" />
+                <span>Odpowiadamy w ciągu 1 godziny</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -290,13 +419,13 @@ export function BathroomBeforeAfter() {
         <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
           <div className="text-2xl md:text-3xl font-bold text-primary">50+</div>
           <div className="text-xs md:text-sm text-muted-foreground mt-1">
-            Zrealizowanych projektow
+            Zrealizowanych projektów
           </div>
         </div>
         <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
           <div className="text-2xl md:text-3xl font-bold text-primary">100%</div>
           <div className="text-xs md:text-sm text-muted-foreground mt-1">
-            Zadowolonych klientow
+            Zadowolonych klientów
           </div>
         </div>
         <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
@@ -308,7 +437,7 @@ export function BathroomBeforeAfter() {
         <div className="text-center p-4 rounded-xl bg-primary/5 border border-primary/20">
           <div className="text-2xl md:text-3xl font-bold text-primary">m2</div>
           <div className="text-xs md:text-sm text-muted-foreground mt-1">
-            Zalezy od powierzchni
+            Zależy od powierzchni
           </div>
         </div>
       </div>

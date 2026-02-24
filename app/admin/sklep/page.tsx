@@ -302,7 +302,7 @@ export default function AdminShopPage() {
   }
 
   const deleteProduct = async (id: string) => {
-    if (!confirm("Czy na pewno chcesz usunac ten produkt?")) return
+    if (!confirm("Czy na pewno chcesz usunąć ten produkt?")) return
     await supabase.from("shop_products").delete().eq("id", id)
     await fetchData()
   }
@@ -351,7 +351,7 @@ export default function AdminShopPage() {
   }
 
   const deleteCategory = async (id: string) => {
-    if (!confirm("Czy na pewno chcesz usunac te kategorie?")) return
+    if (!confirm("Czy na pewno chcesz usunąć tę kategorię?")) return
     await supabase.from("shop_categories").delete().eq("id", id)
     await fetchData()
   }
@@ -372,7 +372,7 @@ export default function AdminShopPage() {
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Powrot do strony glownej
+            Powrót do strony głównej
           </Link>
         </div>
         <div className="flex-1 flex items-center justify-center">
@@ -443,7 +443,7 @@ export default function AdminShopPage() {
               </TabsTrigger>
               <TabsTrigger value="orders" className="gap-2">
                 <ShoppingCart className="w-4 h-4" />
-                Zamowienia ({orders.length})
+                Zamówienia ({orders.length})
               </TabsTrigger>
             </TabsList>
 
@@ -670,7 +670,7 @@ export default function AdminShopPage() {
                             checked={productForm.is_available}
                             onCheckedChange={(v) => setProductForm({ ...productForm, is_available: v })}
                           />
-                          <Label className="text-sm text-foreground">Dostepny</Label>
+                          <Label className="text-sm text-foreground">Dostępny</Label>
                         </div>
                         <div className="flex items-center gap-2">
                           <Switch
@@ -719,7 +719,7 @@ export default function AdminShopPage() {
                       </div>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground">
                         {p.model && <span>Model: {p.model}</span>}
-                        <span>{p.price.toFixed(2)} zl</span>
+                        <span>{p.price.toFixed(2)} zł</span>
                         {p.images && p.images.length > 0 && (
                           <span className="flex items-center gap-1">
                             <ImageIcon className="w-3 h-3" />
@@ -884,12 +884,12 @@ export default function AdminShopPage() {
                           {order.items?.map((item, idx) => (
                             <div key={idx} className="flex items-center justify-between text-xs py-1">
                               <span className="text-foreground">{item.name} x{item.quantity}</span>
-                              <span className="text-foreground">{(item.price * item.quantity).toFixed(2)} zl</span>
+                              <span className="text-foreground">{(item.price * item.quantity).toFixed(2)} zł</span>
                             </div>
                           ))}
                           <div className="flex items-center justify-between text-sm font-bold text-foreground pt-2 border-t border-border mt-2">
                             <span>Razem:</span>
-                            <span>{order.total.toFixed(2)} zl</span>
+                            <span>{order.total.toFixed(2)} zł</span>
                           </div>
                         </div>
                       </CardContent>

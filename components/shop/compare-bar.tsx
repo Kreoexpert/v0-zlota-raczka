@@ -17,7 +17,7 @@ export function CompareBar() {
           <div className="flex items-center gap-3 overflow-x-auto">
             <GitCompareArrows className="w-5 h-5 text-primary shrink-0" />
             <span className="text-sm text-muted-foreground shrink-0">
-              Porownaj ({items.length}/4):
+              Porównaj ({items.length}/4):
             </span>
             {items.map((product) => (
               <div
@@ -43,12 +43,12 @@ export function CompareBar() {
               onClick={clearAll}
               className="bg-transparent text-xs"
             >
-              Wyczysc
+              Wyczyść
             </Button>
             {items.length >= 2 && (
               <Link href="/sklep/porownaj">
                 <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs">
-                  Porownaj teraz
+                  Porównaj teraz
                 </Button>
               </Link>
             )}

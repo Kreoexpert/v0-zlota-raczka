@@ -17,17 +17,17 @@ export function CompareContent() {
       <div className="flex flex-col items-center justify-center py-20 gap-6">
         <GitCompareArrows className="w-20 h-20 text-muted-foreground/20" />
         <h2 className="text-xl font-semibold text-foreground">
-          Wybierz co najmniej 2 produkty do porownania
+          Wybierz co najmniej 2 produkty do porównania
         </h2>
         <p className="text-muted-foreground text-center max-w-md">
           {items.length === 0
-            ? "Dodaj produkty do porownania klikajac ikone porownania na karcie produktu."
-            : "Dodaj jeszcze jeden produkt, aby moc je porownac."}
+            ? "Dodaj produkty do porównania klikając ikonę porównania na karcie produktu."
+            : "Dodaj jeszcze jeden produkt, aby móc je porównać."}
         </p>
         <Link href="/sklep">
           <Button className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90">
             <ArrowLeft className="w-4 h-4" />
-            Przejdz do sklepu
+            Przejdź do sklepu
           </Button>
         </Link>
       </div>
@@ -52,7 +52,7 @@ export function CompareContent() {
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Powrot do sklepu
+          Powrót do sklepu
         </Link>
         <Button
           variant="outline"
@@ -60,7 +60,7 @@ export function CompareContent() {
           onClick={clearAll}
           className="bg-transparent text-xs"
         >
-          Wyczysc porownanie
+          Wyczyść porównanie
         </Button>
       </div>
 
@@ -78,7 +78,7 @@ export function CompareContent() {
                     <button
                       onClick={() => removeItem(product.id)}
                       className="absolute -top-1 -right-1 p-1 text-muted-foreground hover:text-foreground transition-colors"
-                      aria-label="Usun z porownania"
+                      aria-label="Usuń z porównania"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -111,11 +111,11 @@ export function CompareContent() {
                   <td key={product.id} className="p-4 border border-border text-center">
                     <div className="flex flex-col items-center gap-1">
                       <span className="text-lg font-bold text-foreground">
-                        {product.price.toFixed(2)} zl
+                        {product.price.toFixed(2)} zł
                       </span>
                       {hasDiscount && (
                         <span className="text-xs text-muted-foreground line-through">
-                          {product.original_price!.toFixed(2)} zl
+                          {product.original_price!.toFixed(2)} zł
                         </span>
                       )}
                     </div>
@@ -127,7 +127,7 @@ export function CompareContent() {
             {/* Availability row */}
             <tr>
               <td className="p-4 bg-card/50 border border-border text-sm text-muted-foreground font-medium sticky left-0 z-10 bg-card">
-                Dostepnosc
+                Dostępność
               </td>
               {items.map((product) => (
                 <td key={product.id} className="p-4 border border-border text-center">
@@ -139,7 +139,7 @@ export function CompareContent() {
                         : ""
                     }
                   >
-                    {product.is_available ? "Dostepny" : "Niedostepny"}
+                    {product.is_available ? "Dostępny" : "Niedostępny"}
                   </Badge>
                 </td>
               ))}
