@@ -21,10 +21,10 @@ import {
 const serviceTypes = [
   'Hydraulika',
   'Elektryka',
-  'Montaz',
+  'Montaż',
   'Naprawa',
-  'Remont lazienki',
-  'Ogrzewanie podlogowe',
+  'Remont łazienki',
+  'Ogrzewanie podłogowe',
   'Inne',
 ]
 
@@ -48,7 +48,7 @@ export function ReviewForm() {
     setError(null)
 
     if (rating === 0) {
-      setError('Wybierz ocene')
+      setError('Wybierz ocenę')
       setIsSubmitting(false)
       return
     }
@@ -67,7 +67,7 @@ export function ReviewForm() {
 
     if (submitError) {
       console.log('[v0] Review submit error:', submitError)
-      setError('Wystapil blad podczas wysylania opinii. Sprobuj ponownie.')
+      setError('Wystąpił błąd podczas wysyłania opinii. Spróbuj ponownie.')
       setIsSubmitting(false)
       return
     }
@@ -91,12 +91,12 @@ export function ReviewForm() {
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <CheckCircle className="w-8 h-8 text-green-600" />
           </div>
-          <h3 className="text-xl font-bold mb-2">Dziekujemy za opinie!</h3>
+          <h3 className="text-xl font-bold mb-2">Dziękujemy za opinię!</h3>
           <p className="text-muted-foreground mb-6">
-            Twoja opinia zostala wyslana i pojawi sie po zatwierdzeniu przez administratora.
+            Twoja opinia została wysłana i pojawi się po zatwierdzeniu przez administratora.
           </p>
           <Button variant="outline" onClick={() => setIsSuccess(false)}>
-            Dodaj kolejna opinie
+            Dodaj kolejną opinię
           </Button>
         </CardContent>
       </Card>
@@ -132,11 +132,11 @@ export function ReviewForm() {
               <span className="ml-2 text-sm text-muted-foreground">
                 {rating > 0 && (
                   <>
-                    {rating === 5 && 'Swietnie!'}
+                    {rating === 5 && 'Świetnie!'}
                     {rating === 4 && 'Bardzo dobrze'}
                     {rating === 3 && 'Dobrze'}
-                    {rating === 2 && 'Moglo byc lepiej'}
-                    {rating === 1 && 'Slabo'}
+                    {rating === 2 && 'Mogło być lepiej'}
+                    {rating === 1 && 'Słabo'}
                   </>
                 )}
               </span>
