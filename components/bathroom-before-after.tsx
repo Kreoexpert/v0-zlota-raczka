@@ -1,13 +1,17 @@
 "use client"
 
 import { useState, useRef, useCallback, useEffect } from "react"
-import { ArrowLeftRight } from "lucide-react"
+import { ArrowLeftRight, Flame, Droplets, ShieldCheck, Layers, Bath, Wrench } from "lucide-react"
 
 interface BeforeAfterItem {
   before: string
   after: string
   label: string
-  description: string
+}
+
+interface WorkDetail {
+  icon: React.ReactNode
+  text: string
 }
 
 const projects: BeforeAfterItem[] = [
@@ -17,11 +21,19 @@ const projects: BeforeAfterItem[] = [
     after:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/6EE67D3D-2774-4779-B13B-C190DA103519-xU05TUDIG8uOZsGqby8wu7MQKQF6Al.png",
     label: "Kompleksowy remont łazienki",
-    description: "Dokonano całkowitej modernizacji łazienki. Usunięto stare grzejniki centralnego ogrzewania i zamontowano nowoczesne ogrzewanie podłogowe. Wymieniono instalację wodną i kanalizacyjną, położono hydroizolację oraz nowe płytki gresowe wielkoformatowe na podłodze i ścianach. Zamontowano podtynkową armaturę prysznicową, kabinę walk-in ze szkła hartowanego oraz podwieszaną miskę WC. Całość wykończono w nowoczesnym stylu z ciemnymi akcentami kamiennymi.",
   },
 ]
 
-function BeforeAfterSlider({ before, after, label, description }: BeforeAfterItem) {
+const workDetails: WorkDetail[] = [
+  { icon: <Flame className="w-4 h-4" />, text: "Demontaż starego C.O. i montaż ogrzewania podłogowego" },
+  { icon: <Droplets className="w-4 h-4" />, text: "Wymiana instalacji wodnej i kanalizacyjnej" },
+  { icon: <ShieldCheck className="w-4 h-4" />, text: "Hydroizolacja i przygotowanie podłoża" },
+  { icon: <Layers className="w-4 h-4" />, text: "Płytki gresowe wielkoformatowe na podłodze i ścianach" },
+  { icon: <Bath className="w-4 h-4" />, text: "Kabina walk-in, armatura podtynkowa, WC podwieszane" },
+  { icon: <Wrench className="w-4 h-4" />, text: "Wykończenie w nowoczesnym stylu z akcentami kamiennymi" },
+]
+
+function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
   const [sliderPosition, setSliderPosition] = useState(50)
   const [isDragging, setIsDragging] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -165,14 +177,24 @@ function BeforeAfterSlider({ before, after, label, description }: BeforeAfterIte
         )}
       </div>
 
-      {/* Project label and description */}
-      <div className="text-center space-y-2">
-        <p className="text-sm font-semibold text-foreground">
-          {label}
-        </p>
-        <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mx-auto">
-          {description}
-        </p>
+      {/* Project card with work details */}
+      <div className="rounded-xl border border-border bg-card/50 backdrop-blur-sm overflow-hidden">
+        <div className="px-5 py-4 border-b border-border bg-primary/5">
+          <h4 className="font-semibold text-foreground text-base">{label}</h4>
+          <p className="text-xs text-muted-foreground mt-0.5">Zakres wykonanych prac</p>
+        </div>
+        <div className="p-5">
+          <ul className="space-y-3">
+            {workDetails.map((detail, i) => (
+              <li key={i} className="flex items-start gap-3">
+                <span className="mt-0.5 flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary shrink-0">
+                  {detail.icon}
+                </span>
+                <span className="text-sm text-foreground/90 leading-snug">{detail.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   )
