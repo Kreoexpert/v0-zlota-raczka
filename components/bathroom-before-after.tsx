@@ -225,9 +225,9 @@ export function BathroomBeforeAfter() {
       </div>
 
       {/* Main layout: slider + services info */}
-      <div className="grid lg:grid-cols-2 gap-8 items-start">
+      <div className="grid lg:grid-cols-2 gap-8 items-stretch">
         {/* Before/After Slider */}
-        <div className="max-w-lg mx-auto lg:max-w-none w-full">
+        <div className="max-w-lg mx-auto lg:max-w-none w-full flex flex-col gap-4">
           {projects.map((project) => (
             <BeforeAfterSlider key={project.label} {...project} />
           ))}
@@ -379,7 +379,7 @@ export function BathroomBeforeAfter() {
           </div>
 
           {/* CTA consultation card */}
-          <div className="p-6 rounded-xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border border-primary/20 relative overflow-hidden">
+          <div className="mt-auto p-6 rounded-xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border border-primary/20 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
             <div className="relative">
               <h4 className="text-lg font-semibold text-foreground mb-2">
