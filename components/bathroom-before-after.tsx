@@ -163,10 +163,15 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
         )}
       </div>
 
-      {/* Project label */}
-      <p className="text-center text-sm font-medium text-muted-foreground">
-        {label}
-      </p>
+      {/* Project label + description */}
+      <div className="text-center space-y-1">
+        <p className="text-sm font-semibold text-foreground">
+          {label}
+        </p>
+        <p className="text-xs text-muted-foreground max-w-md mx-auto">
+          Likwidacja grzejnika c.o., montaż ogrzewania podłogowego elektrycznego, wymiana WC i kompletna modernizacja łazienki.
+        </p>
+      </div>
     </div>
   )
 }
