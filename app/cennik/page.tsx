@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Check, Phone, Clock, Truck, Info, Zap, Droplets, Wrench, Hammer, PaintBucket, ArrowRight, Layers, Thermometer, Bath, DoorOpen, Sofa, Calculator } from "lucide-react"
 import Link from "next/link"
+import { PhoneLink } from "@/components/phone-link"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -458,12 +459,12 @@ export default function CennikPage() {
                   Zamów fachowca
                 </Button>
               </Link>
-              <a href="tel:+48453633382">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent">
-                  <Phone className="mr-2 h-4 w-4" />
-                  +48 453 633 382
-                </Button>
-              </a>
+ <PhoneLink href="tel:+48453633382">
+  <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent">
+  <Phone className="mr-2 h-4 w-4" />
+  +48 453 633 382
+  </Button>
+  </PhoneLink>
             </div>
           </div>
         </div>

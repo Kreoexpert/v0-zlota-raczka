@@ -336,6 +336,24 @@ export default function RootLayout({
             gtag('config', 'AW-10953195902');
           `}
         </Script>
+        <Script id="gtag-conversion-click-to-call" strategy="afterInteractive">
+          {`
+            function gtag_report_conversion(url) {
+              var callback = function () {
+                if (typeof(url) != 'undefined') {
+                  window.location = url;
+                }
+              };
+              gtag('event', 'conversion', {
+                'send_to': 'AW-10953195902/hRTwCNGu5v4bEP6C8uYo',
+                'value': 1.0,
+                'currency': 'PLN',
+                'event_callback': callback
+              });
+              return false;
+            }
+          `}
+        </Script>
       </body>
     </html>
   )

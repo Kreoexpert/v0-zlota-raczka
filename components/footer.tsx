@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import Image from "next/image"
 import { Phone, MapPin, Mail } from "lucide-react"
@@ -119,6 +121,7 @@ export function Footer() {
                     className="hover:text-foreground transition-colors"
                     itemProp="telephone"
                     aria-label="Zadzwoń pod numer główny +48 453 633 382"
+                    onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
                   >
                     +48 453 633 382
                   </a>
@@ -129,6 +132,7 @@ export function Footer() {
                     href="tel:+48222270766"
                     className="hover:text-foreground transition-colors"
                     aria-label="Zadzwoń pod numer stacjonarny 22 227 07 66"
+                    onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
                   >
                     22 227 07 66
                   </a>

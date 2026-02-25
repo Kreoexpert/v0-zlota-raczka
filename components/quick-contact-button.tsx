@@ -44,6 +44,7 @@ export function QuickContactButton() {
             <a
               href="tel:+48453633382"
               className="flex items-center gap-2 md:gap-3 p-2 md:p-3 bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors group"
+              onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
             >
               <div className="p-1.5 md:p-2 bg-primary rounded-full">
                 <Phone className="h-3 w-3 md:h-4 md:w-4 text-primary-foreground" />
@@ -60,6 +61,7 @@ export function QuickContactButton() {
             <a
               href="tel:+48222270766"
               className="flex items-center gap-2 md:gap-3 p-2 md:p-3 bg-muted/50 hover:bg-muted rounded-lg transition-colors group"
+              onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
             >
               <div className="p-1.5 md:p-2 bg-muted-foreground/20 rounded-full">
                 <Phone className="h-3 w-3 md:h-4 md:w-4 text-muted-foreground" />

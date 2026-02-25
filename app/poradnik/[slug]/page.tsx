@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ShareButton } from '@/components/share-button'
+import { PhoneLink } from '@/components/phone-link'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -243,12 +244,12 @@ export default async function BlogPostPage({ params }: PageProps) {
             <p className="text-primary-foreground/80 mb-6">
               Zadzwon do nas - chetnie pomozemy!
             </p>
-            <Link
+            <PhoneLink
               href="tel:+48453633382"
               className="inline-flex items-center justify-center px-6 py-3 bg-background text-foreground rounded-lg font-medium hover:bg-background/90 transition-colors"
             >
               +48 453 633 382
-            </Link>
+            </PhoneLink>
           </div>
         </section>
       </main>
