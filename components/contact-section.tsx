@@ -135,6 +135,7 @@ export function ContactSection({ title, subtitle, description }: ContactSectionP
                 className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors group"
                 aria-label="Zadzwoń pod numer główny +48 453 633 382"
                 itemProp="telephone"
+                onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
               >
                 <div className="w-14 h-14 rounded-lg bg-primary flex items-center justify-center" aria-hidden="true">
                   <Phone className="w-7 h-7 text-primary-foreground" />
@@ -150,6 +151,7 @@ export function ContactSection({ title, subtitle, description }: ContactSectionP
                 href="tel:+48222270766"
                 className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors group"
                 aria-label="Zadzwoń pod numer stacjonarny 22 227 07 66"
+                onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
               >
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
                   <Phone className="w-7 h-7 text-primary" />

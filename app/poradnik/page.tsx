@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { CategoryFilter } from '@/components/category-filter'
+import { PhoneLink } from '@/components/phone-link'
 
 export const metadata = {
   title: 'Poradnik | Złota Rączka Warszawa - Porady i wskazówki',
@@ -164,12 +165,12 @@ export default async function PoradnikPage({ searchParams }: PageProps) {
               zadzwon do nas! Chetnie pomozemy.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
+              <PhoneLink
                 href="tel:+48453633382"
                 className="inline-flex items-center justify-center px-6 py-3 bg-background text-foreground rounded-lg font-medium hover:bg-background/90 transition-colors"
               >
                 Zadzwon teraz
-              </Link>
+              </PhoneLink>
               <Link
                 href="/#kontakt"
                 className="inline-flex items-center justify-center px-6 py-3 border border-primary-foreground/30 rounded-lg font-medium hover:bg-primary-foreground/10 transition-colors"

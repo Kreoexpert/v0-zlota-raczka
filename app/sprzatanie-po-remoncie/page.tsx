@@ -22,6 +22,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { PhoneLink } from "@/components/phone-link"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -228,12 +229,12 @@ export default function SprzataniePoRemonciePage() {
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
-                <a href="tel:+48453633382">
+                <PhoneLink href="tel:+48453633382">
                   <Button size="lg" variant="outline" className="bg-transparent">
                     <Phone className="mr-2 h-4 w-4" />
                     +48 453 633 382
                   </Button>
-                </a>
+                </PhoneLink>
               </div>
             </div>
           </div>
@@ -411,12 +412,12 @@ export default function SprzataniePoRemonciePage() {
                     wyborze pakietu udzielamy rabatu 10% na obie usługi.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4">
-                    <a href="tel:+48453633382">
+                    <PhoneLink href="tel:+48453633382">
                       <Button size="lg">
                         <Phone className="mr-2 h-4 w-4" />
                         Zapytaj o pakiet
                       </Button>
-                    </a>
+                    </PhoneLink>
                     <Link href="/#kontakt">
                       <Button size="lg" variant="outline" className="bg-transparent">
                         Wyślij zapytanie
@@ -494,12 +495,12 @@ export default function SprzataniePoRemonciePage() {
                 Skontaktuj się z nami - przygotujemy indywidualną wycenę na podstawie metrażu i zakresu prac.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="tel:+48453633382">
+                <PhoneLink href="tel:+48453633382">
                   <Button size="lg">
                     <Phone className="mr-2 h-4 w-4" />
                     +48 453 633 382
                   </Button>
-                </a>
+                </PhoneLink>
                 <Link href="/#kontakt">
                   <Button size="lg" variant="outline" className="bg-transparent">
                     Wyślij zapytanie

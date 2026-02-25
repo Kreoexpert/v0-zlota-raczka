@@ -1,3 +1,5 @@
+"use client"
+
 import { Phone, Calendar } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
@@ -65,7 +67,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:+48453633382" aria-label="Zadzwoń teraz pod numer +48 453 633 382">
+            <a href="tel:+48453633382" aria-label="Zadzwoń teraz pod numer +48 453 633 382" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
               <Button
                 size="lg"
                 className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 gap-2 text-base px-8"
