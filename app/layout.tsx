@@ -322,6 +322,11 @@ export default function RootLayout({
           src="https://www.googletagmanager.com/gtag/js?id=G-BE37XSTHDL"
           strategy="afterInteractive"
         />
+        {/* Google Ads (gtag.js) */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-10953195902"
+          strategy="afterInteractive"
+        />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
