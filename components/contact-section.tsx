@@ -83,6 +83,12 @@ export function ContactSection({ title, subtitle, description }: ContactSectionP
       const supabaseResult = await submitContactForm(formData)
 
       if (web3formsResult.success) {
+        // Google Ads conversion tracking
+        if (typeof window !== "undefined" && typeof window.gtag === "function") {
+          window.gtag("event", "conversion", {
+            send_to: "AW-10953195902/2fD4COvx5_wbEP6C8uYo",
+          })
+        }
         setSubmitStatus({
           type: "success",
           message: "Dziękujemy za wiadomość! Odezwiemy się wkrótce.",
