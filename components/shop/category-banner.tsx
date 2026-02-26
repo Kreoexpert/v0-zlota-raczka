@@ -103,6 +103,28 @@ const categoryBanners: Record<string, CategoryBannerData> = {
       },
     ],
   },
+  "pilarki-i-ukosnice": {
+    title: "Pilarki i ukośnice Erbauer EXT 18V",
+    description:
+      "Pilarki tarczowe i ukośnice Erbauer EXT 18V zapewniają precyzyjne cięcie drewna, płyt i profili. Pilarki tarczowe z regulowaną głębokością cięcia i prowadnicą laserową sprawdzą się na budowie i w warsztacie. Ukośnice z funkcją przechyłu i obrotem stołu umożliwiają dokładne cięcia pod dowolnym kątem. Bezszczotkowy silnik gwarantuje moc i trwałość.",
+    images: [
+      {
+        src: "/images/cat-pilarki-akcja.png",
+        alt: "Pilarka tarczowa Erbauer przy cięciu płyty z odciągiem pyłu",
+        label: "Pilarka tarczowa",
+      },
+      {
+        src: "/images/cat-pilarki-tarczowa.png",
+        alt: "Pilarka tarczowa Erbauer EXT 18V tnąca drewnianą belkę",
+        label: "Pilarka akumulatorowa",
+      },
+      {
+        src: "/images/cat-pilarki-ukosnica.png",
+        alt: "Ukośnica Erbauer na stojaku na placu budowy",
+        label: "Ukośnica",
+      },
+    ],
+  },
 }
 
 interface CategoryBannerProps {
