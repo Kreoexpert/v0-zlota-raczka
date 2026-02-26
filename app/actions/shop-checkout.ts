@@ -173,7 +173,7 @@ export async function createCheckoutSession(
     return_url: `${baseUrl}/sklep/zamowienie/powrot?session_id={CHECKOUT_SESSION_ID}`,
     line_items: lineItems,
     mode: "payment",
-    payment_method_types: ["card", "blik", "p24"],
+    automatic_payment_methods: { enabled: true },
     metadata: {
       order_id: order.id,
       order_number: orderNumber,
