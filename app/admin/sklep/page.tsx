@@ -300,9 +300,14 @@ export default function AdminShopPage() {
     }
 
     if (editingProduct?.id) {
-      await supabase.from("shop_products").update(payload).eq("id", editingProduct.id)
+      const { error } = await supabase.from("shop_products").update(payload).eq("id", editingProduct.id)
+      console.log("[v0] Update product result - error:", error)
+      if (error) { alert(`Blad aktualizacji: ${error.message}`); setSavingProduct(false); return }
     } else {
-      await supabase.from("shop_products").insert(payload)
+      const { error } = await supabase.from("shop_products").insert(payload)
+      console.log("[v0] Insert product result - error:", error)
+      console.log("[v0] Insert payload:", JSON.stringify(payload, null, 2))
+      if (error) { alert(`Blad dodawania: ${error.message}`); setSavingProduct(false); return }
     }
 
     resetProductForm()
