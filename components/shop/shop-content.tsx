@@ -14,6 +14,7 @@ import { BatteryBanner } from "./battery-banner"
 import { DrillBanner } from "./drill-banner"
 import { WrenchBanner } from "./wrench-banner"
 import { GrinderBanner } from "./grinder-banner"
+import { SawBanner } from "./saw-banner"
 
 interface Category {
   id: string
@@ -117,6 +118,7 @@ export function ShopContent({ categories, products, initialCategory = null }: Sh
             {activeCategory === "wiertarki" && <DrillBanner />}
             {activeCategory === "zakretarki" && <WrenchBanner />}
             {activeCategory === "szlifierki" && <GrinderBanner />}
+            {activeCategory === "pilarki-i-ukosnice" && <SawBanner />}
 
             {/* Search & Sort Bar */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-border">
