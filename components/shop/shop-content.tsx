@@ -11,6 +11,7 @@ import { useCart } from "./cart-provider"
 import { useCompare } from "./compare-provider"
 import { Toaster, toast } from "sonner"
 import { BatteryBanner } from "./battery-banner"
+import { DrillBanner } from "./drill-banner"
 
 interface Category {
   id: string
@@ -111,6 +112,7 @@ export function ShopContent({ categories, products, initialCategory = null }: Sh
           <div className="flex-1 min-w-0">
             {/* Category Banner */}
             {activeCategory === "akumulatory-i-ladowarki" && <BatteryBanner />}
+            {activeCategory === "wiertarki" && <DrillBanner />}
 
             {/* Search & Sort Bar */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-border">
