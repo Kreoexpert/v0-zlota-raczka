@@ -150,22 +150,22 @@ const categoryBanners: Record<string, CategoryBannerData> = {
   "gwodziarki-i-narzedzia-wielofunkcyjne": {
     title: "Gwoździarki i narzędzia wielofunkcyjne Erbauer EXT 18V",
     description:
-      "Gwoździarki akumulatorowe Erbauer EXT 18V przyspieszają prace wykończeniowe i montażowe. Bezszczotkowy silnik zapewnia precyzyjne wbijanie gwoździ bez kompresora. W tej kategorii znajdziesz również narzędzia wielofunkcyjne z wymiennymi końcówkami oraz latarki robocze EXT - wszystko zasilane jedną platformą akumulatorową 18V.",
+      "Gwoździarki akumulatorowe Erbauer EXT 18V przyspieszają prace wykończeniowe i montażowe bez potrzeby kompresora. Bezszczotkowy silnik zapewnia precyzyjne wbijanie gwoździ i szpilek. Narzędzia wielofunkcyjne z wymiennymi końcówkami do cięcia, szlifowania i skrobania zastąpią kilka narzędzi naraz - wszystko zasilane jedną platformą akumulatorową EXT 18V.",
     images: [
-      {
-        src: "/images/cat-gwodziarki-multitool.png",
-        alt: "Narzędzie wielofunkcyjne Erbauer EXT Brushless 18V z końcówkami",
-        label: "Narzędzie wielofunkcyjne",
-      },
       {
         src: "/images/cat-gwodziarki-akcja.png",
         alt: "Gwoździarka Erbauer EXT Brushless 18V przy wbijaniu gwoździ w drewno",
         label: "Gwoździarka",
       },
       {
-        src: "/images/cat-gwodziarki-latarka.png",
-        alt: "Latarka robocza Erbauer EXT 18V przy montażu szafki",
-        label: "Latarka robocza",
+        src: "/images/cat-gwodziarki-multitool.png",
+        alt: "Narzędzie wielofunkcyjne Erbauer EXT Brushless 18V z końcówkami",
+        label: "Narzędzie wielofunkcyjne",
+      },
+      {
+        src: "/images/cat-gwodziarki-szpilkowa.png",
+        alt: "Gwoździarka szpilkowa Erbauer EXT Brushless 18V na drewnianych schodach",
+        label: "Gwoździarka szpilkowa",
       },
     ],
   },
