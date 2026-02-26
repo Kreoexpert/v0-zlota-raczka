@@ -2,7 +2,28 @@
 
 import { stripe } from "@/lib/stripe"
 import { createClient } from "@/lib/supabase/server"
-import { getShippingCost, getShippingOption } from "@/lib/shipping-options"
+// Inline shipping logic to avoid shared module issues with client components
+const SHIPPING_PRICES: Record<string, { price: number; courier: string; name: string; type: string }> = {
+  "orlen-punkt": { price: 11.97, courier: "Orlen Paczka", name: "Punkt-Punkt", type: "point" },
+  "dpd-pickup": { price: 13.10, courier: "DPD", name: "Pickup Punkt-Punkt", type: "point" },
+  "pocztex-kurier": { price: 16.47, courier: "Pocztex", name: "Kurier Drzwi-Drzwi", type: "door" },
+  "inpost-kurier": { price: 16.53, courier: "InPost", name: "Kurier", type: "door" },
+  "dhl-pop": { price: 16.74, courier: "DHL", name: "POP Do punktu", type: "point" },
+  "gls-drzwi": { price: 17.76, courier: "GLS", name: "Drzwi-Drzwi", type: "door" },
+  "dhl-parcel": { price: 21.86, courier: "DHL", name: "Parcel Kurier", type: "door" },
+  "fedex-kurier": { price: 22.68, courier: "FedEx", name: "Kurier", type: "door" },
+  "ups-standard": { price: 32.75, courier: "UPS", name: "Standard Kurier", type: "door" },
+}
+const FREE_SHIPPING_THRESHOLD_SERVER = 500
+
+function getShippingOption(id: string) {
+  return SHIPPING_PRICES[id] || null
+}
+
+function getShippingCost(optionId: string, subtotal: number): number {
+  if (subtotal >= FREE_SHIPPING_THRESHOLD_SERVER) return 0
+  return SHIPPING_PRICES[optionId]?.price ?? 0
+}
 
 interface CheckoutItem {
   productId: string
