@@ -10,7 +10,7 @@ export function WrenchBanner() {
         <p className="text-sm md:text-base text-white/80 mt-3 max-w-2xl leading-relaxed">
           Zakretarki udarowe Erbauer EXT z bezszczotkowym silnikiem dostarczaja ekstremalny moment obrotowy
           tam, gdzie zwykle narzedzia nie daja rady. Konstrukcje stalowe, montaz scaffoldingu czy serwis
-          samochodowy -- jedna bateria 18 V i pelna kontrola nad kazda sruba.
+          samochodowy. Jedna bateria 18 V i pelna kontrola nad kazda sruba.
         </p>
       </div>
       <div className="grid grid-cols-3 gap-3 md:gap-5 p-4 md:p-6">

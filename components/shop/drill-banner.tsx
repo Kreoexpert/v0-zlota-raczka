@@ -9,7 +9,7 @@ export function DrillBanner() {
         </h2>
         <p className="text-sm md:text-base text-white/80 mt-3 max-w-2xl leading-relaxed">
           Bezszczotkowe silniki EXT zapewniaja wieksza moc, dluzszy czas pracy i zywotnosc narzedzia.
-          Od precyzyjnego wkrecania po kucie w betonie -- znajdz wiertarke dopasowana do kazdego zadania.
+          Od precyzyjnego wkrecania po kucie w betonie. Znajdz wiertarke dopasowana do kazdego zadania.
         </p>
       </div>
       <div className="grid grid-cols-3 gap-3 md:gap-5 p-4 md:p-6">
