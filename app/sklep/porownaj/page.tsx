@@ -4,8 +4,8 @@ import { Footer } from "@/components/footer"
 import { CompareContent } from "@/components/shop/compare-content"
 
 export const metadata: Metadata = {
-  title: "Porownaj produkty | Sklep Worcraft",
-  description: "Porownaj specyfikacje techniczne elektronarzedzi Worcraft obok siebie",
+  title: "Porownaj produkty | Sklep Erbauer",
+  description: "Porownaj specyfikacje techniczne elektronarzedzi Erbauer obok siebie",
 }
 
 export default function ComparePage() {
