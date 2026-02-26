@@ -58,6 +58,15 @@ interface Order {
   shipping_address: string | null
   shipping_city: string | null
   shipping_postal_code: string | null
+  notes: string | null
+  subtotal: number | null
+  shipping_cost: number | null
+  invoice_requested: boolean | null
+  invoice_company_name: string | null
+  invoice_nip: string | null
+  invoice_address: string | null
+  invoice_city: string | null
+  invoice_postal_code: string | null
   items: Array<{
     name: string
     model: string | null
@@ -840,8 +849,9 @@ export default function AdminShopPage() {
                 <div className="flex flex-col gap-4">
                   {orders.map((order) => (
                     <Card key={order.id} className="bg-card">
-                      <CardContent className="p-4">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                      <CardContent className="p-5">
+                        {/* Header: order number, date, status */}
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-border">
                           <div>
                             <span className="text-sm font-bold text-foreground">
                               {order.order_number || order.id.slice(0, 8)}
@@ -874,22 +884,84 @@ export default function AdminShopPage() {
                             </Badge>
                           </div>
                         </div>
-                        <div className="grid sm:grid-cols-2 gap-2 text-xs text-muted-foreground mb-3">
-                          <div>Klient: <span className="text-foreground">{order.customer_name}</span></div>
-                          <div>Email: <span className="text-foreground">{order.customer_email}</span></div>
-                          {order.customer_phone && <div>Tel: <span className="text-foreground">{order.customer_phone}</span></div>}
-                          {order.shipping_city && <div>Miasto: <span className="text-foreground">{order.shipping_city}</span></div>}
+
+                        {/* Customer info + shipping address */}
+                        <div className="grid md:grid-cols-2 gap-4 mb-4">
+                          <div className="flex flex-col gap-1.5">
+                            <h4 className="text-xs font-semibold text-primary uppercase tracking-wide mb-1">Dane klienta</h4>
+                            <div className="text-xs text-muted-foreground">Imie i nazwisko: <span className="text-foreground font-medium">{order.customer_name}</span></div>
+                            <div className="text-xs text-muted-foreground">Email: <span className="text-foreground font-medium">{order.customer_email}</span></div>
+                            {order.customer_phone && <div className="text-xs text-muted-foreground">Telefon: <span className="text-foreground font-medium">{order.customer_phone}</span></div>}
+                          </div>
+                          <div className="flex flex-col gap-1.5">
+                            <h4 className="text-xs font-semibold text-primary uppercase tracking-wide mb-1">Adres dostawy</h4>
+                            {order.shipping_address && <div className="text-xs text-foreground font-medium">{order.shipping_address}</div>}
+                            <div className="text-xs text-foreground">
+                              {order.shipping_postal_code && <span>{order.shipping_postal_code} </span>}
+                              {order.shipping_city && <span>{order.shipping_city}</span>}
+                            </div>
+                            {!order.shipping_address && !order.shipping_city && (
+                              <div className="text-xs text-muted-foreground italic">Brak adresu</div>
+                            )}
+                          </div>
                         </div>
-                        <div className="border-t border-border pt-2">
+
+                        {/* Invoice data */}
+                        {order.invoice_requested && (
+                          <div className="mb-4 p-3 bg-muted/30 border border-border rounded-lg">
+                            <h4 className="text-xs font-semibold text-primary uppercase tracking-wide mb-2">Dane do faktury VAT</h4>
+                            <div className="grid sm:grid-cols-2 gap-1.5">
+                              {order.invoice_company_name && (
+                                <div className="text-xs text-muted-foreground sm:col-span-2">Firma: <span className="text-foreground font-medium">{order.invoice_company_name}</span></div>
+                              )}
+                              {order.invoice_nip && (
+                                <div className="text-xs text-muted-foreground">NIP: <span className="text-foreground font-medium">{order.invoice_nip}</span></div>
+                              )}
+                              {order.invoice_address && (
+                                <div className="text-xs text-muted-foreground">Adres: <span className="text-foreground font-medium">{order.invoice_address}</span></div>
+                              )}
+                              <div className="text-xs text-muted-foreground">
+                                {order.invoice_postal_code && <span>{order.invoice_postal_code} </span>}
+                                {order.invoice_city && <span className="text-foreground font-medium">{order.invoice_city}</span>}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Notes */}
+                        {order.notes && (
+                          <div className="mb-4 p-3 bg-muted/20 border border-border rounded-lg">
+                            <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">Uwagi klienta</h4>
+                            <p className="text-xs text-foreground">{order.notes}</p>
+                          </div>
+                        )}
+
+                        {/* Order items */}
+                        <div className="border-t border-border pt-3">
+                          <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Produkty</h4>
                           {order.items?.map((item, idx) => (
-                            <div key={idx} className="flex items-center justify-between text-xs py-1">
-                              <span className="text-foreground">{item.name} x{item.quantity}</span>
-                              <span className="text-foreground">{(item.price * item.quantity).toFixed(2)} zl</span>
+                            <div key={idx} className="flex items-center justify-between text-xs py-1.5">
+                              <span className="text-foreground">{item.name} {item.model ? `(${item.model})` : ""} x{item.quantity}</span>
+                              <span className="text-foreground font-medium">{(item.price * item.quantity).toFixed(2)} zl</span>
                             </div>
                           ))}
-                          <div className="flex items-center justify-between text-sm font-bold text-foreground pt-2 border-t border-border mt-2">
-                            <span>Razem:</span>
-                            <span>{order.total.toFixed(2)} zl</span>
+                          <div className="border-t border-border mt-2 pt-2 flex flex-col gap-1">
+                            {order.subtotal != null && (
+                              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                                <span>Produkty:</span>
+                                <span>{order.subtotal.toFixed(2)} zl</span>
+                              </div>
+                            )}
+                            {order.shipping_cost != null && (
+                              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                                <span>Dostawa:</span>
+                                <span>{order.shipping_cost === 0 ? "Gratis" : `${order.shipping_cost.toFixed(2)} zl`}</span>
+                              </div>
+                            )}
+                            <div className="flex items-center justify-between text-sm font-bold text-foreground pt-1 border-t border-border mt-1">
+                              <span>Razem:</span>
+                              <span>{order.total.toFixed(2)} zl</span>
+                            </div>
                           </div>
                         </div>
                       </CardContent>
