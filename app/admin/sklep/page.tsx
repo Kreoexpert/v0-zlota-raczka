@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Switch } from "@/components/ui/switch"
 import {
   Lock, LogOut, Plus, Trash2, Edit, Save, X, Package, Tag, ShoppingCart,
-  ArrowLeft, Home, Loader2, Upload, ImageIcon, GripVertical,
+  ArrowLeft, Home, Loader2, Upload, ImageIcon, GripVertical, ClipboardList,
 } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
@@ -141,6 +141,8 @@ export default function AdminShopPage() {
     is_featured: false,
   })
   const [specRows, setSpecRows] = useState<SpecRow[]>([{ key: "", value: "" }])
+  const [showSpecPaste, setShowSpecPaste] = useState(false)
+  const [specPasteText, setSpecPasteText] = useState("")
   const [productImages, setProductImages] = useState<string[]>([])
   const [uploadingImage, setUploadingImage] = useState(false)
   const [savingProduct, setSavingProduct] = useState(false)
@@ -238,6 +240,36 @@ export default function AdminShopPage() {
     setSpecRows((prev) => prev.map((r, i) => (i === index ? { ...r, [field]: val } : r)))
   }
 
+  const parseSpecPaste = () => {
+    if (!specPasteText.trim()) return
+    const lines = specPasteText.trim().split("\n")
+    const parsed: SpecRow[] = []
+    for (const line of lines) {
+      const trimmed = line.trim()
+      if (!trimmed) continue
+      // Skip header line like "Specyfikacja techniczna"
+      const parts = trimmed.split("\t")
+      if (parts.length >= 2) {
+        const key = parts[0].trim()
+        const value = parts.slice(1).join(" ").trim()
+        if (key && value) parsed.push({ key, value })
+      } else {
+        // Try splitting by multiple spaces (4+)
+        const spaceParts = trimmed.split(/\s{4,}/)
+        if (spaceParts.length >= 2) {
+          const key = spaceParts[0].trim()
+          const value = spaceParts.slice(1).join(" ").trim()
+          if (key && value) parsed.push({ key, value })
+        }
+      }
+    }
+    if (parsed.length > 0) {
+      setSpecRows(parsed)
+      setSpecPasteText("")
+      setShowSpecPaste(false)
+    }
+  }
+
   const removeSpecRow = (index: number) => {
     setSpecRows((prev) => {
       if (prev.length <= 1) return [{ key: "", value: "" }]
@@ -255,6 +287,8 @@ export default function AdminShopPage() {
     })
     setSpecRows([{ key: "", value: "" }])
     setProductImages([])
+    setShowSpecPaste(false)
+    setSpecPasteText("")
   }
 
   const editProduct = (product: Product) => {
@@ -301,12 +335,9 @@ export default function AdminShopPage() {
 
     if (editingProduct?.id) {
       const { error } = await supabase.from("shop_products").update(payload).eq("id", editingProduct.id)
-      console.log("[v0] Update product result - error:", error)
       if (error) { alert(`Blad aktualizacji: ${error.message}`); setSavingProduct(false); return }
     } else {
       const { error } = await supabase.from("shop_products").insert(payload)
-      console.log("[v0] Insert product result - error:", error)
-      console.log("[v0] Insert payload:", JSON.stringify(payload, null, 2))
       if (error) { alert(`Blad dodawania: ${error.message}`); setSavingProduct(false); return }
     }
 
@@ -639,13 +670,40 @@ export default function AdminShopPage() {
 
                     {/* ========== SPECIFICATIONS - KEY/VALUE ROWS ========== */}
                     <div className="flex flex-col gap-3">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between flex-wrap gap-2">
                         <Label className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">Parametry / Specyfikacja</Label>
-                        <Button type="button" variant="outline" size="sm" onClick={addSpecRow} className="gap-1.5 bg-transparent text-xs h-7">
-                          <Plus className="w-3 h-3" />
-                          Dodaj parametr
-                        </Button>
+                        <div className="flex items-center gap-2">
+                          <Button type="button" variant="outline" size="sm" onClick={() => setShowSpecPaste(!showSpecPaste)} className="gap-1.5 bg-transparent text-xs h-7">
+                            <ClipboardList className="w-3 h-3" />
+                            {showSpecPaste ? "Anuluj wklejanie" : "Wklej specyfikacje"}
+                          </Button>
+                          <Button type="button" variant="outline" size="sm" onClick={addSpecRow} className="gap-1.5 bg-transparent text-xs h-7">
+                            <Plus className="w-3 h-3" />
+                            Dodaj parametr
+                          </Button>
+                        </div>
                       </div>
+                      {showSpecPaste && (
+                        <div className="flex flex-col gap-2 p-3 bg-muted/30 border border-border rounded-lg">
+                          <p className="text-xs text-muted-foreground">
+                            Wklej specyfikacje ze strony produktu. Format: kazdy wiersz to &quot;Nazwa[tab]Wartosc&quot;. Naglowki bez wartosci zostana pominiete.
+                          </p>
+                          <textarea
+                            value={specPasteText}
+                            onChange={(e) => setSpecPasteText(e.target.value)}
+                            className="w-full min-h-[200px] px-3 py-2 bg-input border border-border rounded-lg text-xs text-foreground font-mono focus:outline-none focus:ring-2 focus:ring-ring resize-y"
+                            placeholder={"Typ produktu\tAkumulator do elektronarzedzi\nMarka\tErbauer\nNapiecie\t18V"}
+                          />
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs text-muted-foreground">
+                              {specPasteText.trim().split("\n").filter(l => l.trim()).length} linii
+                            </span>
+                            <Button type="button" size="sm" onClick={parseSpecPaste} className="gap-1.5 text-xs h-7">
+                              Zastosuj
+                            </Button>
+                          </div>
+                        </div>
+                      )}
                       <div className="flex flex-col gap-2">
                         {specRows.map((row, idx) => (
                           <div key={idx} className="flex items-center gap-2">
