@@ -37,6 +37,28 @@ const categoryBanners: Record<string, CategoryBannerData> = {
       },
     ],
   },
+  "wiertarki": {
+    title: "Wiertarki Erbauer EXT 18V",
+    description:
+      "Wiertarki i wiertarko-wkrętarki Erbauer EXT 18V z bezszczotkowym silnikiem zapewniają wyjątkową wydajność i trwałość. Od precyzyjnego wkręcania po ciężkie wiercenie udarowe w betonie - znajdziesz narzędzie idealne do każdego zadania. Kompatybilne ze wszystkimi akumulatorami EXT 18V.",
+    images: [
+      {
+        src: "/images/cat-wiertarki-udarowa.png",
+        alt: "Wiertarka udarowa Erbauer EXT 18V w użyciu - wiercenie w drewnie",
+        label: "Wiertarka udarowa",
+      },
+      {
+        src: "/images/cat-wiertarki-mlotowiertarka.png",
+        alt: "Młotowiertarka Erbauer EXT z zestawem wierteł i dłut SDS",
+        label: "Młotowiertarka SDS",
+      },
+      {
+        src: "/images/cat-wiertarki-wkretarka.png",
+        alt: "Wiertarko-wkrętarka Erbauer EXT z zestawem bitów i torbą",
+        label: "Wiertarko-wkrętarka",
+      },
+    ],
+  },
 }
 
 interface CategoryBannerProps {
