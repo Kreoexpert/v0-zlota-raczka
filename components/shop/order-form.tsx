@@ -6,7 +6,6 @@ import { ArrowLeft, ShoppingBag, Loader2, CheckCircle } from "lucide-react"
 import dynamic from "next/dynamic"
 import { Button } from "@/components/ui/button"
 import { useCart } from "./cart-provider"
-import { createCheckoutSession } from "@/app/actions/shop-checkout"
 import { SHIPPING_OPTIONS, FREE_SHIPPING_THRESHOLD, getShippingCost } from "@/lib/shipping-options"
 
 const StripeCheckout = dynamic(
@@ -59,22 +58,34 @@ export function OrderForm() {
         quantity: item.quantity,
       }))
 
-      const result = await createCheckoutSession(checkoutItems, {
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        address: form.address,
-        city: form.city,
-        postalCode: form.postalCode,
-        notes: form.notes,
-        invoiceRequested: form.invoiceRequested,
-        invoiceCompanyName: form.invoiceCompanyName,
-        invoiceNip: form.invoiceNip,
-        invoiceAddress: form.invoiceAddress,
-        invoiceCity: form.invoiceCity,
-        invoicePostalCode: form.invoicePostalCode,
-        shippingOptionId: selectedShipping,
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: checkoutItems,
+          customer: {
+            name: form.name,
+            email: form.email,
+            phone: form.phone,
+            address: form.address,
+            city: form.city,
+            postalCode: form.postalCode,
+            notes: form.notes,
+            invoiceRequested: form.invoiceRequested,
+            invoiceCompanyName: form.invoiceCompanyName,
+            invoiceNip: form.invoiceNip,
+            invoiceAddress: form.invoiceAddress,
+            invoiceCity: form.invoiceCity,
+            invoicePostalCode: form.invoicePostalCode,
+            shippingOptionId: selectedShipping,
+          },
+        }),
       })
+
+      const result = await res.json()
+      if (!res.ok) {
+        throw new Error(result.error || "Blad tworzenia zamowienia")
+      }
 
       setClientSecret(result.clientSecret)
       setOrderNumber(result.orderNumber)
