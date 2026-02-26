@@ -5,7 +5,7 @@ import { CartContent } from "@/components/shop/cart-content"
 
 export const metadata: Metadata = {
   title: "Koszyk | Sklep Erbauer",
-  description: "Twoj koszyk zakupowy - elektronarzedzia Erbauer",
+  description: "Twój koszyk zakupowy - elektronarzędzia Erbauer",
 }
 
 export default function CartPage() {

@@ -4,8 +4,8 @@ import { Footer } from "@/components/footer"
 import { OrderForm } from "@/components/shop/order-form"
 
 export const metadata: Metadata = {
-  title: "Zamowienie | Sklep Erbauer",
-  description: "Formularz zamowienia - podaj dane dostawy i zaplac",
+  title: "Zamówienie | Sklep Erbauer",
+  description: "Formularz zamówienia - podaj dane dostawy i zapłać",
 }
 
 export default function OrderPage() {

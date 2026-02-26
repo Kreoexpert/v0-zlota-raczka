@@ -7,25 +7,25 @@ const categoryImages = [
     src: "/images/category-szlifierka.png",
     label: "szlifierki",
     categorySlug: "szlifierki",
-    alt: "Erbauer szlifierka oscylacyjna w uzyciu",
+    alt: "Erbauer szlifierka oscylacyjna w użyciu",
   },
   {
     src: "/images/category-pilarka.png",
-    label: "pilarki i ukosnice",
+    label: "pilarki i ukośnice",
     categorySlug: "pilarki-i-ukosnice",
     alt: "Erbauer pilarka tarczowa EXT 18V",
   },
   {
     src: "/images/category-gwodziarka.png",
-    label: "gwodziarki i zszywacze",
+    label: "gwoździarki i zszywacze",
     categorySlug: "gwodziarki-i-zszywacze",
-    alt: "Erbauer gwodziarka EXT Brushless 18V",
+    alt: "Erbauer gwoździarka EXT Brushless 18V",
   },
   {
     src: "/images/category-wiertarka.png",
     label: "wiertarki",
     categorySlug: "wiertarki",
-    alt: "Erbauer wiertarka akumulatorowa EXT 18V w uzyciu",
+    alt: "Erbauer wiertarka akumulatorowa EXT 18V w użyciu",
   },
 ]
 

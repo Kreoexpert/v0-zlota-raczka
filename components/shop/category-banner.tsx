@@ -16,23 +16,23 @@ interface CategoryBannerData {
 
 const categoryBanners: Record<string, CategoryBannerData> = {
   "akumulatory-i-ladowarki": {
-    title: "Akumulatory i ladowarki Erbauer EXT 18V",
+    title: "Akumulatory i ładowarki Erbauer EXT 18V",
     description:
-      "System EXT 18V z technologia Keep Cool zapewnia dluzszy czas pracy i zywotnosc baterii. Jedna platforma akumulatorowa kompatybilna ze wszystkimi narzedziami Erbauer EXT. Dostepne pojemnosci: 2.0Ah, 4.0Ah i 5.0Ah - dobierz moc do swoich potrzeb.",
+      "System EXT 18V z technologią Keep Cool zapewnia dłuższy czas pracy i żywotność baterii. Jedna platforma akumulatorowa kompatybilna ze wszystkimi narzędziami Erbauer EXT. Dostępne pojemności: 2.0Ah, 4.0Ah i 5.0Ah - dobierz moc do swoich potrzeb.",
     images: [
       {
         src: "/images/cat-akumulatory-5ah.png",
-        alt: "Akumulator Erbauer EXT 18V 5.0Ah z technologia Keep Cool",
+        alt: "Akumulator Erbauer EXT 18V 5.0Ah z technologią Keep Cool",
         label: "5.0 Ah",
       },
       {
         src: "/images/cat-akumulatory-4ah.png",
-        alt: "Akumulator Erbauer EXT 18V 4.0Ah z technologia Keep Cool",
+        alt: "Akumulator Erbauer EXT 18V 4.0Ah z technologią Keep Cool",
         label: "4.0 Ah",
       },
       {
         src: "/images/cat-akumulatory-2ah.png",
-        alt: "Akumulator Erbauer EXT 18V 2.0Ah z technologia Keep Cool",
+        alt: "Akumulator Erbauer EXT 18V 2.0Ah z technologią Keep Cool",
         label: "2.0 Ah",
       },
     ],

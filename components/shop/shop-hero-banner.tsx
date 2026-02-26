@@ -3,24 +3,24 @@ import { Check } from "lucide-react"
 
 const features = [
   {
-    title: "25% dluzszy czas pracy baterii",
-    desc: "w porownaniu do baterii bez technologii Keep Cool",
+    title: "25% dłuższy czas pracy baterii",
+    desc: "w porównaniu do baterii bez technologii Keep Cool",
   },
   {
-    title: "100% dluzsza zywotnosc baterii",
-    desc: "w porownaniu do baterii bez technologii Keep Cool",
+    title: "100% dłuższa żywotność baterii",
+    desc: "w porównaniu do baterii bez technologii Keep Cool",
   },
   {
     title: "ulepszona technologia bezszczotkowa",
     desc: null,
   },
   {
-    title: "bateria kompatybilna z urzadzeniami Erbauer EXT 18 V",
+    title: "bateria kompatybilna z urządzeniami Erbauer EXT 18 V",
     desc: null,
   },
   {
-    title: "3 lata gwarancji dla elektronarzedzi",
-    desc: "bez koniecznosci rejestracji",
+    title: "3 lata gwarancji dla elektronarzędzi",
+    desc: "bez konieczności rejestracji",
   },
 ]
 
@@ -32,7 +32,7 @@ export function ShopHeroBanner() {
         <div className="relative w-full aspect-[16/5] md:aspect-[16/4] lg:aspect-[16/3.5]">
           <Image
             src="/images/erbauer-banner.png"
-            alt="Erbauer - Te narzedzia maja moc! Jedna bateria, nieograniczone mozliwosci. Zbuduj swoj zestaw, tak jak chcesz!"
+            alt="Erbauer - Te narzędzia mają moc! Jedna bateria, nieograniczone możliwości. Zbuduj swój zestaw, tak jak chcesz!"
             fill
             className="object-cover object-top"
             priority

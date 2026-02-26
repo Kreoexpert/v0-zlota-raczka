@@ -87,9 +87,9 @@ export function ShopContent({ categories, products }: ShopContentProps) {
   const handleToggleCompare = (product: Product) => {
     toggleItem(product)
     if (isInCompare(product.id)) {
-      toast.info(`${product.model || product.name} usunieto z porownania`)
+      toast.info(`${product.model || product.name} usunięto z porównania`)
     } else {
-      toast.success(`${product.model || product.name} dodano do porownania`)
+      toast.success(`${product.model || product.name} dodano do porównania`)
     }
   }
 
@@ -117,7 +117,7 @@ export function ShopContent({ categories, products }: ShopContentProps) {
                 onClick={() => setActiveCategory(null)}
                 className="mt-4 text-sm text-primary hover:text-primary/80 font-medium transition-colors"
               >
-                Wyczysc filtr
+                Wyczyść filtr
               </button>
             )}
           </aside>
@@ -133,13 +133,13 @@ export function ShopContent({ categories, products }: ShopContentProps) {
               <div className="flex items-center gap-4">
                 <p className="text-sm text-muted-foreground whitespace-nowrap">
                   {filteredProducts.length === 0
-                    ? "Brak produktow"
+                    ? "Brak produktów"
                     : `${filteredProducts.length} ${
                         filteredProducts.length === 1
                           ? "produkt"
                           : filteredProducts.length < 5
                           ? "produkty"
-                          : "produktow"
+                          : "produktów"
                       }`}
                 </p>
                 <SortSelect value={sortBy} onChange={setSortBy} />
@@ -162,9 +162,9 @@ export function ShopContent({ categories, products }: ShopContentProps) {
             ) : (
               <div className="flex flex-col items-center justify-center py-20 gap-4">
                 <Package className="w-16 h-16 text-muted-foreground/30" />
-                <h3 className="text-lg font-medium text-foreground">Brak produktow</h3>
+                <h3 className="text-lg font-medium text-foreground">Brak produktów</h3>
                 <p className="text-sm text-muted-foreground text-center max-w-md">
-                  Nie znaleziono produktow spelniajacych podane kryteria. Sprobuj zmienic filtry lub wyszukiwane haslo.
+                  Nie znaleziono produktów spełniających podane kryteria. Spróbuj zmienić filtry lub wyszukiwane hasło.
                 </p>
               </div>
             )}

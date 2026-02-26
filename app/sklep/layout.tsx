@@ -1,18 +1,18 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Sklep Erbauer | Elektronarzedzia profesjonalne EXT 18V",
+  title: "Sklep Erbauer | Elektronarzędzia profesjonalne EXT 18V",
   description:
-    "Sklep z elektronarzedziami Erbauer. System EXT 18V - jedna bateria do wszystkich narzedzi. Wiertarki, szlifierki, pilarki akumulatorowe. Profesjonalne narzedzia w najlepszych cenach z dostawa.",
+    "Sklep z elektronarzędziami Erbauer. System EXT 18V - jedna bateria do wszystkich narzędzi. Wiertarki, szlifierki, pilarki akumulatorowe. Profesjonalne narzędzia w najlepszych cenach z dostawą.",
   keywords: [
-    "elektronarzedzia Erbauer",
+    "elektronarzędzia Erbauer",
     "Erbauer EXT 18V",
     "wiertarki akumulatorowe Erbauer",
-    "szlifierki katowe Erbauer",
+    "szlifierki kątowe Erbauer",
     "pilarki tarczowe Erbauer",
-    "narzedzia akumulatorowe 18V",
-    "sklep z narzedziami Warszawa",
-    "Erbauer narzedzia",
+    "narzędzia akumulatorowe 18V",
+    "sklep z narzędziami Warszawa",
+    "Erbauer narzędzia",
   ],
 }
 

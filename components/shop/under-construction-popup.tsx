@@ -32,6 +32,7 @@ export function UnderConstructionPopup() {
           onClick={() => setIsOpen(false)}
           className="absolute top-4 right-4 p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary/80"
           aria-label="Zamknij"
+
         >
           <X className="w-5 h-5" />
         </button>
@@ -52,13 +53,13 @@ export function UnderConstructionPopup() {
             Sklep w budowie
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mb-6">
-            Pracujemy nad sklepem, aby dostarczyc Ci najlepsze elektronarzedzia Erbauer. Mozesz juz przegladac produkty!
+            Pracujemy nad sklepem, aby dostarczyć Ci najlepsze elektronarzędzia Erbauer. Możesz już przeglądać produkty!
           </p>
 
           {/* Progress section */}
           <div className="w-full mb-6">
             <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-              <span>Postep prac</span>
+              <span>Postęp prac</span>
               <span className="font-semibold text-primary">75%</span>
             </div>
             <div className="w-full h-2 bg-secondary rounded-full overflow-hidden">
@@ -75,7 +76,7 @@ export function UnderConstructionPopup() {
             className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
             size="lg"
           >
-            Przegladaj produkty
+            Przeglądaj produkty
           </Button>
         </div>
       </div>
