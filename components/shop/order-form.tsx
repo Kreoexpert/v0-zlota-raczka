@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { useCart } from "./cart-provider"
 import { createCheckoutSession } from "@/app/actions/shop-checkout"
+import { SHIPPING_OPTIONS, FREE_SHIPPING_THRESHOLD, getShippingCost, type ShippingOption } from "@/lib/shipping-options"
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
 
@@ -24,6 +25,7 @@ export function OrderForm() {
   const [orderNumber, setOrderNumber] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
+  const [selectedShipping, setSelectedShipping] = useState<string>(SHIPPING_OPTIONS[0].id)
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -40,7 +42,9 @@ export function OrderForm() {
     invoicePostalCode: "",
   })
 
-  const shippingCost = totalPrice >= 500 ? 0 : 25
+  const isFreeShipping = totalPrice >= FREE_SHIPPING_THRESHOLD
+  const shippingCost = getShippingCost(selectedShipping, totalPrice)
+  const selectedOption = SHIPPING_OPTIONS.find((o) => o.id === selectedShipping)
   const grandTotal = totalPrice + shippingCost
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -68,6 +72,7 @@ export function OrderForm() {
         invoiceAddress: form.invoiceAddress,
         invoiceCity: form.invoiceCity,
         invoicePostalCode: form.invoicePostalCode,
+        shippingOptionId: selectedShipping,
       })
 
       setClientSecret(result.clientSecret)
@@ -255,6 +260,63 @@ export function OrderForm() {
           </div>
         </div>
 
+        {/* Shipping method selection */}
+        <div className="bg-card border border-border rounded-lg p-6">
+          <h2 className="text-lg font-bold text-foreground mb-1">Metoda dostawy</h2>
+          {isFreeShipping && (
+            <p className="text-sm text-green-500 font-medium mb-4">
+              Darmowa dostawa przy zamowieniach od {FREE_SHIPPING_THRESHOLD} zl!
+            </p>
+          )}
+          {!isFreeShipping && (
+            <p className="text-xs text-muted-foreground mb-4">
+              Darmowa dostawa od {FREE_SHIPPING_THRESHOLD} zl (brakuje {(FREE_SHIPPING_THRESHOLD - totalPrice).toFixed(2)} zl)
+            </p>
+          )}
+
+          <div className="flex flex-col gap-2">
+            {SHIPPING_OPTIONS.map((option) => {
+              const isSelected = selectedShipping === option.id
+              const displayPrice = totalPrice >= FREE_SHIPPING_THRESHOLD ? 0 : option.price
+              return (
+                <label
+                  key={option.id}
+                  className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
+                    isSelected
+                      ? "border-primary bg-primary/5"
+                      : "border-border hover:border-muted-foreground/30"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="shipping"
+                    value={option.id}
+                    checked={isSelected}
+                    onChange={() => setSelectedShipping(option.id)}
+                    className="accent-primary w-4 h-4 shrink-0"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-foreground">{option.courier}</span>
+                      <span className="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
+                        {option.type === "door" ? "Do drzwi" : "Punkt odbioru"}
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground">{option.name}</p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    {displayPrice === 0 ? (
+                      <span className="text-sm font-bold text-green-500">Gratis</span>
+                    ) : (
+                      <span className="text-sm font-bold text-foreground">{option.price.toFixed(2)} zl</span>
+                    )}
+                  </div>
+                </label>
+              )
+            })}
+          </div>
+        </div>
+
         {/* Invoice section */}
         <div className="bg-card border border-border rounded-lg p-6">
           <div className="flex items-center gap-3 mb-4">
@@ -393,7 +455,12 @@ export function OrderForm() {
               <span className="text-foreground">{totalPrice.toFixed(2)} zl</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">Dostawa</span>
+              <div className="flex flex-col">
+                <span className="text-muted-foreground">Dostawa</span>
+                {selectedOption && (
+                  <span className="text-[10px] text-muted-foreground">{selectedOption.courier} - {selectedOption.name}</span>
+                )}
+              </div>
               <span className="text-foreground">
                 {shippingCost === 0 ? (
                   <span className="text-green-500 font-medium">Gratis</span>

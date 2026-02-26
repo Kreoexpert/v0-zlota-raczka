@@ -2,6 +2,7 @@
 
 import { stripe } from "@/lib/stripe"
 import { createClient } from "@/lib/supabase/server"
+import { getShippingCost, getShippingOption } from "@/lib/shipping-options"
 
 interface CheckoutItem {
   productId: string
@@ -22,6 +23,7 @@ interface CustomerInfo {
   invoiceAddress?: string
   invoiceCity?: string
   invoicePostalCode?: string
+  shippingOptionId?: string
 }
 
 export async function createCheckoutSession(
@@ -57,7 +59,9 @@ export async function createCheckoutSession(
     const product = products.find((p) => p.id === item.productId)!
     return sum + product.price * item.quantity
   }, 0)
-  const shippingCost = subtotal >= 500 ? 0 : 25
+  const shippingOptionId = customer.shippingOptionId || "orlen-punkt"
+  const shippingOption = getShippingOption(shippingOptionId)
+  const shippingCost = getShippingCost(shippingOptionId, subtotal)
   const total = subtotal + shippingCost
 
   // Generate order number
@@ -126,14 +130,17 @@ export async function createCheckoutSession(
 
   // Add shipping if applicable
   if (shippingCost > 0) {
+    const shippingName = shippingOption
+      ? `Dostawa: ${shippingOption.courier} - ${shippingOption.name}`
+      : "Dostawa kurierska"
     lineItems.push({
       price_data: {
         currency: "pln",
         product_data: {
-          name: "Dostawa",
-          description: "Dostawa kurierska",
+          name: shippingName,
+          description: shippingOption?.type === "point" ? "Punkt odbioru" : "Dostawa pod drzwi",
         },
-        unit_amount: shippingCost * 100,
+        unit_amount: Math.round(shippingCost * 100),
       },
       quantity: 1,
     })
