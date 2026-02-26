@@ -166,14 +166,12 @@ export async function createCheckoutSession(
     })
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || `https://${process.env.VERCEL_URL}` || "http://localhost:3000"
   const session = await stripe.checkout.sessions.create({
     ui_mode: "embedded",
-    redirect_on_completion: "if_required",
-    return_url: `${baseUrl}/sklep/zamowienie/powrot?session_id={CHECKOUT_SESSION_ID}`,
+    redirect_on_completion: "never",
     line_items: lineItems,
     mode: "payment",
-    payment_method_types: ["card", "blik", "p24"],
+    payment_method_types: ["card"],
     metadata: {
       order_id: order.id,
       order_number: orderNumber,
