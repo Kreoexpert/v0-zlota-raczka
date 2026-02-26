@@ -3,17 +3,16 @@
 import { useState, useCallback } from "react"
 import Link from "next/link"
 import { ArrowLeft, ShoppingBag, Loader2, CheckCircle } from "lucide-react"
-import { loadStripe } from "@stripe/stripe-js"
-import {
-  EmbeddedCheckout,
-  EmbeddedCheckoutProvider,
-} from "@stripe/react-stripe-js"
+import dynamic from "next/dynamic"
 import { Button } from "@/components/ui/button"
 import { useCart } from "./cart-provider"
 import { createCheckoutSession } from "@/app/actions/shop-checkout"
-import { SHIPPING_OPTIONS, FREE_SHIPPING_THRESHOLD, getShippingCost, type ShippingOption } from "@/lib/shipping-options"
+import { SHIPPING_OPTIONS, FREE_SHIPPING_THRESHOLD, getShippingCost } from "@/lib/shipping-options"
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
+const StripeCheckout = dynamic(
+  () => import("./stripe-checkout-embed"),
+  { ssr: false, loading: () => <div className="min-h-[550px] flex items-center justify-center text-muted-foreground"><Loader2 className="w-6 h-6 animate-spin" /></div> }
+)
 
 type Step = "form" | "payment" | "success"
 
@@ -145,15 +144,7 @@ export function OrderForm() {
         </button>
         <h2 className="text-lg font-bold text-foreground mb-4">Platnosc</h2>
         <div className="bg-card border border-border rounded-lg p-4 min-h-[600px]">
-          <EmbeddedCheckoutProvider
-            stripe={stripePromise}
-            options={{
-              clientSecret,
-              onComplete: handleComplete,
-            }}
-          >
-            <EmbeddedCheckout className="min-h-[550px]" />
-          </EmbeddedCheckoutProvider>
+          <StripeCheckout clientSecret={clientSecret} onComplete={handleComplete} />
         </div>
       </div>
     )
