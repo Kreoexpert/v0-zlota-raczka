@@ -5,6 +5,7 @@ import { Package } from "lucide-react"
 import { ProductCard, type Product } from "./product-card"
 import { CategoryFilter } from "./category-filter"
 import { CategoryImageCards } from "./category-image-cards"
+import { CategoryBanner } from "./category-banner"
 
 import { SearchBar } from "./search-bar"
 import { SortSelect, type SortOption } from "./sort-select"
@@ -123,6 +124,9 @@ export function ShopContent({ categories, products }: ShopContentProps) {
 
           {/* Main content */}
           <div className="flex-1 min-w-0">
+            {/* Category Banner */}
+            <CategoryBanner categorySlug={activeCategory} />
+
             {/* Search & Sort Bar */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-border">
               <SearchBar value={searchQuery} onChange={setSearchQuery} />

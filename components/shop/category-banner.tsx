@@ -1,0 +1,93 @@
+"use client"
+
+import Image from "next/image"
+
+interface CategoryBannerImage {
+  src: string
+  alt: string
+  label?: string
+}
+
+interface CategoryBannerData {
+  title: string
+  description: string
+  images: CategoryBannerImage[]
+}
+
+const categoryBanners: Record<string, CategoryBannerData> = {
+  "akumulatory-i-ladowarki": {
+    title: "Akumulatory i ladowarki Erbauer EXT 18V",
+    description:
+      "System EXT 18V z technologia Keep Cool zapewnia dluzszy czas pracy i zywotnosc baterii. Jedna platforma akumulatorowa kompatybilna ze wszystkimi narzedziami Erbauer EXT. Dostepne pojemnosci: 2.0Ah, 4.0Ah i 5.0Ah - dobierz moc do swoich potrzeb.",
+    images: [
+      {
+        src: "/images/cat-akumulatory-5ah.png",
+        alt: "Akumulator Erbauer EXT 18V 5.0Ah z technologia Keep Cool",
+        label: "5.0 Ah",
+      },
+      {
+        src: "/images/cat-akumulatory-4ah.png",
+        alt: "Akumulator Erbauer EXT 18V 4.0Ah z technologia Keep Cool",
+        label: "4.0 Ah",
+      },
+      {
+        src: "/images/cat-akumulatory-2ah.png",
+        alt: "Akumulator Erbauer EXT 18V 2.0Ah z technologia Keep Cool",
+        label: "2.0 Ah",
+      },
+    ],
+  },
+}
+
+interface CategoryBannerProps {
+  categorySlug: string | null
+}
+
+export function CategoryBanner({ categorySlug }: CategoryBannerProps) {
+  if (!categorySlug) return null
+
+  const banner = categoryBanners[categorySlug]
+  if (!banner) return null
+
+  return (
+    <div className="mb-8">
+      {/* Title and description */}
+      <div className="mb-6">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-balance">
+          {banner.title}
+        </h2>
+        <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed max-w-3xl">
+          {banner.description}
+        </p>
+      </div>
+
+      {/* Images row */}
+      <div className="grid grid-cols-3 gap-3 md:gap-4">
+        {banner.images.map((img, i) => (
+          <div
+            key={i}
+            className="group relative overflow-hidden rounded-xl aspect-square cursor-default"
+          >
+            <Image
+              src={img.src}
+              alt={img.alt}
+              fill
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+              sizes="(max-width: 768px) 33vw, 25vw"
+            />
+            {/* Gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            {/* Label */}
+            {img.label && (
+              <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
+                <span className="inline-block bg-primary/90 text-primary-foreground text-xs md:text-sm font-bold px-3 py-1 rounded-md">
+                  {img.label}
+                </span>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
