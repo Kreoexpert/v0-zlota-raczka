@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next"
 import Script from "next/script"
 import { CartProvider } from "@/components/shop/cart-provider"
 import { CompareProvider } from "@/components/shop/compare-provider"
+import { CompareBar } from "@/components/shop/compare-bar"
 import "./globals.css"
 
 const inter = Inter({ subsets: ["latin", "latin-ext"] })
@@ -313,6 +314,7 @@ export default function RootLayout({
         <CartProvider>
           <CompareProvider>
             {children}
+            <CompareBar />
           </CompareProvider>
         </CartProvider>
         <Analytics />

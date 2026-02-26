@@ -17,7 +17,7 @@ export function CompareBar() {
           <div className="flex items-center gap-3 overflow-x-auto">
             <GitCompareArrows className="w-5 h-5 text-primary shrink-0" />
             <span className="text-sm text-muted-foreground shrink-0">
-              Porownaj ({items.length}/4):
+              Porownaj ({items.length}/2):
             </span>
             {items.map((product) => (
               <div
