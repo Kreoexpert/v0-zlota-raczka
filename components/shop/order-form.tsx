@@ -32,6 +32,12 @@ export function OrderForm() {
     city: "",
     postalCode: "",
     notes: "",
+    invoiceRequested: false,
+    invoiceCompanyName: "",
+    invoiceNip: "",
+    invoiceAddress: "",
+    invoiceCity: "",
+    invoicePostalCode: "",
   })
 
   const shippingCost = totalPrice >= 500 ? 0 : 25
@@ -56,6 +62,12 @@ export function OrderForm() {
         city: form.city,
         postalCode: form.postalCode,
         notes: form.notes,
+        invoiceRequested: form.invoiceRequested,
+        invoiceCompanyName: form.invoiceCompanyName,
+        invoiceNip: form.invoiceNip,
+        invoiceAddress: form.invoiceAddress,
+        invoiceCity: form.invoiceCity,
+        invoicePostalCode: form.invoicePostalCode,
       })
 
       setClientSecret(result.clientSecret)
@@ -241,6 +253,96 @@ export function OrderForm() {
               />
             </div>
           </div>
+        </div>
+
+        {/* Invoice section */}
+        <div className="bg-card border border-border rounded-lg p-6">
+          <div className="flex items-center gap-3 mb-4">
+            <input
+              id="invoiceRequested"
+              type="checkbox"
+              checked={form.invoiceRequested}
+              onChange={(e) => setForm({ ...form, invoiceRequested: e.target.checked })}
+              className="w-4 h-4 rounded border-border accent-primary"
+            />
+            <label htmlFor="invoiceRequested" className="text-lg font-bold text-foreground cursor-pointer">
+              Chce fakture VAT
+            </label>
+          </div>
+
+          {form.invoiceRequested && (
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <label htmlFor="invoiceCompanyName" className="text-sm text-muted-foreground">
+                  Nazwa firmy *
+                </label>
+                <input
+                  id="invoiceCompanyName"
+                  type="text"
+                  required
+                  value={form.invoiceCompanyName}
+                  onChange={(e) => setForm({ ...form, invoiceCompanyName: e.target.value })}
+                  className="px-3 py-2.5 bg-input border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  placeholder="Nazwa firmy"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="invoiceNip" className="text-sm text-muted-foreground">
+                  NIP *
+                </label>
+                <input
+                  id="invoiceNip"
+                  type="text"
+                  required
+                  value={form.invoiceNip}
+                  onChange={(e) => setForm({ ...form, invoiceNip: e.target.value })}
+                  className="px-3 py-2.5 bg-input border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  placeholder="0000000000"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="invoiceAddress" className="text-sm text-muted-foreground">
+                  Adres firmy *
+                </label>
+                <input
+                  id="invoiceAddress"
+                  type="text"
+                  required
+                  value={form.invoiceAddress}
+                  onChange={(e) => setForm({ ...form, invoiceAddress: e.target.value })}
+                  className="px-3 py-2.5 bg-input border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  placeholder="Ulica i numer"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="invoiceCity" className="text-sm text-muted-foreground">
+                  Miasto *
+                </label>
+                <input
+                  id="invoiceCity"
+                  type="text"
+                  required
+                  value={form.invoiceCity}
+                  onChange={(e) => setForm({ ...form, invoiceCity: e.target.value })}
+                  className="px-3 py-2.5 bg-input border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="invoicePostalCode" className="text-sm text-muted-foreground">
+                  Kod pocztowy *
+                </label>
+                <input
+                  id="invoicePostalCode"
+                  type="text"
+                  required
+                  value={form.invoicePostalCode}
+                  onChange={(e) => setForm({ ...form, invoicePostalCode: e.target.value })}
+                  className="px-3 py-2.5 bg-input border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  placeholder="00-000"
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         {error && (

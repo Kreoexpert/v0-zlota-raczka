@@ -16,6 +16,12 @@ interface CustomerInfo {
   city: string
   postalCode: string
   notes?: string
+  invoiceRequested?: boolean
+  invoiceCompanyName?: string
+  invoiceNip?: string
+  invoiceAddress?: string
+  invoiceCity?: string
+  invoicePostalCode?: string
 }
 
 export async function createCheckoutSession(
@@ -88,6 +94,12 @@ export async function createCheckoutSession(
       shipping_cost: shippingCost,
       total,
       notes: customer.notes || null,
+      invoice_requested: customer.invoiceRequested || false,
+      invoice_company_name: customer.invoiceCompanyName || null,
+      invoice_nip: customer.invoiceNip || null,
+      invoice_address: customer.invoiceAddress || null,
+      invoice_city: customer.invoiceCity || null,
+      invoice_postal_code: customer.invoicePostalCode || null,
     })
     .select("id")
     .single()
