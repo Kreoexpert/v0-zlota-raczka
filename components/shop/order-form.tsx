@@ -47,6 +47,8 @@ export function OrderForm() {
   const selectedOption = SHIPPING_OPTIONS.find((o) => o.id === selectedShipping)
   const grandTotal = totalPrice + shippingCost
 
+
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
