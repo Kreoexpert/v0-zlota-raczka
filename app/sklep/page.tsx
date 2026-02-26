@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server"
 import Image from "next/image"
+import { Check } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ShopContent } from "@/components/shop/shop-content"
@@ -39,6 +40,50 @@ export default async function ShopPage() {
                 className="w-full h-auto object-cover"
                 priority
               />
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section className="border-b border-border bg-card">
+          <div className="container mx-auto px-4 py-10 md:py-14">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-6">
+              {[
+                {
+                  title: "25% dluzszy czas pracy baterii",
+                  desc: "w porownaniu do baterii bez technologii Keep Cool",
+                },
+                {
+                  title: "100% dluzsza zywotnosc baterii",
+                  desc: "w porownaniu do baterii bez technologii Keep Cool",
+                },
+                {
+                  title: "ulepszona technologia bezszczotkowa",
+                  desc: null,
+                },
+                {
+                  title: "bateria kompatybilna z urzadzeniami Erbauer EXT 18 V",
+                  desc: null,
+                },
+                {
+                  title: "3 lata gwarancji dla elektronarzedzi",
+                  desc: "bez koniecznosci rejestracji",
+                },
+              ].map((feature, i) => (
+                <div key={i} className="flex flex-col items-center text-center gap-3">
+                  <div className="flex items-center justify-center w-14 h-14 rounded-full bg-foreground">
+                    <Check className="w-7 h-7 text-background" strokeWidth={2.5} />
+                  </div>
+                  <h3 className="text-sm md:text-base font-bold text-foreground leading-snug">
+                    {feature.title}
+                  </h3>
+                  {feature.desc && (
+                    <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
+                      {feature.desc}
+                    </p>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </section>
