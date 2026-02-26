@@ -59,6 +59,28 @@ const categoryBanners: Record<string, CategoryBannerData> = {
       },
     ],
   },
+  "szlifierki": {
+    title: "Szlifierki Erbauer EXT 18V",
+    description:
+      "Szlifierki Erbauer EXT 18V to wszechstronne narzędzia do obróbki powierzchni. Od szlifierek oscylacyjnych do precyzyjnego wykańczania drewna, po szlifierki kątowe do cięcia i szlifowania metalu. Bezszczotkowy silnik zapewnia większą moc, dłuższą żywotność i cichszą pracę. System odciągu pyłu dba o czystość na stanowisku pracy.",
+    images: [
+      {
+        src: "/images/cat-szlifierki-oscylacyjna.png",
+        alt: "Szlifierka oscylacyjna Erbauer EXT Brushless na stole warsztatowym",
+        label: "Szlifierka oscylacyjna",
+      },
+      {
+        src: "/images/cat-szlifierki-katowa-akcja.png",
+        alt: "Szlifierka kątowa Erbauer przy szlifowaniu metalu z iskrami",
+        label: "Szlifierka kątowa",
+      },
+      {
+        src: "/images/cat-szlifierki-katowa.png",
+        alt: "Szlifierka kątowa Erbauer EXT 18V z akumulatorem 4.0Ah na stali",
+        label: "Szlifierka akumulatorowa",
+      },
+    ],
+  },
   "zakretarki": {
     title: "Zakrętarki udarowe Erbauer EXT 18V",
     description:
