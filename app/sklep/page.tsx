@@ -1,12 +1,15 @@
 import { createClient } from "@/lib/supabase/server"
 import Image from "next/image"
+import Link from "next/link"
 import { Check } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ShopContent } from "@/components/shop/shop-content"
 import { UnderConstructionPopup } from "@/components/shop/under-construction-popup"
 
-export default async function ShopPage() {
+export default async function ShopPage({ searchParams }: { searchParams: Promise<{ kategoria?: string }> }) {
+  const params = await searchParams
+  const initialCategory = params.kategoria || null
   const supabase = await createClient()
 
   const [categoriesResult, productsResult] = await Promise.all([
@@ -93,12 +96,12 @@ export default async function ShopPage() {
           <div className="container mx-auto px-4 py-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
               {[
-                { src: "/images/erbauer/erbauer-drill.png", alt: "Wiertarko-wkretarka Erbauer EXT 18V w akcji", label: "wiertarki" },
-                { src: "/images/erbauer/erbauer-sander.png", alt: "Szlifierka oscylacyjna Erbauer EXT 18V", label: "szlifierki" },
-                { src: "/images/erbauer/erbauer-nailer.png", alt: "Gwozdziarka Erbauer EXT Brushless 18V", label: "gwozdziarki" },
-                { src: "/images/erbauer/erbauer-saw.png", alt: "Pilarka tarczowa Erbauer EXT 18V", label: "pilarki" },
+                { src: "/images/erbauer/erbauer-drill.png", alt: "Wiertarko-wkretarka Erbauer EXT 18V w akcji", label: "wiertarki", slug: "wiertarki" },
+                { src: "/images/erbauer/erbauer-sander.png", alt: "Szlifierka oscylacyjna Erbauer EXT 18V", label: "szlifierki", slug: "szlifierki" },
+                { src: "/images/erbauer/erbauer-nailer.png", alt: "Gwozdziarka Erbauer EXT Brushless 18V", label: "gwozdziarki", slug: "gwozdziarki-i-zszywacze" },
+                { src: "/images/erbauer/erbauer-saw.png", alt: "Pilarka tarczowa Erbauer EXT 18V", label: "pilarki", slug: "pilarki-i-ukosnice" },
               ].map((img, i) => (
-                <div key={i} className="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer">
+                <Link key={i} href={`/sklep?kategoria=${img.slug}#produkty`} className="group relative overflow-hidden rounded-xl aspect-[3/4]">
                   <Image
                     src={img.src}
                     alt={img.alt}
@@ -110,14 +113,16 @@ export default async function ShopPage() {
                   <span className="absolute bottom-4 left-4 text-sm md:text-base font-bold text-white tracking-wide">
                     {img.label}
                   </span>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
         </section>
 
         {/* Products */}
-        <ShopContent categories={categories} products={products} />
+        <div id="produkty">
+          <ShopContent categories={categories} products={products} initialCategory={initialCategory} />
+        </div>
       </main>
       <Footer />
     </>

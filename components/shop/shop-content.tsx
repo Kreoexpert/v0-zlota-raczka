@@ -22,10 +22,11 @@ interface Category {
 interface ShopContentProps {
   categories: Category[]
   products: Product[]
+  initialCategory?: string | null
 }
 
-export function ShopContent({ categories, products }: ShopContentProps) {
-  const [activeCategory, setActiveCategory] = useState<string | null>(null)
+export function ShopContent({ categories, products, initialCategory = null }: ShopContentProps) {
+  const [activeCategory, setActiveCategory] = useState<string | null>(initialCategory)
   const [searchQuery, setSearchQuery] = useState("")
   const [sortBy, setSortBy] = useState<SortOption>("newest")
   const { addItem } = useCart()
