@@ -17,8 +17,8 @@ const categoryImages = [
   },
   {
     src: "/images/category-gwodziarka.png",
-    label: "gwoździarki i zszywacze",
-    categorySlug: "gwodziarki-i-zszywacze",
+    label: "gwoździarki i narzędzia wielofunkcyjne",
+    categorySlug: "gwodziarki-i-narzedzia-wielofunkcyjne",
     alt: "Erbauer gwoździarka EXT Brushless 18V",
   },
   {

@@ -147,10 +147,10 @@ const categoryBanners: Record<string, CategoryBannerData> = {
       },
     ],
   },
-  "gwodziarki-i-zszywacze": {
-    title: "Gwoździarki, zszywacze i narzędzia specjalistyczne Erbauer EXT 18V",
+  "gwodziarki-i-narzedzia-wielofunkcyjne": {
+    title: "Gwoździarki i narzędzia wielofunkcyjne Erbauer EXT 18V",
     description:
-      "Gwoździarki i zszywacze akumulatorowe Erbauer EXT 18V przyspieszają prace wykończeniowe i montażowe. Bezszczotkowy silnik zapewnia precyzyjne wbijanie gwoździ i zszywek bez kompresora. W tej kategorii znajdziesz również narzędzia wielofunkcyjne z wymiennymi końcówkami oraz latarki robocze EXT - wszystko zasilane jedną platformą akumulatorową 18V.",
+      "Gwoździarki akumulatorowe Erbauer EXT 18V przyspieszają prace wykończeniowe i montażowe. Bezszczotkowy silnik zapewnia precyzyjne wbijanie gwoździ bez kompresora. W tej kategorii znajdziesz również narzędzia wielofunkcyjne z wymiennymi końcówkami oraz latarki robocze EXT - wszystko zasilane jedną platformą akumulatorową 18V.",
     images: [
       {
         src: "/images/cat-gwodziarki-multitool.png",
