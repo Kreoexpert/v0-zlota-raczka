@@ -13,17 +13,9 @@ import { Switch } from "@/components/ui/switch"
 import {
   Lock, LogOut, Plus, Trash2, Edit, Save, X, Package, Tag, ShoppingCart,
   ArrowLeft, Home, Loader2, Upload, ImageIcon, GripVertical, ClipboardList,
-  Truck, FileText, ExternalLink, XCircle, Calculator,
 } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
-import {
-  fetchApaczkaServices,
-  valuateShipment,
-  createApaczkaShipment,
-  fetchWaybill,
-  cancelApaczkaShipment,
-} from "@/app/actions/apaczka"
 
 const ADMIN_PASSWORD = "1.Kuba1212"
 
@@ -75,15 +67,7 @@ interface Order {
   invoice_address: string | null
   invoice_city: string | null
   invoice_postal_code: string | null
-  apaczka_order_id: string | null
-  apaczka_waybill_number: string | null
-  apaczka_tracking_url: string | null
-  apaczka_status: string | null
-  apaczka_service_id: string | null
-  package_weight: number | null
-  package_length: number | null
-  package_width: number | null
-  package_height: number | null
+
   items: Array<{
     name: string
     model: string | null
@@ -140,15 +124,6 @@ export default function AdminShopPage() {
   const [products, setProducts] = useState<Product[]>([])
   const [orders, setOrders] = useState<Order[]>([])
   const [loading, setLoading] = useState(true)
-
-  // Apaczka shipment state
-  const [shipmentExpanded, setShipmentExpanded] = useState<string | null>(null)
-  const [apaczkaServices, setApaczkaServices] = useState<Array<{ service_id: string; name: string; supplier: string }>>([])
-  const [servicesLoaded, setServicesLoaded] = useState(false)
-  const [shipmentForm, setShipmentForm] = useState<Record<string, { serviceId: string; weight: string; length: string; width: string; height: string }>>({})
-  const [shipmentLoading, setShipmentLoading] = useState<string | null>(null)
-  const [shipmentValuation, setShipmentValuation] = useState<Record<string, Record<string, { price: string; price_gross: string }>>>({})
-  const [shipmentError, setShipmentError] = useState<Record<string, string>>({})
 
   // Product form
   const [editingProduct, setEditingProduct] = useState<Partial<Product> | null>(null)
@@ -431,117 +406,6 @@ export default function AdminShopPage() {
   const updateOrderStatus = async (id: string, status: string) => {
     await supabase.from("shop_orders").update({ status, updated_at: new Date().toISOString() }).eq("id", id)
     await fetchData()
-  }
-
-  // ========== APACZKA SHIPMENT HANDLERS ==========
-  const loadApaczkaServices = async () => {
-    if (servicesLoaded) return
-    const result = await fetchApaczkaServices()
-    if (result.success && result.services) {
-      setApaczkaServices(result.services)
-    } else {
-      setShipmentError((prev) => ({ ...prev, global: result.error || "Blad ladowania serwisow" }))
-    }
-    setServicesLoaded(true)
-  }
-
-  const toggleShipmentPanel = (orderId: string) => {
-    if (shipmentExpanded === orderId) {
-      setShipmentExpanded(null)
-    } else {
-      setShipmentExpanded(orderId)
-      loadApaczkaServices()
-      if (!shipmentForm[orderId]) {
-        setShipmentForm((prev) => ({
-          ...prev,
-          [orderId]: { serviceId: "", weight: "1", length: "30", width: "25", height: "20" },
-        }))
-      }
-    }
-  }
-
-  const updateShipmentField = (orderId: string, field: string, value: string) => {
-    setShipmentForm((prev) => ({
-      ...prev,
-      [orderId]: { ...prev[orderId], [field]: value },
-    }))
-  }
-
-  const handleValuate = async (orderId: string) => {
-    const form = shipmentForm[orderId]
-    if (!form?.serviceId) {
-      setShipmentError((prev) => ({ ...prev, [orderId]: "Wybierz serwis kurierski" }))
-      return
-    }
-    setShipmentLoading(orderId)
-    setShipmentError((prev) => ({ ...prev, [orderId]: "" }))
-    const result = await valuateShipment(orderId, Number(form.serviceId), {
-      weight: Number(form.weight) || 1,
-      length: Number(form.length) || 30,
-      width: Number(form.width) || 25,
-      height: Number(form.height) || 20,
-    })
-    if (result.success && result.priceTable) {
-      setShipmentValuation((prev) => ({ ...prev, [orderId]: result.priceTable }))
-    } else {
-      setShipmentError((prev) => ({ ...prev, [orderId]: result.error || "Blad wyceny" }))
-    }
-    setShipmentLoading(null)
-  }
-
-  const handleSendShipment = async (orderId: string) => {
-    const form = shipmentForm[orderId]
-    if (!form?.serviceId) {
-      setShipmentError((prev) => ({ ...prev, [orderId]: "Wybierz serwis kurierski" }))
-      return
-    }
-    if (!confirm("Czy na pewno chcesz nadac przesylke?")) return
-    setShipmentLoading(orderId)
-    setShipmentError((prev) => ({ ...prev, [orderId]: "" }))
-    const result = await createApaczkaShipment(orderId, Number(form.serviceId), {
-      weight: Number(form.weight) || 1,
-      length: Number(form.length) || 30,
-      width: Number(form.width) || 25,
-      height: Number(form.height) || 20,
-    })
-    if (result.success) {
-      alert(`Przesylka nadana! Numer listu: ${result.waybillNumber}`)
-      setShipmentExpanded(null)
-      await fetchData()
-    } else {
-      setShipmentError((prev) => ({ ...prev, [orderId]: result.error || "Blad nadawania" }))
-    }
-    setShipmentLoading(null)
-  }
-
-  const handleDownloadWaybill = async (apaczkaOrderId: string) => {
-    const result = await fetchWaybill(apaczkaOrderId)
-    if (result.success && result.waybill) {
-      const byteCharacters = atob(result.waybill)
-      const byteNumbers = new Array(byteCharacters.length)
-      for (let i = 0; i < byteCharacters.length; i++) {
-        byteNumbers[i] = byteCharacters.charCodeAt(i)
-      }
-      const byteArray = new Uint8Array(byteNumbers)
-      const blob = new Blob([byteArray], { type: "application/pdf" })
-      const url = URL.createObjectURL(blob)
-      window.open(url, "_blank")
-    } else {
-      alert(result.error || "Blad pobierania etykiety")
-    }
-  }
-
-  const handleCancelShipment = async (orderId: string) => {
-    if (!confirm("Czy na pewno chcesz anulowac przesylke?")) return
-    setShipmentLoading(orderId)
-    const result = await cancelApaczkaShipment(orderId)
-    if (result.success) {
-      alert("Przesylka anulowana")
-      await fetchData()
-    } else {
-      alert(result.error || "Blad anulowania")
-    }
-    setShipmentLoading(null)
   }
 
   // ========== LOGIN SCREEN ==========
@@ -1165,203 +1029,7 @@ export default function AdminShopPage() {
                           </div>
                         </div>
 
-                        {/* ========== APACZKA SHIPMENT SECTION ========== */}
-                        <div className="border-t border-border pt-4 mt-4">
-                          {order.apaczka_order_id ? (
-                            /* Already shipped - show tracking info */
-                            <div className="flex flex-col gap-3">
-                              <h4 className="text-xs font-semibold text-primary uppercase tracking-wide flex items-center gap-1.5">
-                                <Truck className="w-3.5 h-3.5" />
-                                Przesylka nadana
-                              </h4>
-                              <div className="grid sm:grid-cols-2 gap-2 text-xs">
-                                {order.apaczka_waybill_number && (
-                                  <div className="text-muted-foreground">
-                                    List przewozowy: <span className="text-foreground font-medium font-mono">{order.apaczka_waybill_number}</span>
-                                  </div>
-                                )}
-                                {order.apaczka_service_id && (
-                                  <div className="text-muted-foreground">
-                                    Kurier: <span className="text-foreground font-medium">{order.apaczka_service_id}</span>
-                                  </div>
-                                )}
-                                {order.apaczka_status && (
-                                  <div className="text-muted-foreground">
-                                    Status: <Badge variant="outline" className="text-[10px] ml-1">{order.apaczka_status}</Badge>
-                                  </div>
-                                )}
-                              </div>
-                              <div className="flex flex-wrap items-center gap-2">
-                                {order.apaczka_tracking_url && (
-                                  <a
-                                    href={order.apaczka_tracking_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors"
-                                  >
-                                    <ExternalLink className="w-3 h-3" />
-                                    Sledz przesylke
-                                  </a>
-                                )}
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  className="text-xs h-7 gap-1.5 bg-transparent"
-                                  onClick={() => handleDownloadWaybill(order.apaczka_order_id!)}
-                                >
-                                  <FileText className="w-3 h-3" />
-                                  Pobierz etykiete
-                                </Button>
-                                {order.apaczka_status !== "CANCELLED" && (
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="text-xs h-7 gap-1.5 bg-transparent text-destructive hover:text-destructive"
-                                    onClick={() => handleCancelShipment(order.id)}
-                                    disabled={shipmentLoading === order.id}
-                                  >
-                                    <XCircle className="w-3 h-3" />
-                                    Anuluj przesylke
-                                  </Button>
-                                )}
-                              </div>
-                            </div>
-                          ) : (
-                            /* Not shipped - show send form */
-                            <div className="flex flex-col gap-3">
-                              <button
-                                onClick={() => toggleShipmentPanel(order.id)}
-                                className="flex items-center gap-1.5 text-xs font-semibold text-primary uppercase tracking-wide hover:text-primary/80 transition-colors w-fit"
-                              >
-                                <Truck className="w-3.5 h-3.5" />
-                                {shipmentExpanded === order.id ? "Ukryj panel nadawania" : "Nadaj przesylke"}
-                              </button>
 
-                              {shipmentExpanded === order.id && (
-                                <div className="p-4 bg-muted/20 border border-border rounded-lg flex flex-col gap-3">
-                                  {/* Service selection */}
-                                  <div className="flex flex-col gap-1.5">
-                                    <label className="text-xs text-muted-foreground font-medium">Serwis kurierski</label>
-                                    {apaczkaServices.length === 0 ? (
-                                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                                        <Loader2 className="w-3 h-3 animate-spin" />
-                                        Ladowanie serwisow...
-                                      </div>
-                                    ) : (
-                                      <select
-                                        value={shipmentForm[order.id]?.serviceId || ""}
-                                        onChange={(e) => updateShipmentField(order.id, "serviceId", e.target.value)}
-                                        className="px-2 py-1.5 bg-input border border-border rounded text-xs text-foreground"
-                                      >
-                                        <option value="">-- Wybierz kuriera --</option>
-                                        {apaczkaServices.map((s) => (
-                                          <option key={s.service_id} value={s.service_id}>
-                                            {s.supplier} - {s.name}
-                                          </option>
-                                        ))}
-                                      </select>
-                                    )}
-                                  </div>
-
-                                  {/* Package dimensions */}
-                                  <div className="grid grid-cols-4 gap-2">
-                                    <div className="flex flex-col gap-1">
-                                      <label className="text-[10px] text-muted-foreground">Waga (kg)</label>
-                                      <input
-                                        type="number"
-                                        step="0.1"
-                                        min="0.1"
-                                        value={shipmentForm[order.id]?.weight || "1"}
-                                        onChange={(e) => updateShipmentField(order.id, "weight", e.target.value)}
-                                        className="px-2 py-1.5 bg-input border border-border rounded text-xs text-foreground"
-                                      />
-                                    </div>
-                                    <div className="flex flex-col gap-1">
-                                      <label className="text-[10px] text-muted-foreground">Dlugosc (cm)</label>
-                                      <input
-                                        type="number"
-                                        min="1"
-                                        value={shipmentForm[order.id]?.length || "30"}
-                                        onChange={(e) => updateShipmentField(order.id, "length", e.target.value)}
-                                        className="px-2 py-1.5 bg-input border border-border rounded text-xs text-foreground"
-                                      />
-                                    </div>
-                                    <div className="flex flex-col gap-1">
-                                      <label className="text-[10px] text-muted-foreground">Szerokosc (cm)</label>
-                                      <input
-                                        type="number"
-                                        min="1"
-                                        value={shipmentForm[order.id]?.width || "25"}
-                                        onChange={(e) => updateShipmentField(order.id, "width", e.target.value)}
-                                        className="px-2 py-1.5 bg-input border border-border rounded text-xs text-foreground"
-                                      />
-                                    </div>
-                                    <div className="flex flex-col gap-1">
-                                      <label className="text-[10px] text-muted-foreground">Wysokosc (cm)</label>
-                                      <input
-                                        type="number"
-                                        min="1"
-                                        value={shipmentForm[order.id]?.height || "20"}
-                                        onChange={(e) => updateShipmentField(order.id, "height", e.target.value)}
-                                        className="px-2 py-1.5 bg-input border border-border rounded text-xs text-foreground"
-                                      />
-                                    </div>
-                                  </div>
-
-                                  {/* Valuation result */}
-                                  {shipmentValuation[order.id] && (
-                                    <div className="p-2 bg-green-500/10 border border-green-500/20 rounded text-xs">
-                                      <span className="text-green-400 font-medium">Wycena: </span>
-                                      {Object.entries(shipmentValuation[order.id]).map(([key, val]) => (
-                                        <span key={key} className="text-foreground ml-2">
-                                          {val.price_gross} zl brutto
-                                        </span>
-                                      ))}
-                                    </div>
-                                  )}
-
-                                  {/* Error */}
-                                  {shipmentError[order.id] && (
-                                    <div className="p-2 bg-destructive/10 border border-destructive/20 rounded text-xs text-destructive">
-                                      {shipmentError[order.id]}
-                                    </div>
-                                  )}
-
-                                  {/* Action buttons */}
-                                  <div className="flex items-center gap-2">
-                                    <Button
-                                      size="sm"
-                                      variant="outline"
-                                      className="text-xs h-7 gap-1.5 bg-transparent"
-                                      onClick={() => handleValuate(order.id)}
-                                      disabled={shipmentLoading === order.id}
-                                    >
-                                      {shipmentLoading === order.id ? (
-                                        <Loader2 className="w-3 h-3 animate-spin" />
-                                      ) : (
-                                        <Calculator className="w-3 h-3" />
-                                      )}
-                                      Wycen
-                                    </Button>
-                                    <Button
-                                      size="sm"
-                                      className="text-xs h-7 gap-1.5"
-                                      onClick={() => handleSendShipment(order.id)}
-                                      disabled={shipmentLoading === order.id || !shipmentForm[order.id]?.serviceId}
-                                    >
-                                      {shipmentLoading === order.id ? (
-                                        <Loader2 className="w-3 h-3 animate-spin" />
-                                      ) : (
-                                        <Truck className="w-3 h-3" />
-                                      )}
-                                      Nadaj przesylke
-                                    </Button>
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          )}
-                        </div>
                       </CardContent>
                     </Card>
                   ))}
