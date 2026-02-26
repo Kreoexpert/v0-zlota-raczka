@@ -10,6 +10,7 @@ import { CompareBar } from "./compare-bar"
 import { useCart } from "./cart-provider"
 import { useCompare } from "./compare-provider"
 import { Toaster, toast } from "sonner"
+import { BatteryBanner } from "./battery-banner"
 
 interface Category {
   id: string
@@ -108,6 +109,9 @@ export function ShopContent({ categories, products, initialCategory = null }: Sh
 
           {/* Main content */}
           <div className="flex-1 min-w-0">
+            {/* Category Banner */}
+            {activeCategory === "akumulatory-i-ladowarki" && <BatteryBanner />}
+
             {/* Search & Sort Bar */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-border">
               <SearchBar value={searchQuery} onChange={setSearchQuery} />
