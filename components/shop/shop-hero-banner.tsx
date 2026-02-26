@@ -29,12 +29,12 @@ export function ShopHeroBanner() {
     <section className="w-full">
       {/* Banner image */}
       <div className="relative w-full">
-        <div className="relative w-full aspect-[1400/350] md:aspect-[1400/300] lg:aspect-[1400/260]">
+        <div className="relative w-full aspect-[16/5] md:aspect-[16/4] lg:aspect-[16/3.5]">
           <Image
             src="/images/erbauer-banner.png"
             alt="Erbauer - Te narzedzia maja moc! Jedna bateria, nieograniczone mozliwosci. Zbuduj swoj zestaw, tak jak chcesz!"
             fill
-            className="object-cover object-center"
+            className="object-cover object-top"
             priority
             sizes="100vw"
           />
@@ -43,14 +43,14 @@ export function ShopHeroBanner() {
 
       {/* Features row */}
       <div className="bg-background border-b border-border">
-        <div className="container mx-auto px-4 py-8 md:py-10">
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5 lg:gap-8">
+        <div className="container mx-auto px-4 py-10 md:py-12">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
             {features.map((feature, i) => (
-              <div key={i} className="flex flex-col items-center text-center gap-3">
-                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#3d4f5f]">
-                  <Check className="w-6 h-6 text-white" strokeWidth={2.5} />
+              <div key={i} className="flex flex-col items-center text-center gap-4">
+                <div className="flex items-center justify-center w-14 h-14 rounded-full bg-[#3d4f5f] shrink-0">
+                  <Check className="w-7 h-7 text-white" strokeWidth={3} />
                 </div>
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1.5">
                   <p className="text-sm font-bold text-foreground leading-snug">
                     {feature.title}
                   </p>
