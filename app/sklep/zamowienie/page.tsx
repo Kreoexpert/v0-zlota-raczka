@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer"
 import { OrderForm } from "@/components/shop/order-form"
 
 export const metadata: Metadata = {
-  title: "Zamowienie | Sklep Worcraft",
+  title: "Zamowienie | Sklep z elektronarzedziami",
   description: "Formularz zamowienia - podaj dane dostawy i zaplac",
 }
 

@@ -128,6 +128,7 @@ export default function AdminShopPage() {
     model: "",
     voltage: "",
     power: "",
+    brand: "",
     is_available: true,
     is_featured: false,
   })
@@ -240,9 +241,9 @@ export default function AdminShopPage() {
   const resetProductForm = () => {
     setEditingProduct(null)
     setProductForm({
-      name: "", slug: "", category_id: "", description: "", full_description: "",
-      price: "", original_price: "", model: "", voltage: "", power: "",
-      is_available: true, is_featured: false,
+  name: "", slug: "", category_id: "", description: "", full_description: "",
+  price: "", original_price: "", model: "", voltage: "", power: "", brand: "",
+  is_available: true, is_featured: false,
     })
     setSpecRows([{ key: "", value: "" }])
     setProductImages([])
@@ -261,6 +262,7 @@ export default function AdminShopPage() {
       model: product.model || "",
       voltage: product.voltage || "",
       power: product.power || "",
+      brand: product.brand || "",
       is_available: product.is_available,
       is_featured: product.is_featured,
     })
@@ -287,7 +289,7 @@ export default function AdminShopPage() {
       is_featured: productForm.is_featured,
       specifications: rowsToSpecs(specRows),
       images: productImages,
-      brand: "Worcraft",
+      brand: productForm.brand || "DeWalt",
     }
 
     if (editingProduct?.id) {
@@ -466,7 +468,7 @@ export default function AdminShopPage() {
                           value={productForm.name}
                           onChange={(e) => setProductForm({ ...productForm, name: e.target.value, slug: generateSlug(e.target.value) })}
                           className="bg-input text-foreground"
-                          placeholder="np. Worcraft CID-S20Li Wkretarka udarowa"
+                          placeholder="np. DeWalt DCD791 Wiertarko-wkretarka"
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
@@ -491,12 +493,26 @@ export default function AdminShopPage() {
                         </select>
                       </div>
                       <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Marka *</Label>
+                        <select
+                          value={productForm.brand}
+                          onChange={(e) => setProductForm({ ...productForm, brand: e.target.value })}
+                          className="bg-input text-foreground rounded-md border border-border px-3 py-2 text-sm"
+                        >
+                          <option value="">Wybierz marke</option>
+                          <option value="DeWalt">DeWalt</option>
+                          <option value="Makita">Makita</option>
+                          <option value="Bosch">Bosch</option>
+                          <option value="Milwaukee">Milwaukee</option>
+                        </select>
+                      </div>
+                      <div className="flex flex-col gap-1.5">
                         <Label className="text-muted-foreground text-xs">Model</Label>
                         <Input
                           value={productForm.model}
                           onChange={(e) => setProductForm({ ...productForm, model: e.target.value })}
                           className="bg-input text-foreground"
-                          placeholder="np. CID-S20Li"
+                          placeholder="np. DCD791"
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">

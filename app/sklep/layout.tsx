@@ -1,15 +1,17 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Sklep Worcraft | Elektronarzedzia profesjonalne",
+  title: "Sklep z elektronarzedziami | DeWalt, Makita, Bosch, Milwaukee",
   description:
-    "Sklep z elektronarzedziami Worcraft. Wiertarki, szlifierki, pilarki akumulatorowe 20V. Profesjonalne narzedzia w najlepszych cenach z dostawa.",
+    "Sklep z profesjonalnymi elektronarzedziami DeWalt, Makita, Bosch, Milwaukee. Wiertarki, szlifierki, pilarki akumulatorowe. Najlepsze ceny z dostawa.",
   keywords: [
-    "elektronarzedzia Worcraft",
+    "elektronarzedzia DeWalt",
+    "elektronarzedzia Makita",
+    "elektronarzedzia Bosch",
+    "elektronarzedzia Milwaukee",
     "wiertarki akumulatorowe",
     "szlifierki katowe",
     "pilarki tarczowe",
-    "narzedzia 20V",
     "sklep z narzedziami Warszawa",
   ],
 }
