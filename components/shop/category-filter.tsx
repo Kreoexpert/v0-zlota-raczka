@@ -48,7 +48,7 @@ export function CategoryFilter({ categories, activeCategory, onCategoryChange }:
                 className={cn(
                   "text-left py-3 text-base transition-colors",
                   isActive
-                    ? "text-foreground font-bold"
+                    ? "text-primary font-bold"
                     : "text-foreground/80 hover:text-foreground font-normal"
                 )}
               >
