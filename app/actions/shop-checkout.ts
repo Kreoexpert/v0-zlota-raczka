@@ -2,17 +2,16 @@
 
 import { stripe } from "@/lib/stripe"
 import { createClient } from "@/lib/supabase/server"
-// Inline shipping logic to avoid shared module issues with client components
+// InPost shipping prices (no external API)
 const SHIPPING_PRICES: Record<string, { price: number; courier: string; name: string; type: string }> = {
-  "orlen-punkt": { price: 11.97, courier: "Orlen Paczka", name: "Punkt-Punkt", type: "point" },
-  "dpd-pickup": { price: 13.10, courier: "DPD", name: "Pickup Punkt-Punkt", type: "point" },
-  "pocztex-kurier": { price: 16.47, courier: "Pocztex", name: "Kurier Drzwi-Drzwi", type: "door" },
-  "inpost-kurier": { price: 16.53, courier: "InPost", name: "Kurier", type: "door" },
-  "dhl-pop": { price: 16.74, courier: "DHL", name: "POP Do punktu", type: "point" },
-  "gls-drzwi": { price: 17.76, courier: "GLS", name: "Drzwi-Drzwi", type: "door" },
-  "dhl-parcel": { price: 21.86, courier: "DHL", name: "Parcel Kurier", type: "door" },
-  "fedex-kurier": { price: 22.68, courier: "FedEx", name: "Kurier", type: "door" },
-  "ups-standard": { price: 32.75, courier: "UPS", name: "Standard Kurier", type: "door" },
+  "inpost-pp-mini": { price: 11.99, courier: "InPost", name: "Paczkomat-Paczkomat Mini", type: "paczkomat" },
+  "inpost-pp-mala": { price: 16.99, courier: "InPost", name: "Paczkomat-Paczkomat Mala", type: "paczkomat" },
+  "inpost-pp-srednia": { price: 18.99, courier: "InPost", name: "Paczkomat-Paczkomat Srednia", type: "paczkomat" },
+  "inpost-pp-duza": { price: 20.99, courier: "InPost", name: "Paczkomat-Paczkomat Duza", type: "paczkomat" },
+  "inpost-pd-mini": { price: 14.99, courier: "InPost", name: "Paczkomat-Dom Mini", type: "dom" },
+  "inpost-pd-mala": { price: 19.99, courier: "InPost", name: "Paczkomat-Dom Mala", type: "dom" },
+  "inpost-pd-srednia": { price: 20.99, courier: "InPost", name: "Paczkomat-Dom Srednia", type: "dom" },
+  "inpost-pd-duza": { price: 25.99, courier: "InPost", name: "Paczkomat-Dom Duza", type: "dom" },
 }
 const FREE_SHIPPING_THRESHOLD_SERVER = 500
 
@@ -80,7 +79,7 @@ export async function createCheckoutSession(
     const product = products.find((p) => p.id === item.productId)!
     return sum + product.price * item.quantity
   }, 0)
-  const shippingOptionId = customer.shippingOptionId || "orlen-punkt"
+  const shippingOptionId = customer.shippingOptionId || "inpost-pp-mala"
   const shippingOption = getShippingOption(shippingOptionId)
   const shippingCost = getShippingCost(shippingOptionId, subtotal)
   const total = subtotal + shippingCost

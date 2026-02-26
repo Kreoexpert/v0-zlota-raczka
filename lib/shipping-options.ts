@@ -2,20 +2,22 @@ export interface ShippingOption {
   id: string
   courier: string
   name: string
-  type: "door" | "point"
+  description: string
+  type: "paczkomat" | "dom"
   price: number // brutto w zl
 }
 
 export const SHIPPING_OPTIONS: ShippingOption[] = [
-  { id: "orlen-punkt", courier: "Orlen Paczka", name: "Punkt-Punkt", type: "point", price: 11.97 },
-  { id: "dpd-pickup", courier: "DPD", name: "Pickup Punkt-Punkt", type: "point", price: 13.10 },
-  { id: "pocztex-kurier", courier: "Pocztex", name: "Kurier Drzwi-Drzwi", type: "door", price: 16.47 },
-  { id: "inpost-kurier", courier: "InPost", name: "Kurier", type: "door", price: 16.53 },
-  { id: "dhl-pop", courier: "DHL", name: "POP Do punktu", type: "point", price: 16.74 },
-  { id: "gls-drzwi", courier: "GLS", name: "Drzwi-Drzwi", type: "door", price: 17.76 },
-  { id: "dhl-parcel", courier: "DHL", name: "Parcel Kurier", type: "door", price: 21.86 },
-  { id: "fedex-kurier", courier: "FedEx", name: "Kurier", type: "door", price: 22.68 },
-  { id: "ups-standard", courier: "UPS", name: "Standard Kurier", type: "door", price: 32.75 },
+  // Paczkomat - Paczkomat
+  { id: "inpost-pp-mini", courier: "InPost", name: "Paczkomat - Paczkomat", description: "Mini: max. 4 x 23 x 40 cm do 3 kg", type: "paczkomat", price: 11.99 },
+  { id: "inpost-pp-mala", courier: "InPost", name: "Paczkomat - Paczkomat", description: "Mala: max. 8 x 38 x 64 cm do 25 kg", type: "paczkomat", price: 16.99 },
+  { id: "inpost-pp-srednia", courier: "InPost", name: "Paczkomat - Paczkomat", description: "Srednia: max. 19 x 38 x 64 cm do 25 kg", type: "paczkomat", price: 18.99 },
+  { id: "inpost-pp-duza", courier: "InPost", name: "Paczkomat - Paczkomat", description: "Duza: max. 41 x 38 x 64 cm do 25 kg", type: "paczkomat", price: 20.99 },
+  // Paczkomat - Dom
+  { id: "inpost-pd-mini", courier: "InPost", name: "Paczkomat - Dom", description: "Mini: max. 4 x 23 x 40 cm do 3 kg", type: "dom", price: 14.99 },
+  { id: "inpost-pd-mala", courier: "InPost", name: "Paczkomat - Dom", description: "Mala: max. 8 x 38 x 64 cm do 25 kg", type: "dom", price: 19.99 },
+  { id: "inpost-pd-srednia", courier: "InPost", name: "Paczkomat - Dom", description: "Srednia: max. 19 x 38 x 64 cm do 25 kg", type: "dom", price: 20.99 },
+  { id: "inpost-pd-duza", courier: "InPost", name: "Paczkomat - Dom", description: "Duza: max. 41 x 38 x 64 cm do 25 kg", type: "dom", price: 25.99 },
 ]
 
 export const FREE_SHIPPING_THRESHOLD = 500

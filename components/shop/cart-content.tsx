@@ -28,8 +28,8 @@ export function CartContent() {
   }
 
   const isFreeShipping = totalPrice >= FREE_SHIPPING_THRESHOLD
-  const cheapestShipping = SHIPPING_OPTIONS.reduce((min, o) => o.price < min.price ? o : min, SHIPPING_OPTIONS[0])
-  const shippingCost = isFreeShipping ? 0 : cheapestShipping.price
+  const cheapestPrice = Math.min(...SHIPPING_OPTIONS.map((o) => o.price))
+  const shippingCost = isFreeShipping ? 0 : cheapestPrice
   const grandTotal = totalPrice + shippingCost
 
   return (
@@ -123,9 +123,9 @@ export function CartContent() {
             </div>
             <div className="flex items-center justify-between">
               <div className="flex flex-col">
-                <span className="text-muted-foreground">Dostawa</span>
+                <span className="text-muted-foreground">Dostawa InPost</span>
                 {!isFreeShipping && (
-                  <span className="text-[10px] text-muted-foreground">od {cheapestShipping.price.toFixed(2)} zl ({cheapestShipping.courier})</span>
+                  <span className="text-[10px] text-muted-foreground">od {cheapestPrice.toFixed(2)} zl</span>
                 )}
               </div>
               <span className="text-foreground">
