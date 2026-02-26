@@ -88,6 +88,34 @@ export default async function ShopPage() {
           </div>
         </section>
 
+        {/* Photo Banner */}
+        <section className="border-b border-border">
+          <div className="container mx-auto px-4 py-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+              {[
+                { src: "/images/erbauer/erbauer-drill.png", alt: "Wiertarko-wkretarka Erbauer EXT 18V w akcji", label: "wiertarki" },
+                { src: "/images/erbauer/erbauer-sander.png", alt: "Szlifierka oscylacyjna Erbauer EXT 18V", label: "szlifierki" },
+                { src: "/images/erbauer/erbauer-nailer.png", alt: "Gwozdziarka Erbauer EXT Brushless 18V", label: "gwozdziarki" },
+                { src: "/images/erbauer/erbauer-saw.png", alt: "Pilarka tarczowa Erbauer EXT 18V", label: "pilarki" },
+              ].map((img, i) => (
+                <div key={i} className="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <span className="absolute bottom-4 left-4 text-sm md:text-base font-bold text-white tracking-wide">
+                    {img.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Products */}
         <ShopContent categories={categories} products={products} />
       </main>
