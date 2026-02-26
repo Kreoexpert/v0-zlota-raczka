@@ -59,6 +59,28 @@ const categoryBanners: Record<string, CategoryBannerData> = {
       },
     ],
   },
+  "zakretarki": {
+    title: "Zakrętarki udarowe Erbauer EXT 18V",
+    description:
+      "Zakrętarki udarowe Erbauer EXT 18V łączą kompaktową konstrukcję z imponującą siłą dokręcania. Bezszczotkowy silnik zapewnia większy moment obrotowy i dłuższą żywotność. Idealne do prac montażowych, motoryzacyjnych i budowlanych - od wkręcania śrub po odkręcanie opornych nakrętek.",
+    images: [
+      {
+        src: "/images/cat-zakretarki-zestaw.png",
+        alt: "Zakrętarka udarowa Erbauer EXT 18V z dwoma akumulatorami 4.0Ah i ładowarką",
+        label: "Zestaw z ładowarką",
+      },
+      {
+        src: "/images/cat-zakretarki-solo.png",
+        alt: "Zakrętarka udarowa Erbauer EXT 18V z akumulatorem 4.0Ah",
+        label: "Zakrętarka udarowa",
+      },
+      {
+        src: "/images/cat-zakretarki-auto.png",
+        alt: "Klucz udarowy Erbauer EXT 18V przy pracy pod maską samochodu",
+        label: "Klucz udarowy",
+      },
+    ],
+  },
 }
 
 interface CategoryBannerProps {
