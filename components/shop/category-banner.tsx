@@ -125,6 +125,28 @@ const categoryBanners: Record<string, CategoryBannerData> = {
       },
     ],
   },
+  "pily-i-wyrzynarki": {
+    title: "Piły i wyrzynarki Erbauer EXT 18V",
+    description:
+      "Wyrzynarki, piły szablaste i piły stołowe Erbauer EXT 18V to narzędzia do precyzyjnego i szybkiego cięcia. Wyrzynarki z regulacją prędkości i wahadłowym ruchem brzeszczotu idealnie sprawdzą się przy cięciu krzywoliniowym. Piły szablaste poradzą sobie z rozbiórką i cięciem w trudno dostępnych miejscach. Piła stołowa Brushless zapewnia powtarzalne, dokładne cięcia w warsztacie.",
+    images: [
+      {
+        src: "/images/cat-pily-wyrzynarka.png",
+        alt: "Wyrzynarka Erbauer EXT 18V przy cięciu deski drewnianej",
+        label: "Wyrzynarka",
+      },
+      {
+        src: "/images/cat-pily-szablasta.png",
+        alt: "Piła szablasta Erbauer EXT 18V przy cięciu drewnianej palety",
+        label: "Piła szablasta",
+      },
+      {
+        src: "/images/cat-pily-stolowa.png",
+        alt: "Piła stołowa Erbauer Brushless w warsztacie stolarskim",
+        label: "Piła stołowa",
+      },
+    ],
+  },
 }
 
 interface CategoryBannerProps {
