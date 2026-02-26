@@ -41,44 +41,6 @@ export default async function ShopPage() {
               />
             </div>
           </div>
-
-          {/* Brand logos */}
-          <div className="container mx-auto px-4 py-6">
-            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14">
-              <Image
-                src="/images/brands/dewalt-logo.png"
-                alt="DeWalt"
-                width={140}
-                height={50}
-                className="h-8 md:h-11 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity"
-                style={{ width: "auto" }}
-              />
-              <Image
-                src="/images/brands/makita-logo.png"
-                alt="Makita"
-                width={140}
-                height={50}
-                className="h-8 md:h-11 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity"
-                style={{ width: "auto" }}
-              />
-              <Image
-                src="/images/brands/bosch-logo.png"
-                alt="Bosch"
-                width={140}
-                height={50}
-                className="h-8 md:h-11 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity"
-                style={{ width: "auto" }}
-              />
-              <Image
-                src="/images/brands/milwaukee-logo.png"
-                alt="Milwaukee"
-                width={140}
-                height={50}
-                className="h-8 md:h-11 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity"
-                style={{ width: "auto" }}
-              />
-            </div>
-          </div>
         </section>
 
         {/* Products */}
