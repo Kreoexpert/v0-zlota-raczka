@@ -1,5 +1,6 @@
+"use client"
+
 import Image from "next/image"
-import Link from "next/link"
 
 const categoryImages = [
   {
@@ -28,14 +29,28 @@ const categoryImages = [
   },
 ]
 
-export function CategoryImageCards() {
+interface CategoryImageCardsProps {
+  onCategoryChange: (slug: string) => void
+}
+
+export function CategoryImageCards({ onCategoryChange }: CategoryImageCardsProps) {
+  const handleClick = (slug: string) => {
+    onCategoryChange(slug)
+
+    // Smooth scroll to the products section
+    const productsSection = document.getElementById("shop-products")
+    if (productsSection) {
+      productsSection.scrollIntoView({ behavior: "smooth", block: "start" })
+    }
+  }
+
   return (
     <div className="container mx-auto px-4">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {categoryImages.map((item) => (
-          <Link
+          <button
             key={item.categorySlug}
-            href={`/sklep?kategoria=${item.categorySlug}`}
+            onClick={() => handleClick(item.categorySlug)}
             className="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Image
@@ -53,7 +68,7 @@ export function CategoryImageCards() {
                 {item.label}
               </p>
             </div>
-          </Link>
+          </button>
         ))}
       </div>
     </div>

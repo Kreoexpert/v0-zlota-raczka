@@ -4,6 +4,7 @@ import { useState, useMemo } from "react"
 import { Package } from "lucide-react"
 import { ProductCard, type Product } from "./product-card"
 import { CategoryFilter } from "./category-filter"
+import { CategoryImageCards } from "./category-image-cards"
 
 import { SearchBar } from "./search-bar"
 import { SortSelect, type SortOption } from "./sort-select"
@@ -95,7 +96,12 @@ export function ShopContent({ categories, products }: ShopContentProps) {
     <>
       <Toaster position="bottom-right" richColors />
 
-      <section className="container mx-auto px-4 py-8 md:py-12">
+      {/* Category image cards - full width row */}
+      <div className="bg-background py-8 md:py-10 border-b border-border">
+        <CategoryImageCards onCategoryChange={setActiveCategory} />
+      </div>
+
+      <section id="shop-products" className="container mx-auto px-4 py-8 md:py-12 scroll-mt-24">
         <div className="flex flex-col lg:flex-row lg:gap-10">
           {/* Sidebar */}
           <aside className="w-full lg:w-64 shrink-0 mb-8 lg:mb-0">

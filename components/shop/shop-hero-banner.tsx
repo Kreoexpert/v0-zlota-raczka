@@ -1,6 +1,5 @@
 import Image from "next/image"
 import { Check } from "lucide-react"
-import { CategoryImageCards } from "./category-image-cards"
 
 const features = [
   {
@@ -67,10 +66,6 @@ export function ShopHeroBanner() {
         </div>
       </div>
 
-      {/* Category image cards */}
-      <div className="bg-background py-8 md:py-10 border-b border-border">
-        <CategoryImageCards />
-      </div>
     </section>
   )
 }
