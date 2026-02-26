@@ -147,7 +147,6 @@ export async function POST(request: NextRequest) {
       return_url: `${baseUrl}/sklep/zamowienie/powrot?session_id={CHECKOUT_SESSION_ID}`,
       line_items: lineItems,
       mode: "payment",
-      automatic_payment_methods: { enabled: true },
       metadata: {
         order_id: order.id,
         order_number: orderNumber,
