@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return { title: "Produkt nie znaleziony" }
 
   return {
-    title: `${product.name} | Sklep Worcraft`,
+    title: `${product.name} | Sklep Erbauer`,
     description: product.description || `${product.brand} ${product.model} - kup w sklepie Zlota Raczka`,
   }
 }

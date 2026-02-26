@@ -19,8 +19,8 @@ export function SortSelect({ value, onChange }: SortSelectProps) {
         className="bg-input border border-border rounded-lg text-sm text-foreground py-2.5 px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-ring appearance-none cursor-pointer"
       >
         <option value="newest">Najnowsze</option>
-        <option value="price-asc">Cena: od najnizszej</option>
-        <option value="price-desc">Cena: od najwyzszej</option>
+        <option value="price-asc">Cena: od najniższej</option>
+        <option value="price-desc">Cena: od najwyższej</option>
         <option value="name-asc">Nazwa: A-Z</option>
       </select>
     </div>

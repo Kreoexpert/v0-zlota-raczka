@@ -1,5 +1,7 @@
 "use client"
 
+import { useState } from "react"
+import { ChevronUp, ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface Category {
@@ -17,55 +19,45 @@ interface CategoryFilterProps {
 }
 
 export function CategoryFilter({ categories, activeCategory, onCategoryChange }: CategoryFilterProps) {
+  const [isOpen, setIsOpen] = useState(true)
+
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5">
-      {/* All categories tile */}
+    <div className="border-t border-foreground/80">
+      {/* Header */}
       <button
-        onClick={() => onCategoryChange(null)}
-        className={cn(
-          "group relative flex flex-col items-center justify-center gap-1.5 px-4 py-4 rounded-xl border text-center transition-all duration-200",
-          activeCategory === null
-            ? "bg-primary/10 border-primary text-primary ring-1 ring-primary/20"
-            : "bg-card border-border text-muted-foreground hover:border-primary/40 hover:text-foreground hover:bg-card/80"
-        )}
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex w-full items-center justify-between py-5"
       >
-        <span className="text-sm font-semibold leading-tight">Wszystkie</span>
-        <span className={cn(
-          "text-[10px] uppercase tracking-wider font-medium",
-          activeCategory === null ? "text-primary/70" : "text-muted-foreground/60"
-        )}>
-          {categories.length} {categories.length === 1 ? "kategoria" : categories.length < 5 ? "kategorie" : "kategorii"}
-        </span>
+        <span className="text-base font-bold text-foreground lowercase">kategorie</span>
+        {isOpen ? (
+          <ChevronUp className="w-5 h-5 text-foreground" />
+        ) : (
+          <ChevronDown className="w-5 h-5 text-foreground" />
+        )}
       </button>
 
-      {/* Individual category tiles */}
-      {categories.map((category) => {
-        const isActive = activeCategory === category.slug
-        return (
-          <button
-            key={category.id}
-            onClick={() => onCategoryChange(category.slug)}
-            className={cn(
-              "group relative flex flex-col items-center justify-center gap-1.5 px-4 py-4 rounded-xl border text-center transition-all duration-200",
-              isActive
-                ? "bg-primary/10 border-primary text-primary ring-1 ring-primary/20"
-                : "bg-card border-border text-muted-foreground hover:border-primary/40 hover:text-foreground hover:bg-card/80"
-            )}
-          >
-            <span className="text-sm font-semibold leading-tight line-clamp-2">
-              {category.name}
-            </span>
-            {category.description && (
-              <span className={cn(
-                "text-[10px] leading-tight line-clamp-1",
-                isActive ? "text-primary/70" : "text-muted-foreground/60"
-              )}>
-                {category.description}
-              </span>
-            )}
-          </button>
-        )
-      })}
+      {/* Category list */}
+      {isOpen && (
+        <div className="flex flex-col pb-4">
+          {categories.map((category) => {
+            const isActive = activeCategory === category.slug
+            return (
+              <button
+                key={category.id}
+                onClick={() => onCategoryChange(isActive ? null : category.slug)}
+                className={cn(
+                  "text-left py-3 text-base transition-colors",
+                  isActive
+                    ? "text-primary font-bold"
+                    : "text-foreground/80 hover:text-foreground font-normal"
+                )}
+              >
+                {category.name.toLowerCase()}
+              </button>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

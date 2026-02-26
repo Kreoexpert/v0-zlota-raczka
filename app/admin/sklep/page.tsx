@@ -287,7 +287,7 @@ export default function AdminShopPage() {
       is_featured: productForm.is_featured,
       specifications: rowsToSpecs(specRows),
       images: productImages,
-      brand: "Worcraft",
+      brand: "Erbauer",
     }
 
     if (editingProduct?.id) {
@@ -466,7 +466,7 @@ export default function AdminShopPage() {
                           value={productForm.name}
                           onChange={(e) => setProductForm({ ...productForm, name: e.target.value, slug: generateSlug(e.target.value) })}
                           className="bg-input text-foreground"
-                          placeholder="np. Worcraft CID-S20Li Wkretarka udarowa"
+                          placeholder="np. Erbauer EXT Wkretarka udarowa 18V"
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">

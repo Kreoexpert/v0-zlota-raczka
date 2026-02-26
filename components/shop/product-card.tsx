@@ -77,7 +77,7 @@ export function ProductCard({ product, onAddToCart, onToggleCompare, isInCompare
           )}
           {!product.is_available && (
             <Badge variant="secondary" className="text-xs">
-              Niedostepny
+              Niedostępny
             </Badge>
           )}
         </div>
@@ -139,7 +139,7 @@ export function ProductCard({ product, onAddToCart, onToggleCompare, isInCompare
             }}
           >
             <ShoppingCart className="w-4 h-4" />
-            <span>{product.is_available ? "Do koszyka" : "Niedostepny"}</span>
+            <span>{product.is_available ? "Do koszyka" : "Niedostępny"}</span>
           </Button>
           <Button
             size="sm"
@@ -149,7 +149,7 @@ export function ProductCard({ product, onAddToCart, onToggleCompare, isInCompare
               e.preventDefault()
               onToggleCompare?.(product)
             }}
-            title="Porownaj"
+            title="Porównaj"
           >
             {isInCompare ? <Check className="w-4 h-4" /> : <GitCompareArrows className="w-4 h-4" />}
           </Button>
