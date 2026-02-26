@@ -52,7 +52,7 @@ export function UnderConstructionPopup() {
             Sklep w budowie
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mb-6">
-            Pracujemy nad sklepem, aby dostarczyc Ci najlepsze elektronarzedzia Worcraft. Mozesz juz przegladac produkty!
+            Pracujemy nad sklepem, aby dostarczyc Ci najlepsze elektronarzedzia. Mozesz juz przegladac produkty!
           </p>
 
           {/* Progress section */}

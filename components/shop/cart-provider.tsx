@@ -20,7 +20,7 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined)
 
-const CART_STORAGE_KEY = "worcraft-cart"
+const CART_STORAGE_KEY = "zlotaraczka-cart"
 
 function loadCart(): CartItem[] {
   if (typeof window === "undefined") return []
