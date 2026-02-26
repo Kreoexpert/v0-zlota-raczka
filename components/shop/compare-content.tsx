@@ -17,11 +17,11 @@ export function CompareContent() {
       <div className="flex flex-col items-center justify-center py-20 gap-6">
         <GitCompareArrows className="w-20 h-20 text-muted-foreground/20" />
         <h2 className="text-xl font-semibold text-foreground">
-          Wybierz co najmniej 2 produkty do porownania
+          Wybierz 2 produkty do porownania
         </h2>
         <p className="text-muted-foreground text-center max-w-md">
           {items.length === 0
-            ? "Dodaj produkty do porownania klikajac ikone porownania na karcie produktu."
+            ? "Dodaj produkty do porownania klikajac ikone porownania na karcie produktu lub na stronie produktu."
             : "Dodaj jeszcze jeden produkt, aby moc je porownac."}
         </p>
         <Link href="/sklep">

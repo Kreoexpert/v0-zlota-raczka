@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useCart } from "./cart-provider"
+import { SHIPPING_OPTIONS, FREE_SHIPPING_THRESHOLD } from "@/lib/shipping-options"
 
 export function CartContent() {
   const { items, removeItem, updateQuantity, totalPrice, totalItems } = useCart()
@@ -26,7 +27,9 @@ export function CartContent() {
     )
   }
 
-  const shippingCost = totalPrice >= 500 ? 0 : 25
+  const isFreeShipping = totalPrice >= FREE_SHIPPING_THRESHOLD
+  const cheapestShipping = SHIPPING_OPTIONS.reduce((min, o) => o.price < min.price ? o : min, SHIPPING_OPTIONS[0])
+  const shippingCost = isFreeShipping ? 0 : cheapestShipping.price
   const grandTotal = totalPrice + shippingCost
 
   return (
@@ -119,18 +122,23 @@ export function CartContent() {
               <span className="text-foreground">{totalPrice.toFixed(2)} zl</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">Dostawa</span>
+              <div className="flex flex-col">
+                <span className="text-muted-foreground">Dostawa</span>
+                {!isFreeShipping && (
+                  <span className="text-[10px] text-muted-foreground">od {cheapestShipping.price.toFixed(2)} zl ({cheapestShipping.courier})</span>
+                )}
+              </div>
               <span className="text-foreground">
-                {shippingCost === 0 ? (
+                {isFreeShipping ? (
                   <span className="text-green-500 font-medium">Gratis</span>
                 ) : (
-                  `${shippingCost.toFixed(2)} zl`
+                  `od ${shippingCost.toFixed(2)} zl`
                 )}
               </span>
             </div>
-            {shippingCost > 0 && (
+            {!isFreeShipping && (
               <p className="text-xs text-muted-foreground">
-                Darmowa dostawa od 500 zl (brakuje {(500 - totalPrice).toFixed(2)} zl)
+                Darmowa dostawa od {FREE_SHIPPING_THRESHOLD} zl (brakuje {(FREE_SHIPPING_THRESHOLD - totalPrice).toFixed(2)} zl). Wybierz kuriera przy zamowieniu.
               </p>
             )}
             <div className="border-t border-border pt-3 mt-1">

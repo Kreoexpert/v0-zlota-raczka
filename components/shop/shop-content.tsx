@@ -9,7 +9,7 @@ import { CategoryBanner } from "./category-banner"
 
 import { SearchBar } from "./search-bar"
 import { SortSelect, type SortOption } from "./sort-select"
-import { CompareBar } from "./compare-bar"
+
 import { useCart } from "./cart-provider"
 import { useCompare } from "./compare-provider"
 import { Toaster, toast } from "sonner"
@@ -85,8 +85,9 @@ export function ShopContent({ categories, products }: ShopContentProps) {
   }
 
   const handleToggleCompare = (product: Product) => {
+    const wasInCompare = isInCompare(product.id)
     toggleItem(product)
-    if (isInCompare(product.id)) {
+    if (wasInCompare) {
       toast.info(`${product.model || product.name} usunięto z porównania`)
     } else {
       toast.success(`${product.model || product.name} dodano do porównania`)
@@ -172,7 +173,6 @@ export function ShopContent({ categories, products }: ShopContentProps) {
         </div>
       </section>
 
-      <CompareBar />
     </>
   )
 }

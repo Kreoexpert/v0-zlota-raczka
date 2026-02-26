@@ -265,7 +265,7 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
             <div className="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-border">
               <div className="flex flex-col items-center gap-1.5 text-center">
                 <Truck className="w-5 h-5 text-primary" />
-                <span className="text-xs text-muted-foreground leading-tight">Darmowa dostawa od 500 zł</span>
+                <span className="text-xs text-muted-foreground leading-tight">Dostawa od 11,97 zl / gratis od 500 zl</span>
               </div>
               <div className="flex flex-col items-center gap-1.5 text-center">
                 <Shield className="w-5 h-5 text-primary" />
