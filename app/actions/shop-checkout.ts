@@ -132,6 +132,7 @@ export async function createCheckoutSession(
     redirect_on_completion: "never",
     line_items: lineItems,
     mode: "payment",
+    payment_method_types: ["card", "blik", "p24"],
     metadata: {
       order_id: order.id,
       order_number: orderNumber,

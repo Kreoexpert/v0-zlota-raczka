@@ -116,7 +116,7 @@ export function OrderForm() {
 
   if (step === "payment" && clientSecret) {
     return (
-      <div className="max-w-2xl mx-auto">
+      <div className="max-w-3xl mx-auto">
         <button
           onClick={() => setStep("form")}
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6"
@@ -125,7 +125,7 @@ export function OrderForm() {
           Powrot do formularza
         </button>
         <h2 className="text-lg font-bold text-foreground mb-4">Platnosc</h2>
-        <div className="bg-card border border-border rounded-lg p-4 overflow-hidden">
+        <div className="bg-card border border-border rounded-lg p-4 min-h-[600px]">
           <EmbeddedCheckoutProvider
             stripe={stripePromise}
             options={{
@@ -133,7 +133,7 @@ export function OrderForm() {
               onComplete: handleComplete,
             }}
           >
-            <EmbeddedCheckout />
+            <EmbeddedCheckout className="min-h-[550px]" />
           </EmbeddedCheckoutProvider>
         </div>
       </div>
