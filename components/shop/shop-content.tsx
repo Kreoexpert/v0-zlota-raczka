@@ -99,28 +99,50 @@ export function ShopContent({ categories, products }: ShopContentProps) {
       <Toaster position="bottom-right" richColors />
 
       {/* Category image cards - full width row */}
-      <div className="bg-background py-8 md:py-10 border-b border-border">
+      <div className="bg-background py-6 md:py-10 border-b border-border">
         <CategoryImageCards onCategoryChange={setActiveCategory} />
       </div>
 
-      <section id="shop-products" className="container mx-auto px-4 py-8 md:py-12 scroll-mt-24">
+      <section id="shop-products" className="container mx-auto px-4 py-6 md:py-12 scroll-mt-24">
+        {/* Search & Sort Bar - always at top, full width */}
+        <div className="flex flex-col gap-3 mb-6 pb-5 border-b border-border">
+          <div className="flex items-center gap-3">
+            <div className="flex-1 min-w-0">
+              <SearchBar value={searchQuery} onChange={setSearchQuery} />
+            </div>
+            <SortSelect value={sortBy} onChange={setSortBy} />
+          </div>
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-muted-foreground">
+              {filteredProducts.length === 0
+                ? "Brak produktów"
+                : `${filteredProducts.length} ${
+                    filteredProducts.length === 1
+                      ? "produkt"
+                      : filteredProducts.length < 5
+                      ? "produkty"
+                      : "produktów"
+                  }`}
+            </p>
+            {activeCategory && (
+              <button
+                onClick={() => setActiveCategory(null)}
+                className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
+              >
+                Wyczysc filtr
+              </button>
+            )}
+          </div>
+        </div>
+
         <div className="flex flex-col lg:flex-row lg:gap-10">
-          {/* Sidebar */}
-          <aside className="w-full lg:w-64 shrink-0 mb-8 lg:mb-0">
+          {/* Sidebar - hidden on mobile, visible on desktop */}
+          <aside className="hidden lg:block w-64 shrink-0">
             <CategoryFilter
               categories={categories}
               activeCategory={activeCategory}
               onCategoryChange={setActiveCategory}
             />
-
-            {activeCategory && (
-              <button
-                onClick={() => setActiveCategory(null)}
-                className="mt-4 text-sm text-primary hover:text-primary/80 font-medium transition-colors"
-              >
-                Wyczyść filtr
-              </button>
-            )}
           </aside>
 
           {/* Main content */}
@@ -128,28 +150,9 @@ export function ShopContent({ categories, products }: ShopContentProps) {
             {/* Category Banner */}
             <CategoryBanner categorySlug={activeCategory} />
 
-            {/* Search & Sort Bar */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-border">
-              <SearchBar value={searchQuery} onChange={setSearchQuery} />
-              <div className="flex items-center gap-4">
-                <p className="text-sm text-muted-foreground whitespace-nowrap">
-                  {filteredProducts.length === 0
-                    ? "Brak produktów"
-                    : `${filteredProducts.length} ${
-                        filteredProducts.length === 1
-                          ? "produkt"
-                          : filteredProducts.length < 5
-                          ? "produkty"
-                          : "produktów"
-                      }`}
-                </p>
-                <SortSelect value={sortBy} onChange={setSortBy} />
-              </div>
-            </div>
-
-            {/* Product Grid */}
+            {/* Product Grid - 2 columns on mobile */}
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
                 {filteredProducts.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -161,9 +164,9 @@ export function ShopContent({ categories, products }: ShopContentProps) {
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center py-20 gap-4">
-                <Package className="w-16 h-16 text-muted-foreground/30" />
-                <h3 className="text-lg font-medium text-foreground">Brak produktów</h3>
+              <div className="flex flex-col items-center justify-center py-16 gap-3">
+                <Package className="w-12 h-12 text-muted-foreground/30" />
+                <h3 className="text-base font-medium text-foreground">Brak produktów</h3>
                 <p className="text-sm text-muted-foreground text-center max-w-md">
                   Nie znaleziono produktów spełniających podane kryteria. Spróbuj zmienić filtry lub wyszukiwane hasło.
                 </p>
