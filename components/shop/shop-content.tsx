@@ -1,7 +1,7 @@
 "use client"
 
-import { useState, useMemo } from "react"
-import { Package } from "lucide-react"
+import { useState, useMemo, useRef } from "react"
+import { Package, SlidersHorizontal } from "lucide-react"
 import { ProductCard, type Product } from "./product-card"
 import { CategoryFilter } from "./category-filter"
 import { CategoryImageCards } from "./category-image-cards"
@@ -133,6 +133,33 @@ export function ShopContent({ categories, products }: ShopContentProps) {
               </button>
             )}
           </div>
+        </div>
+
+        {/* Mobile category chips - horizontal scroll */}
+        <div className="flex lg:hidden gap-2 overflow-x-auto pb-4 -mx-4 px-4 scrollbar-thin snap-x snap-mandatory">
+          <button
+            onClick={() => setActiveCategory(null)}
+            className={`shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+              !activeCategory
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-transparent text-foreground/80 border-border hover:border-foreground/40"
+            }`}
+          >
+            Wszystkie
+          </button>
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setActiveCategory(activeCategory === cat.slug ? null : cat.slug)}
+              className={`shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                activeCategory === cat.slug
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-transparent text-foreground/80 border-border hover:border-foreground/40"
+              }`}
+            >
+              {cat.name}
+            </button>
+          ))}
         </div>
 
         <div className="flex flex-col lg:flex-row lg:gap-10">
