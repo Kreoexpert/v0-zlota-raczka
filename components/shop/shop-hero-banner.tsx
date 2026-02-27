@@ -35,7 +35,7 @@ export function ShopHeroBanner() {
             src="/images/erbauer-banner.png"
             alt="Erbauer EXT 18V - Jedna bateria, nieograniczone możliwości. Zbuduj swój zestaw, tak jak chcesz!"
             width={1920}
-            height={800}
+            height={580}
             className="w-full h-auto"
             priority
             sizes="100vw"
