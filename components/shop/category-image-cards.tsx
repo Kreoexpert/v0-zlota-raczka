@@ -46,12 +46,12 @@ export function CategoryImageCards({ onCategoryChange }: CategoryImageCardsProps
 
   return (
     <div className="container mx-auto px-4">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-4">
         {categoryImages.map((item) => (
           <button
             key={item.categorySlug}
             onClick={() => handleClick(item.categorySlug)}
-            className="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="group relative overflow-hidden rounded-lg md:rounded-xl aspect-[4/5] md:aspect-[3/4] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Image
               src={item.src}
@@ -63,8 +63,8 @@ export function CategoryImageCards({ onCategoryChange }: CategoryImageCardsProps
             {/* Dark gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
             {/* Label */}
-            <div className="absolute inset-x-0 bottom-0 p-4">
-              <p className="text-sm md:text-base font-bold text-white leading-tight">
+            <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
+              <p className="text-xs md:text-base font-bold text-white leading-tight">
                 {item.label}
               </p>
             </div>

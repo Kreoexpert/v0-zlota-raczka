@@ -29,7 +29,7 @@ export function ShopHeroBanner() {
     <section className="w-full">
       {/* Banner image */}
       <div className="relative w-full">
-        <div className="relative w-full aspect-[16/5] md:aspect-[16/4] lg:aspect-[16/3.5]">
+        <div className="relative w-full aspect-[16/7] md:aspect-[16/4] lg:aspect-[16/3.5]">
           <Image
             src="/images/erbauer-banner.png"
             alt="Erbauer - Te narzędzia mają moc! Jedna bateria, nieograniczone możliwości. Zbuduj swój zestaw, tak jak chcesz!"
@@ -43,8 +43,22 @@ export function ShopHeroBanner() {
 
       {/* Features row */}
       <div className="bg-background border-b border-border">
-        <div className="container mx-auto px-4 py-10 md:py-12">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
+        <div className="container mx-auto px-4 py-6 md:py-12">
+          {/* Mobile: horizontal scroll strip */}
+          <div className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory md:hidden -mx-4 px-4 scrollbar-thin">
+            {features.map((feature, i) => (
+              <div key={i} className="flex items-center gap-3 min-w-[260px] snap-start bg-secondary/50 rounded-lg p-3">
+                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-[#3d4f5f] shrink-0">
+                  <Check className="w-5 h-5 text-white" strokeWidth={3} />
+                </div>
+                <p className="text-xs font-bold text-foreground leading-snug">
+                  {feature.title}
+                </p>
+              </div>
+            ))}
+          </div>
+          {/* Desktop: grid */}
+          <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-5 gap-6">
             {features.map((feature, i) => (
               <div key={i} className="flex flex-col items-center text-center gap-4">
                 <div className="flex items-center justify-center w-14 h-14 rounded-full bg-[#3d4f5f] shrink-0">
