@@ -154,7 +154,7 @@ export function OrderForm() {
           Powrot do formularza
         </button>
         <h2 className="text-lg font-bold text-foreground mb-4">Platnosc</h2>
-        <div className="bg-card border border-border rounded-lg p-4 min-h-[600px]">
+        <div className="bg-card border border-border rounded-lg p-4 pb-8 overflow-visible">
           <StripeCheckout clientSecret={clientSecret} onComplete={handleComplete} />
         </div>
       </div>

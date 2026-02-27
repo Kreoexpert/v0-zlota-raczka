@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft } from "lucide-react"
+import Image from "next/image"
+import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft, ImageIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useCart } from "./cart-provider"
 import { SHIPPING_OPTIONS, FREE_SHIPPING_THRESHOLD } from "@/lib/shipping-options"
@@ -41,12 +42,25 @@ export function CartContent() {
             key={item.product.id}
             className="flex items-start gap-4 p-4 bg-card border border-border rounded-lg"
           >
-            {/* Image placeholder */}
-            <div className="w-20 h-20 shrink-0 bg-secondary/50 rounded-lg flex items-center justify-center">
-              <span className="text-xs text-muted-foreground/40 font-bold">
-                {item.product.brand}
-              </span>
-            </div>
+            {/* Product image */}
+            <Link href={`/sklep/${item.product.slug}`} className="w-20 h-20 shrink-0 relative rounded-lg overflow-hidden bg-secondary/50 flex items-center justify-center">
+              {item.product.images && item.product.images.length > 0 ? (
+                <Image
+                  src={item.product.images[0]}
+                  alt={item.product.name}
+                  fill
+                  className="object-cover"
+                  sizes="80px"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-1 w-full h-full">
+                  <ImageIcon className="w-5 h-5 text-muted-foreground/20" />
+                  <span className="text-[10px] text-muted-foreground/40 font-bold">
+                    {item.product.brand}
+                  </span>
+                </div>
+              )}
+            </Link>
 
             {/* Info */}
             <div className="flex-1 min-w-0">

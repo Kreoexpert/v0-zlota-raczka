@@ -15,14 +15,16 @@ interface StripeCheckoutEmbedProps {
 
 export default function StripeCheckoutEmbed({ clientSecret, onComplete }: StripeCheckoutEmbedProps) {
   return (
-    <EmbeddedCheckoutProvider
-      stripe={stripePromise}
-      options={{
-        clientSecret,
-        onComplete,
-      }}
-    >
-      <EmbeddedCheckout className="min-h-[550px]" />
-    </EmbeddedCheckoutProvider>
+    <div className="stripe-checkout-wrapper" style={{ overflow: "visible", WebkitOverflowScrolling: "touch" }}>
+      <EmbeddedCheckoutProvider
+        stripe={stripePromise}
+        options={{
+          clientSecret,
+          onComplete,
+        }}
+      >
+        <EmbeddedCheckout className="min-h-[550px]" />
+      </EmbeddedCheckoutProvider>
+    </div>
   )
 }
