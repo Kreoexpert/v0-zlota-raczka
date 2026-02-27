@@ -63,8 +63,8 @@ export function CategoryImageCards({ onCategoryChange }: CategoryImageCardsProps
             {/* Dark gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
             {/* Label */}
-            <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
-              <p className="text-xs md:text-base font-bold text-white leading-tight">
+            <div className="absolute inset-x-0 bottom-0 p-2 md:p-4">
+              <p className="text-[10px] sm:text-xs md:text-base font-bold text-white leading-tight break-words">
                 {item.label}
               </p>
             </div>

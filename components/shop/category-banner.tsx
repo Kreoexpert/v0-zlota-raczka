@@ -211,8 +211,8 @@ export function CategoryBanner({ categorySlug }: CategoryBannerProps) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             {/* Label */}
             {img.label && (
-              <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
-                <span className="inline-block bg-primary/90 text-primary-foreground text-xs md:text-sm font-bold px-3 py-1 rounded-md">
+              <div className="absolute inset-x-0 bottom-0 p-2 md:p-4">
+                <span className="inline-block bg-primary/90 text-primary-foreground text-[10px] leading-tight md:text-sm font-bold px-2 py-1 md:px-3 rounded-md break-words max-w-full">
                   {img.label}
                 </span>
               </div>
