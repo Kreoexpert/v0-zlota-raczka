@@ -33,19 +33,19 @@ export function ShopHeroBanner() {
         <div className="block md:hidden relative w-full">
           <Image
             src="/images/erbauer-banner.png"
-            alt="Erbauer - Te narzędzia mają moc! Jedna bateria, nieograniczone możliwości. Zbuduj swój zestaw, tak jak chcesz!"
+            alt="Erbauer EXT 18V - Jedna bateria, nieograniczone możliwości. Zbuduj swój zestaw, tak jak chcesz!"
             width={1920}
-            height={600}
+            height={800}
             className="w-full h-auto"
             priority
             sizes="100vw"
           />
         </div>
         {/* Desktop: fixed aspect ratio with cover */}
-        <div className="hidden md:block relative w-full aspect-[16/4] lg:aspect-[16/3.5]">
+        <div className="hidden md:block relative w-full aspect-[16/7] lg:aspect-[16/6]">
           <Image
             src="/images/erbauer-banner.png"
-            alt="Erbauer - Te narzędzia mają moc! Jedna bateria, nieograniczone możliwości. Zbuduj swój zestaw, tak jak chcesz!"
+            alt="Erbauer EXT 18V - Jedna bateria, nieograniczone możliwości. Zbuduj swój zestaw, tak jak chcesz!"
             fill
             className="object-cover object-center"
             priority
