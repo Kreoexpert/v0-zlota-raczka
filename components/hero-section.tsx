@@ -55,11 +55,11 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           {/* Tag */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary border border-border mb-6">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
-            <span className="text-sm text-muted-foreground">Działamy w Warszawie i okolicach</span>
+            <span className="text-sm text-muted-foreground">{"Działamy w Warszawie i okolicach"}</span>
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 text-balance">
-            {title || <>Usługi Techniczne i Remontowe <span className="text-primary">Warszawa i okolice</span></>}
+            {title || <>{"Usługi Techniczne i Remontowe "}<span className="text-primary">{"Warszawa i okolice"}</span></>}
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
@@ -73,7 +73,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
                 className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 gap-2 text-base px-8"
               >
                 <Phone className="w-5 h-5" aria-hidden="true" />
-                Zadzwoń teraz
+                {"Zadzwoń teraz"}
               </Button>
             </a>
             <a href="#kontakt" aria-label="Przejdź do formularza kontaktowego i umów usługę">
@@ -83,7 +83,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
                 className="w-full sm:w-auto gap-2 text-base px-8 border-border text-foreground hover:bg-secondary bg-transparent"
               >
                 <Calendar className="w-5 h-5" aria-hidden="true" />
-                Umów usługę
+                {"Umów usługę"}
               </Button>
             </a>
           </div>
@@ -95,19 +95,19 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           >
             <div role="listitem">
               <div className="text-3xl md:text-4xl font-bold text-primary">20+</div>
-              <div className="text-sm text-muted-foreground mt-1">lat doświadczenia</div>
+              <div className="text-sm text-muted-foreground mt-1">{"lat doświadczenia"}</div>
             </div>
             <div role="listitem">
               <div className="text-3xl md:text-4xl font-bold text-primary">1000+</div>
-              <div className="text-sm text-muted-foreground mt-1">zadowolonych klientów</div>
+              <div className="text-sm text-muted-foreground mt-1">{"zadowolonych klientów"}</div>
             </div>
             <div role="listitem">
               <div className="text-3xl md:text-4xl font-bold text-primary">24h</div>
-              <div className="text-sm text-muted-foreground mt-1">szybki kontakt</div>
+              <div className="text-sm text-muted-foreground mt-1">{"szybki kontakt"}</div>
             </div>
             <div role="listitem">
               <div className="text-3xl md:text-4xl font-bold text-primary">100%</div>
-              <div className="text-sm text-muted-foreground mt-1">gwarancja jakości</div>
+              <div className="text-sm text-muted-foreground mt-1">{"gwarancja jakości"}</div>
             </div>
           </div>
         </div>
