@@ -18,6 +18,7 @@ export const SECTION_COMPONENTS: Record<string, string> = {
   hero: "HeroSection",
   services: "ServicesSection",
   bathroom: "BathroomRenovationSection",
+  panels: "PanelsSection",
   infrared: "InfraredHeatingSection",
   whyus: "WhyUsSection",
   "why-us": "WhyUsSection",
@@ -34,14 +35,15 @@ export const SECTION_COMPONENTS: Record<string, string> = {
 export const DEFAULT_SECTIONS: Pick<PageSection, "section_key" | "title" | "subtitle" | "description" | "is_visible" | "sort_order">[] = [
   { section_key: "hero", title: "Zlota Raczka Krakow", subtitle: "Fachowa pomoc w Twoim domu", description: "Profesjonalne uslugi remontowo-wykonczeniowe w Krakowie i okolicach.", is_visible: true, sort_order: 1 },
   { section_key: "services", title: "Nasze uslugi", subtitle: "Co robimy najlepiej", description: "Oferujemy szeroki zakres uslug remontowo-wykonczeniowych.", is_visible: true, sort_order: 2 },
-  { section_key: "bathroom", title: "Remonty lazienek i ukladanie plytek", subtitle: null, description: "Specjalizujemy sie w remontach lazienek bez skuwania plytek oraz profesjonalnym ukladaniu plytek ceramicznych i gresowych.", is_visible: true, sort_order: 3 },
-  { section_key: "infrared", title: "Ogrzewanie na podczerwien", subtitle: null, description: "Nowoczesne panele grzewcze na podczerwien - energooszczedne i zdrowe cieplo.", is_visible: true, sort_order: 4 },
-  { section_key: "whyus", title: "Dlaczego my?", subtitle: null, description: "Poznaj powody, dla ktorych klienci nam ufaja.", is_visible: true, sort_order: 5 },
-  { section_key: "compare", title: "Porownaj metody", subtitle: null, description: "Zobacz roznice miedzy tradycyjnym remontem a naszym podejsciem.", is_visible: true, sort_order: 6 },
-  { section_key: "howwework", title: "Jak pracujemy?", subtitle: null, description: "Poznaj nasz sprawdzony proces realizacji zlecen.", is_visible: true, sort_order: 7 },
-  { section_key: "servicearea", title: "Obszar dzialania", subtitle: null, description: "Dzialamy na terenie Krakowa i okolic.", is_visible: true, sort_order: 8 },
-  { section_key: "faq", title: "Czesto zadawane pytania", subtitle: null, description: "Odpowiedzi na najczesciej zadawane pytania.", is_visible: true, sort_order: 9 },
-  { section_key: "contact", title: "Kontakt", subtitle: null, description: "Skontaktuj sie z nami, aby umowic wizyte.", is_visible: true, sort_order: 10 },
+  { section_key: "bathroom", title: "Remonty lazienek", subtitle: "Kompleksowe remonty", description: "Wykonujemy kompleksowe remonty lazienek - od prac instalacyjnych hydraulicznych i elektrycznych, przez ukladanie gresu i plytek, az po pelne wykonczenie.", is_visible: true, sort_order: 3 },
+  { section_key: "panels", title: "Panele podlogowe, scienne i okladziny", subtitle: "Podlogi i sciany", description: "Ukladamy panele podlogowe i scienne oraz montujemy nowoczesne okladziny scienne do lazienek, kuchni i pomieszczen mieszkalnych.", is_visible: true, sort_order: 4 },
+  { section_key: "infrared", title: "Ogrzewanie na podczerwien", subtitle: null, description: "Nowoczesne panele grzewcze na podczerwien - energooszczedne i zdrowe cieplo.", is_visible: true, sort_order: 5 },
+  { section_key: "whyus", title: "Dlaczego my?", subtitle: null, description: "Poznaj powody, dla ktorych klienci nam ufaja.", is_visible: true, sort_order: 6 },
+  { section_key: "compare", title: "Porownaj metody", subtitle: null, description: "Zobacz roznice miedzy tradycyjnym remontem a naszym podejsciem.", is_visible: true, sort_order: 7 },
+  { section_key: "howwework", title: "Jak pracujemy?", subtitle: null, description: "Poznaj nasz sprawdzony proces realizacji zlecen.", is_visible: true, sort_order: 8 },
+  { section_key: "servicearea", title: "Obszar dzialania", subtitle: null, description: "Dzialamy na terenie Krakowa i okolic.", is_visible: true, sort_order: 9 },
+  { section_key: "faq", title: "Czesto zadawane pytania", subtitle: null, description: "Odpowiedzi na najczesciej zadawane pytania.", is_visible: true, sort_order: 10 },
+  { section_key: "contact", title: "Kontakt", subtitle: null, description: "Skontaktuj sie z nami, aby umowic wizyte.", is_visible: true, sort_order: 11 },
 ]
 
 // Fetch all sections (for homepage rendering)
