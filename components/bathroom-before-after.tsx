@@ -9,17 +9,30 @@ interface BeforeAfterItem {
   label: string
 }
 
-const projects: BeforeAfterItem[] = [
+interface BeforeAfterItemWithDesc extends BeforeAfterItem {
+  description: string
+}
+
+const projects: BeforeAfterItemWithDesc[] = [
   {
     before:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_8241-Zn1FhDdfxFkqWWQCzWSJNx7nMmraLH.jpeg",
     after:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/6EE67D3D-2774-4779-B13B-C190DA103519-xU05TUDIG8uOZsGqby8wu7MQKQF6Al.png",
     label: "Kompleksowy remont łazienki",
+    description:
+      "Likwidacja grzejnika c.o., montaż ogrzewania podłogowego elektrycznego, wymiana WC i kompletna modernizacja łazienki.",
+  },
+  {
+    before: "/images/bathroom-before-3.png",
+    after: "/images/bathroom-after-3.png",
+    label: "Remont łazienki z pralką",
+    description:
+      "Wymiana kabiny prysznicowej na walk-in, montaż WC podtynkowego, nowa zabudowa pralki, nowoczesne płytki wielkoformatowe i czarna armatura.",
   },
 ]
 
-function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
+function BeforeAfterSlider({ before, after, label, description }: BeforeAfterItemWithDesc) {
   const [sliderPosition, setSliderPosition] = useState(50)
   const [isDragging, setIsDragging] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -169,7 +182,7 @@ function BeforeAfterSlider({ before, after, label }: BeforeAfterItem) {
           {label}
         </p>
         <p className="text-xs text-muted-foreground max-w-md mx-auto">
-          Likwidacja grzejnika c.o., montaż ogrzewania podłogowego elektrycznego, wymiana WC i kompletna modernizacja łazienki.
+          {description}
         </p>
       </div>
     </div>
@@ -190,148 +203,13 @@ export function BathroomBeforeAfter() {
         </p>
       </div>
 
-      {/* Main layout: slider + services info */}
-      <div className="grid lg:grid-cols-2 gap-8 items-start">
-        {/* Before/After Slider */}
-        <div className="max-w-lg mx-auto lg:max-w-none w-full">
-          {projects.map((project) => (
-            <BeforeAfterSlider key={project.label} {...project} />
-          ))}
-        </div>
-
-        {/* Services info panel */}
-        <div className="flex flex-col gap-6">
-          {/* Tile laying service */}
-          <div className="p-6 rounded-xl bg-card border border-border">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-primary"
-                >
-                  <rect x="2" y="2" width="8" height="8" rx="1" />
-                  <rect x="14" y="2" width="8" height="8" rx="1" />
-                  <rect x="2" y="14" width="8" height="8" rx="1" />
-                  <rect x="14" y="14" width="8" height="8" rx="1" />
-                </svg>
-              </div>
-              <h4 className="text-lg font-semibold text-foreground">
-                Układanie płytek ceramicznych i gresowych
-              </h4>
-            </div>
-            <p className="text-muted-foreground text-sm mb-4">
-              Oprócz remontów bez skuwania, profesjonalnie układamy płytki ceramiczne i gresowe na ścianach oraz podłogach. Precyzyjny montaż, równe fugi i trwałe wykonanie - zarówno w łazienkach, kuchniach, jak i na tarasach.
-            </p>
-            <ul className="space-y-2">
-              {[
-                "Płytki ceramiczne ścienne i podłogowe",
-                "Gres techniczny i dekoracyjny",
-                "Mozaika i płytki wielkoformatowe",
-                "Przygotowanie podłoża i hydroizolacja",
-                "Fugowanie i impregnacja",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-2 text-sm text-foreground">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-primary shrink-0"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+      {/* Before/After Sliders - side by side */}
+      <div className="grid md:grid-cols-2 gap-8 items-start">
+        {projects.map((project) => (
+          <div key={project.label} className="max-w-lg mx-auto md:max-w-none w-full">
+            <BeforeAfterSlider {...project} />
           </div>
-
-          {/* Renovation without tile removal info */}
-          <div className="p-6 rounded-xl bg-primary/5 border border-primary/20">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-primary"
-                >
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </div>
-              <h4 className="text-lg font-semibold text-foreground">
-                Remont bez skuwania płytek
-              </h4>
-            </div>
-            <p className="text-muted-foreground text-sm">
-              Montaż nowoczesnych okładzin bezpośrednio na istniejące płytki. Bez kurzu, hałasu i długiego remontu. Idealne rozwiązanie, gdy chcesz szybko odmienić łazienkę bez generowania gruzu.
-            </p>
-          </div>
-
-          {/* Process / How we work card */}
-          <div className="p-6 rounded-xl bg-card border border-border">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-primary"
-                >
-                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="16" x2="8" y1="13" y2="13" />
-                  <line x1="16" x2="8" y1="17" y2="17" />
-                  <line x1="10" x2="8" y1="9" y2="9" />
-                </svg>
-              </div>
-              <h4 className="text-lg font-semibold text-foreground">
-                Jak realizujemy projekt
-              </h4>
-            </div>
-            <div className="space-y-3">
-              {[
-                { step: "1", text: "Bezpłatna wycena i oględziny na miejscu" },
-                { step: "2", text: "Ustalenie zakresu prac i harmonogramu" },
-                { step: "3", text: "Realizacja z dbałością o szczegóły" },
-                { step: "4", text: "Odbiór prac i gwarancja na wykonanie" },
-              ].map((item) => (
-                <div key={item.step} className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                    <span className="text-xs font-bold text-primary">{item.step}</span>
-                  </div>
-                  <span className="text-sm text-foreground">{item.text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Stats */}
