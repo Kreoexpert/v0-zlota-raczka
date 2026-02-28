@@ -1,7 +1,7 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/react"
 import Script from "next/script"
 import { CartProvider } from "@/components/shop/cart-provider"
 import { CompareProvider } from "@/components/shop/compare-provider"
