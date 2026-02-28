@@ -3,6 +3,7 @@ import { Header } from "@/components/header"
 import { HeroSection } from "@/components/hero-section"
 import { ServicesSection } from "@/components/services-section"
 import { BathroomRenovationSection } from "@/components/bathroom-renovation-section"
+import { PanelsSection } from "@/components/panels-section"
 import { InfraredHeatingSection } from "@/components/infrared-heating-section"
 import { WhyUsSection } from "@/components/why-us-section"
 import { CompareSection } from "@/components/compare-section"
@@ -33,6 +34,8 @@ function renderSection(section: PageSection) {
       return <ServicesSection key={section.section_key} {...props} />
     case "bathroom":
       return <BathroomRenovationSection key={section.section_key} {...props} />
+    case "panels":
+      return <PanelsSection key={section.section_key} {...props} />
     case "infrared":
       return <InfraredHeatingSection key={section.section_key} {...props} />
     case "whyus":

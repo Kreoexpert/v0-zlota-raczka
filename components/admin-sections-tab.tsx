@@ -38,6 +38,7 @@ const SECTION_LABELS: Record<string, string> = {
   hero: "Sekcja Hero (powitanie)",
   services: "Nasze Uslugi",
   bathroom: "Remonty Lazienek",
+  panels: "Panele i Okladziny",
   infrared: "Ogrzewanie na Podczerwien",
   whyus: "Dlaczego My",
   compare: "Porownanie",
