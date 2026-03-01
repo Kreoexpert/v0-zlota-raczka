@@ -340,6 +340,20 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
                 <Calculator className="w-4 h-4" />
                 <span>Kalkulator</span>
               </Link>
+              <a
+                href="https://fixly.pl/profil/2ukmygp6"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  alt="Polecają mnie na Fixly"
+                  width={178}
+                  height={40}
+                  src="https://fixly.pl/profil/2ukmygp6/widget-a01-2x.png"
+                  className="h-8 w-auto"
+                  style={{ border: "0 none" }}
+                />
+              </a>
               <div className="w-px h-5 bg-border" aria-hidden="true" />
               <a href="tel:+48453633382" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
                 <Button
