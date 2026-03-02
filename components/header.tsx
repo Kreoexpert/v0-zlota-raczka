@@ -318,8 +318,8 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
                 alt="Zlota Raczka - Uslugi Techniczne Warszawa"
                 width={240}
                 height={80}
-                className="h-14 md:h-18 w-auto"
-                style={{ width: "auto" }}
+                style={{ width: "auto", height: "auto" }}
+                className="max-h-14 md:max-h-[4.5rem]"
                 priority
               />
             </Link>
