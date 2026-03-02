@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { Phone, MapPin, Mail } from "lucide-react"
 
 export function Footer() {
@@ -183,13 +182,12 @@ export function Footer() {
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
             aria-label="KreoExpert - Twórca strony"
           >
-            <Image
+            <img
               src="/images/logo-kreoexpert-greywhite.png"
               alt="KreoExpert"
               width={100}
               height={24}
               className="h-5 w-auto"
-              style={{ width: "auto" }}
             />
           </a>
         </div>

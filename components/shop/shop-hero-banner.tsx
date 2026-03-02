@@ -110,6 +110,7 @@ export function ShopHeroBanner() {
                     width={1920}
                     height={580}
                     className="w-full h-auto"
+                    style={{ width: "100%", height: "auto" }}
                     priority={index === 0}
                     sizes="100vw"
                   />
