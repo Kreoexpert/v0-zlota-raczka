@@ -319,7 +319,7 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
                 width={240}
                 height={80}
                 className="h-14 md:h-18 w-auto"
-                style={{ width: "auto", height: "auto" }}
+                style={{ width: "auto" }}
                 priority
               />
             </Link>
