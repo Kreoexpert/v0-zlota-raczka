@@ -1,7 +1,5 @@
 "use client"
 
-import { Phone, Calendar } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
 interface HeroSectionProps {
@@ -66,25 +64,38 @@ export function HeroSection({ title, description }: HeroSectionProps) {
             {description || "Profesjonalna pomoc techniczna w domu i firmie. Hydraulika, elektryka, montaż mebli, układanie paneli oraz instalacja mat i folii grzewczych. Uczciwe ceny i gwarancja na wykonane prace."}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:+48453633382" aria-label="Zadzwoń teraz pod numer +48 453 633 382" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
-              <Button
-                size="lg"
-                className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 gap-2 text-base px-8"
-              >
-                <Phone className="w-5 h-5" aria-hidden="true" />
-                {"Zadzwoń teraz"}
-              </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a
+              href="https://fixly.pl/profil/2ukmygp6"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 rounded-lg border border-primary/30 bg-secondary/60 backdrop-blur-sm px-6 py-3 hover:border-primary/50 hover:bg-secondary/80 transition-all duration-300 group"
+              aria-label="Zobacz profil na Fixly"
+            >
+              <img
+                alt="Polecaja mnie na Fixly"
+                width={140}
+                height={40}
+                src="https://fixly.pl/profil/2ukmygp6/widget-a01-2x.png"
+                className="h-[32px] w-auto brightness-110 group-hover:brightness-125 transition-all duration-300"
+                style={{ border: "0 none" }}
+              />
             </a>
-            <a href="#kontakt" aria-label="Przejdź do formularza kontaktowego i umów usługę">
-              <Button
-                size="lg"
-                variant="outline"
-                className="w-full sm:w-auto gap-2 text-base px-8 border-border text-foreground hover:bg-secondary bg-transparent"
-              >
-                <Calendar className="w-5 h-5" aria-hidden="true" />
-                {"Umów usługę"}
-              </Button>
+            <a
+              href="https://zlotaraczka2026.oferteo.pl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 rounded-lg border border-primary/30 bg-secondary/60 backdrop-blur-sm px-6 py-3 hover:border-primary/50 hover:bg-secondary/80 transition-all duration-300 group"
+              aria-label="Zobacz profil na Oferteo"
+            >
+              <img
+                alt="Zlota Raczka w Oferteo.pl"
+                width={114}
+                height={30}
+                src="https://www.oferteo.pl/images/buttons/em-white-logo-114x30.png?customerId=7357567"
+                className="h-[30px] w-auto brightness-110 group-hover:brightness-125 transition-all duration-300"
+                style={{ border: "0 none" }}
+              />
             </a>
           </div>
 

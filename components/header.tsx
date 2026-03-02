@@ -267,23 +267,6 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
               </p>
             </div>
 
-            {/* Fixly badge */}
-            <a
-              href="https://fixly.pl/profil/2ukmygp6"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center lg:justify-start rounded-md border border-primary/20 bg-secondary/50 px-3 py-2 hover:border-primary/40 hover:bg-secondary transition-all duration-300 w-fit"
-            >
-              <img
-                alt="Polecaja mnie na Fixly"
-                width={140}
-                height={40}
-                src="https://fixly.pl/profil/2ukmygp6/widget-a01-2x.png"
-                className="h-[32px] w-auto brightness-110"
-                style={{ border: "0 none" }}
-              />
-            </a>
-
             {/* CTA */}
             <a href="tel:+48453633382" className="lg:block hidden" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
               <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 gap-2 h-12 text-base">
@@ -357,22 +340,6 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
                 <Calculator className="w-4 h-4" />
                 <span>Kalkulator</span>
               </Link>
-              <div className="w-px h-5 bg-border" aria-hidden="true" />
-              <a
-                href="https://fixly.pl/profil/2ukmygp6"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center rounded-md border border-primary/20 bg-secondary/50 px-2.5 py-1.5 hover:border-primary/40 hover:bg-secondary transition-all duration-300"
-              >
-                <img
-                  alt="Polecaja mnie na Fixly"
-                  width={120}
-                  height={34}
-                  src="https://fixly.pl/profil/2ukmygp6/widget-a01-2x.png"
-                  className="h-[28px] w-auto brightness-110"
-                  style={{ border: "0 none" }}
-                />
-              </a>
               <div className="w-px h-5 bg-border" aria-hidden="true" />
               <a href="tel:+48453633382" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
                 <Button
