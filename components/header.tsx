@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { Phone, User, ShoppingBag, Calculator, Wrench } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { CartIcon } from "@/components/shop/cart-icon"
@@ -313,14 +312,12 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
           <div className="flex items-center justify-between h-20 md:h-24">
             {/* Logo */}
             <Link href="/" className="flex items-center relative z-[60]" onClick={closeMenu}>
-              <Image
+              <img
                 src="/images/logo-zlota-raczka.png"
                 alt="Zlota Raczka - Uslugi Techniczne Warszawa"
                 width={240}
                 height={80}
-                className="max-h-14 md:max-h-18 w-auto"
-                style={{ width: "auto", height: "auto" }}
-                priority
+                className="h-14 md:h-18 w-auto"
               />
             </Link>
 

@@ -23,13 +23,12 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link href="/" className="inline-block mb-4" aria-label="Złota Rączka Warszawa - Strona główna">
-              <Image
+              <img
                 src="/images/logo-zlota-raczka.png"
                 alt="Złota Rączka - Usługi Techniczne Warszawa"
                 width={240}
                 height={80}
-                className="max-h-16 md:max-h-20 w-auto"
-                style={{ width: "auto", height: "auto" }}
+                className="h-16 md:h-20 w-auto"
               />
             </Link>
             <p className="text-muted-foreground text-sm">
