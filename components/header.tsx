@@ -316,9 +316,9 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
               <Image
                 src="/images/logo-zlota-raczka.png"
                 alt="Zlota Raczka - Uslugi Techniczne Warszawa"
-                width={200}
-                height={67}
-                className="h-12 md:h-14 w-auto"
+                width={240}
+                height={80}
+                className="h-14 md:h-16 w-auto"
                 style={{ width: "auto" }}
                 priority
               />
