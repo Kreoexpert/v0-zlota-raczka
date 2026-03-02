@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Phone, MapPin, Mail } from "lucide-react"
 
 export function Footer() {
@@ -22,12 +23,13 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link href="/" className="inline-block mb-4" aria-label="Złota Rączka Warszawa - Strona główna">
-              <img
+              <Image
                 src="/images/logo-zlota-raczka.png"
                 alt="Złota Rączka - Usługi Techniczne Warszawa"
                 width={240}
                 height={80}
-                className="h-16 md:h-20 w-auto"
+                style={{ width: "auto", height: "auto" }}
+                className="max-h-16 md:max-h-20"
               />
             </Link>
             <p className="text-muted-foreground text-sm">
@@ -182,12 +184,13 @@ export function Footer() {
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
             aria-label="KreoExpert - Twórca strony"
           >
-            <img
+            <Image
               src="/images/logo-kreoexpert-greywhite.png"
               alt="KreoExpert"
               width={100}
               height={24}
-              className="h-5 w-auto"
+              style={{ width: "auto", height: "auto" }}
+              className="max-h-5"
             />
           </a>
         </div>
