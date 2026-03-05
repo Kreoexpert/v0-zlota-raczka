@@ -113,9 +113,30 @@ export default async function OpiniePage() {
           </div>
         </section>
 
+        {/* Add Review Form */}
+        <section className="py-16 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <div className="max-w-2xl mx-auto">
+              <div className="text-center mb-8">
+                <h2 className="text-2xl font-bold mb-2">Dodaj swoja opinie</h2>
+                <p className="text-muted-foreground">
+                  Korzystales z naszych uslug? Podziel sie swoim doswiadczeniem!
+                </p>
+              </div>
+              <ReviewForm />
+            </div>
+          </div>
+        </section>
+
         {/* Reviews List */}
         <section className="py-16">
           <div className="container mx-auto px-4">
+            <div className="text-center mb-10">
+              <h2 className="text-2xl font-bold mb-2">Opinie naszych klientow</h2>
+              <p className="text-muted-foreground">
+                Sprawdz, co mowia o nas osoby, ktore skorzystaly z naszych uslug
+              </p>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {reviews && reviews.length > 0 ? (
                 reviews.map((review) => (
@@ -165,21 +186,6 @@ export default async function OpiniePage() {
                   <p className="text-muted-foreground">Badz pierwsza osoba, ktora wystawi opinie!</p>
                 </div>
               )}
-            </div>
-          </div>
-        </section>
-
-        {/* Add Review Form */}
-        <section className="py-16 bg-muted/30">
-          <div className="container mx-auto px-4">
-            <div className="max-w-2xl mx-auto">
-              <div className="text-center mb-8">
-                <h2 className="text-2xl font-bold mb-2">Dodaj swoja opinie</h2>
-                <p className="text-muted-foreground">
-                  Korzystales z naszych uslug? Podziel sie swoim doswiadczeniem!
-                </p>
-              </div>
-              <ReviewForm />
             </div>
           </div>
         </section>
