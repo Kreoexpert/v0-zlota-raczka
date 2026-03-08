@@ -20,34 +20,29 @@ import Link from "next/link"
    ────────────────────────────────────────────────────────────────────── */
 
 const comprehensiveFeatures = [
-  "Układanie gresu i płytek ceramicznych na ścianach i podłogach",
-  "Instalacje hydrauliczne - wymiana rur, montaż baterii, WC, umywalek, kabin prysznicowych",
-  "Instalacje elektryczne - punkty oświetleniowe, gniazdka, wentylatory łazienkowe",
-  "Hydroizolacja strefy mokrej (prysznic, wanna, podłoga)",
-  "Montaż ogrzewania podłogowego elektrycznego",
-  "Fugowanie, impregnacja i silikonowanie",
-  "Przygotowanie podłoża - wylewki, wyrównywanie, gruntowanie",
-  "Zabudowy z płyt g-k (stelaże podtynkowe, wnęki, półki)",
+  "Układanie gresu i płytek ceramicznych",
+  "Instalacje hydrauliczne i elektryczne",
+  "Hydroizolacja strefy mokrej",
+  "Montaż ogrzewania podłogowego",
+  "Fugowanie i silikonowanie",
+  "Zabudowy z płyt g-k",
 ]
 
 const comprehensiveBenefits = [
   {
     icon: Wrench,
     title: "Kompleksowa realizacja",
-    description:
-      "Hydraulika, elektryka, płytki i wykończenie - wszystko w jednych rękach, bez potrzeby szukania wielu ekip",
+    description: "Hydraulika, elektryka, płytki i wykończenie w jednych rękach",
   },
   {
     icon: Droplets,
     title: "Instalacje hydrauliczne",
-    description:
-      "Wymiana i montaż całej instalacji wodno-kanalizacyjnej, podejścia pod armaturę, odpływy liniowe",
+    description: "Wymiana i montaż instalacji wodno-kanalizacyjnej",
   },
   {
     icon: Zap,
     title: "Instalacje elektryczne",
-    description:
-      "Nowe punkty oświetleniowe, gniazdka z uziemieniem, podłączenie pralek, suszarek i podgrzewaczy",
+    description: "Oświetlenie, gniazdka, podłączenie sprzętów AGD",
   },
 ]
 
@@ -56,32 +51,27 @@ const comprehensiveBenefits = [
    ────────────────────────────────────────────────────────────────────── */
 
 const noRemovalFeatures = [
-  "Montaż okładzin ściennych bezpośrednio na stare płytki",
-  "Kamień w rolce, płyty węglowe, panele STONROK, fornir kamienny",
-  "Bez kurzu, gruzu i hałasu - czysta i szybka metamorfoza",
-  "Materiały wodoodporne i łatwe w czyszczeniu",
-  "Estetyczne wykończenie narożników i krawędzi",
-  "Możliwość wymiany armatury i oświetlenia w pakiecie",
+  "Montaż okładzin bezpośrednio na stare płytki",
+  "Kamień w rolce, płyty węglowe, panele STONROK",
+  "Bez kurzu i gruzu - szybka metamorfoza",
+  "Materiały wodoodporne i estetyczne",
 ]
 
 const noRemovalBenefits = [
   {
     icon: Clock,
     title: "Realizacja w 3-5 dni",
-    description:
-      "Bez długiego remontu - nowoczesna łazienka w kilka dni zamiast tygodni",
+    description: "Nowoczesna łazienka w kilka dni zamiast tygodni",
   },
   {
     icon: ShieldCheck,
     title: "Bez skuwania",
-    description:
-      "Montujemy bezpośrednio na istniejące powierzchnie - zero gruzu, zero kurzu",
+    description: "Montaż na istniejące powierzchnie - zero gruzu i kurzu",
   },
   {
     icon: Sparkles,
     title: "Efekt WOW",
-    description:
-      "Nowoczesne okładziny dają efekt kamienia, betonu czy drewna - łazienka wygląda jak nowa",
+    description: "Okładziny dające efekt kamienia, betonu czy drewna",
   },
 ]
 
@@ -183,11 +173,8 @@ export function BathroomRenovationSection({
                 </h4>
               </div>
               <p className="text-muted-foreground mb-6">
-                Łazienki robimy kompleksowo. Zajmujemy się pełnym zakresem prac -
-                od skucia starych płytek, przez instalacje hydrauliczne i
-                elektryczne, układanie gresu na ścianach i podłogach, aż po
-                montaż armatury i końcowe wykończenie. Nie musisz szukać
-                osobnych ekip - wszystko realizujemy sami.
+                Łazienki robimy kompleksowo - od skucia starych płytek po montaż 
+                armatury. Nie musisz szukać osobnych ekip.
               </p>
               <ul className="space-y-3">
                 {comprehensiveFeatures.map((item) => (
@@ -299,64 +286,18 @@ export function BathroomRenovationSection({
 
           {/* Description + features */}
           <article className="p-6 md:p-8 rounded-xl bg-card border border-border">
-            <p className="text-muted-foreground mb-6">
-              Nie zawsze trzeba skuwać stare płytki, żeby łazienka wyglądała jak
-              nowa. Montujemy nowoczesne okładziny ścienne - kamień w rolce,
-              płyty węglowe, panele STONROK i inne materiały wodoodporne -
-              bezpośrednio na istniejące powierzchnie. To idealne rozwiązanie,
-              gdy chcesz szybko odmienić łazienkę bez generowania gruzu, kurzu i
-              wielodniowego remontu. Cała realizacja trwa zaledwie 3-5 dni.
-            </p>
-            <div className="grid md:grid-cols-2 gap-6">
-              <ul className="space-y-3">
-                {noRemovalFeatures
-                  .slice(0, Math.ceil(noRemovalFeatures.length / 2))
-                  .map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-foreground"
-                    >
-                      <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                      <span className="text-sm">{item}</span>
-                    </li>
-                  ))}
-              </ul>
-              <ul className="space-y-3">
-                {noRemovalFeatures
-                  .slice(Math.ceil(noRemovalFeatures.length / 2))
-                  .map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-foreground"
-                    >
-                      <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                      <span className="text-sm">{item}</span>
-                    </li>
-                  ))}
-              </ul>
-            </div>
+            <ul className="grid md:grid-cols-2 gap-4">
+              {noRemovalFeatures.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-foreground"
+                >
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                  <span className="text-sm">{item}</span>
+                </li>
+              ))}
+            </ul>
           </article>
-        </div>
-
-        {/* ── Why trust us ── */}
-        <div className="mt-12 p-6 md:p-8 rounded-xl bg-secondary/50 border border-border">
-          <h3 className="text-xl font-semibold text-foreground mb-6 text-center">
-            Dlaczego warto nam zaufać?
-          </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {[
-              "Kompleksowa obsługa: hydraulika, elektryka, płytki i wykończenie",
-              "Równe, estetyczne i solidne wykonanie",
-              "Szybka realizacja i jasne warunki współpracy",
-              "Również remonty bez skuwania starych powierzchni",
-              "Usługi dla mieszkań, domów i lokali usługowych",
-            ].map((item) => (
-              <div key={item} className="flex items-start gap-2">
-                <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span className="text-sm text-muted-foreground">{item}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* ── CTA ── */}

@@ -70,18 +70,6 @@ export function WhyUsSection({ title, subtitle, description }: WhyUsSectionProps
                 className="w-full h-full object-cover"
               />
             </div>
-            {/* Floating badge */}
-            <div className="absolute -bottom-6 -left-6 bg-card border border-border rounded-xl p-4 shadow-lg">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Award className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-foreground">20+</div>
-                  <div className="text-sm text-muted-foreground">lat doświadczenia</div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

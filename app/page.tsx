@@ -6,7 +6,7 @@ import { BathroomRenovationSection } from "@/components/bathroom-renovation-sect
 import { PanelsSection } from "@/components/panels-section"
 import { InfraredHeatingSection } from "@/components/infrared-heating-section"
 import { WhyUsSection } from "@/components/why-us-section"
-import { CompareSection } from "@/components/compare-section"
+
 import { HowWeWorkSection } from "@/components/how-we-work-section"
 import { ServiceAreaSection } from "@/components/service-area-section"
 import { FaqSection } from "@/components/faq-section"
@@ -41,8 +41,7 @@ function renderSection(section: PageSection) {
     case "whyus":
     case "why-us":
       return <WhyUsSection key={section.section_key} {...props} />
-    case "compare":
-      return <CompareSection key={section.section_key} {...props} />
+
     case "howwework":
     case "how-we-work":
       return <HowWeWorkSection key={section.section_key} {...props} />
