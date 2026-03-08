@@ -22,7 +22,7 @@ export const SECTION_COMPONENTS: Record<string, string> = {
   infrared: "InfraredHeatingSection",
   whyus: "WhyUsSection",
   "why-us": "WhyUsSection",
-  compare: "CompareSection",
+
   howwework: "HowWeWorkSection",
   "how-we-work": "HowWeWorkSection",
   servicearea: "ServiceAreaSection",
@@ -39,7 +39,7 @@ export const DEFAULT_SECTIONS: Pick<PageSection, "section_key" | "title" | "subt
   { section_key: "panels", title: "Panele podlogowe, scienne i okladziny", subtitle: "Podlogi i sciany", description: "Ukladamy panele podlogowe i scienne oraz montujemy nowoczesne okladziny scienne do lazienek, kuchni i pomieszczen mieszkalnych.", is_visible: false, sort_order: 4 },
   { section_key: "infrared", title: "Ogrzewanie na podczerwien", subtitle: null, description: "Nowoczesne panele grzewcze na podczerwien - energooszczedne i zdrowe cieplo.", is_visible: false, sort_order: 5 },
   { section_key: "whyus", title: "Dlaczego my?", subtitle: null, description: "Poznaj powody, dla ktorych klienci nam ufaja.", is_visible: true, sort_order: 6 },
-  { section_key: "compare", title: "Porownaj metody", subtitle: null, description: "Zobacz roznice miedzy tradycyjnym remontem a naszym podejsciem.", is_visible: false, sort_order: 7 },
+
   { section_key: "howwework", title: "Jak pracujemy?", subtitle: null, description: "Poznaj nasz sprawdzony proces realizacji zlecen.", is_visible: true, sort_order: 8 },
   { section_key: "servicearea", title: "Obszar dzialania", subtitle: null, description: "Dzialamy na terenie Warszawy i okolic.", is_visible: true, sort_order: 9 },
   { section_key: "faq", title: "Czesto zadawane pytania", subtitle: null, description: "Odpowiedzi na najczesciej zadawane pytania.", is_visible: true, sort_order: 10 },
