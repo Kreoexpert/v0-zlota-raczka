@@ -112,32 +112,34 @@ function GalleryLightbox({
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[300] flex items-center justify-center bg-black/90 backdrop-blur-sm"
       onClick={handleBackdropClick}
       role="dialog"
       aria-modal="true"
     >
+      {/* Close button - always on top, fixed in corner */}
       <button
         onClick={(e) => {
           e.stopPropagation()
           onClose()
         }}
-        className="absolute top-4 right-4 z-[51] p-2 rounded-full bg-background/20 hover:bg-background/40 transition-colors focus:outline-none focus:ring-2 focus:ring-white"
+        className="fixed top-5 right-5 z-[301] flex items-center justify-center w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 transition-colors focus:outline-none"
         aria-label="Zamknij"
       >
-        <X className="w-6 h-6 text-white" />
+        <X className="w-5 h-5 text-white" />
       </button>
       
       <div 
-        className="relative max-w-5xl max-h-[90vh] w-full"
+        className="relative w-full max-w-3xl mx-auto px-4"
         onClick={(e) => e.stopPropagation()}
       >
         <img
           src={image}
           alt={title}
-          className="w-full h-auto max-h-[80vh] object-contain rounded-lg"
+          className="w-full rounded-lg object-contain"
+          style={{ maxHeight: "calc(100vh - 120px)" }}
         />
-        <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent rounded-b-lg">
+        <div className="absolute bottom-0 left-4 right-4 p-4 bg-gradient-to-t from-black/80 to-transparent rounded-b-lg">
           <h3 className="text-xl font-semibold text-white mb-1">{title}</h3>
           <p className="text-white/80 text-sm">{description}</p>
         </div>
