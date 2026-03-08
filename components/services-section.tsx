@@ -27,11 +27,11 @@ const services = [
   },
   {
     icon: Paintbrush,
-    title: "Drobne Remonty Warszawa",
+    title: "Remonty Łazienek Warszawa",
     description:
-      "Prace remontowe i wykończeniowe w Warszawie. Profesjonalne malowanie ścian i sufitów, szpachlowanie, gładzie gipsowe, drobne naprawy kosmetyczne. Odświeżamy i naprawiamy Twoje wnętrza szybko i solidnie.",
-    features: ["Malowanie ścian", "Szpachlowanie", "Prace wykończeniowe", "Naprawy kosmetyczne"],
-    keywords: "remonty Warszawa, malowanie mieszkań, usługi remontowe",
+      "Profesjonalne remonty łazienek w Warszawie. Kompleksowa wymiana płytek podłogowych i ściennych, montaż kabin prysznicowych i wanien, instalacja armatury sanitarnej. Realizujemy projekty od podstaw - od demontażu po wykończenie pod klucz.",
+    features: ["Układanie płytek", "Montaż kabin prysznicowych", "Wymiana armatury", "Remonty pod klucz"],
+    keywords: "remont łazienki Warszawa, układanie płytek, montaż kabiny prysznicowej",
   },
 ]
 
