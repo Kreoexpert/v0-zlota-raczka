@@ -12,6 +12,7 @@ import {
   Hammer,
 } from "lucide-react"
 import { BathroomBeforeAfter } from "@/components/bathroom-before-after"
+import { BathroomGallery } from "@/components/bathroom-gallery"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
@@ -258,6 +259,9 @@ export function BathroomRenovationSection({
 
         {/* ── Before & After ── */}
         <BathroomBeforeAfter />
+
+        {/* ── Gallery ── */}
+        <BathroomGallery />
 
         {/* ═══════════════════════════════════════════════════════════
            OPCJA 2 - Łazienki bez skuwania płytek
