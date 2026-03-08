@@ -69,33 +69,19 @@ export function HeroSection({ title, description }: HeroSectionProps) {
               href="https://fixly.pl/profil/zlotaraczka"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-xl border-2 border-border bg-secondary/80 backdrop-blur-sm px-6 py-3 hover:border-primary/50 hover:bg-secondary transition-all duration-300 group"
-              aria-label="Zobacz profil na Fixly"
+              className="inline-flex items-center justify-center rounded-xl border-2 border-border bg-secondary/80 backdrop-blur-sm px-8 py-3 hover:border-primary/50 hover:bg-secondary transition-all duration-300 group text-foreground font-semibold"
+              aria-label="Polecaj nas na Fixly"
             >
-              <img
-                alt="Polecaja mnie na Fixly"
-                width={140}
-                height={40}
-                src="https://fixly.pl/profil/zlotaraczka/widget-a01-2x.png"
-                className="h-[32px] w-auto brightness-110 group-hover:brightness-125 transition-all duration-300"
-                style={{ border: "0 none" }}
-              />
+              Polecaj nas na Fixly
             </a>
             <a
               href="https://zlotaraczka2026.oferteo.pl"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-xl border-2 border-border bg-secondary/80 backdrop-blur-sm px-6 py-3 hover:border-primary/50 hover:bg-secondary transition-all duration-300 group"
-              aria-label="Zobacz profil na Oferteo"
+              className="inline-flex items-center justify-center rounded-xl border-2 border-border bg-secondary/80 backdrop-blur-sm px-8 py-3 hover:border-primary/50 hover:bg-secondary transition-all duration-300 group text-foreground font-semibold"
+              aria-label="Polecają nas na Oferteo"
             >
-              <img
-                alt="Zlota Raczka w Oferteo.pl"
-                width={114}
-                height={30}
-                src="https://www.oferteo.pl/images/buttons/em-white-logo-114x30.png?customerId=7357567"
-                className="h-[30px] w-auto brightness-110 group-hover:brightness-125 transition-all duration-300"
-                style={{ border: "0 none" }}
-              />
+              Polecają nas na Oferteo
             </a>
           </div>
 
