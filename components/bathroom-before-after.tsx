@@ -86,7 +86,9 @@ function GalleryLightbox({
 }) {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose()
+      if (e.key === "Escape") {
+        onClose()
+      }
     }
     
     if (isOpen) {
@@ -102,14 +104,25 @@ function GalleryLightbox({
 
   if (!isOpen) return null
 
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      onClose()
+    }
+  }
+
   return (
     <div 
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
-      onClick={onClose}
+      onClick={handleBackdropClick}
+      role="dialog"
+      aria-modal="true"
     >
       <button
-        onClick={onClose}
-        className="absolute top-4 right-4 z-50 p-2 rounded-full bg-background/20 hover:bg-background/40 transition-colors"
+        onClick={(e) => {
+          e.stopPropagation()
+          onClose()
+        }}
+        className="absolute top-4 right-4 z-[51] p-2 rounded-full bg-background/20 hover:bg-background/40 transition-colors focus:outline-none focus:ring-2 focus:ring-white"
         aria-label="Zamknij"
       >
         <X className="w-6 h-6 text-white" />
