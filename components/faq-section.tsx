@@ -7,35 +7,23 @@ import { ChevronDown, HelpCircle } from "lucide-react"
 const faqs = [
   {
     question: "Jaki jest czas oczekiwania na wizytę?",
-    answer: "Staramy się reagować jak najszybciej. W przypadku pilnych awarii jesteśmy w stanie przyjechać tego samego dnia lub w ciągu 24 godzin. Standardowe zlecenia realizujemy zazwyczaj w ciągu 2-3 dni roboczych."
+    answer: "W przypadku pilnych awarii jesteśmy w stanie przyjechać tego samego dnia lub w ciągu 24 godzin. Standardowe zlecenia realizujemy zazwyczaj w ciągu 2-3 dni roboczych."
   },
   {
     question: "Czy udzielacie gwarancji na wykonane prace?",
-    answer: "Tak, na wszystkie wykonane przez nas prace udzielamy gwarancji. Długość gwarancji zależy od rodzaju usługi - zazwyczaj wynosi od 12 do 24 miesięcy. Szczegóły ustalamy indywidualnie."
+    answer: "Tak, na wszystkie prace udzielamy gwarancji od 12 do 24 miesięcy w zależności od rodzaju usługi."
   },
   {
     question: "Jakie są koszty dojazdu?",
-    answer: "W granicach Warszawy dojazd jest bezpłatny. W przypadku miejscowości w promieniu 30 km od centrum Warszawy doliczamy symboliczną opłatę za dojazd, którą ustalamy indywidualnie."
+    answer: "W granicach Warszawy dojazd jest bezpłatny. Poza Warszawą (do 30 km) doliczamy symboliczną opłatę."
   },
   {
     question: "Czy wystawiacie faktury VAT?",
-    answer: "Tak, wystawiamy faktury VAT dla firm oraz rachunki dla osób prywatnych. Fakturę możemy wystawić na miejscu lub przesłać elektronicznie na podany adres email."
-  },
-  {
-    question: "Czy mogę zamówić kilka usług jednocześnie?",
-    answer: "Oczywiście! Zachęcamy do łączenia usług - dzięki temu oszczędzasz czas i pieniądze. Przy większych zleceniach oferujemy atrakcyjne rabaty."
-  },
-  {
-    question: "Czy przynosicie własne narzędzia i materiały?",
-    answer: "Tak, przyjeżdżamy w pełni wyposażeni w profesjonalne narzędzia. Podstawowe materiały eksploatacyjne mamy ze sobą. W przypadku potrzeby zakupu specjalistycznych materiałów, ustalamy to wcześniej z klientem."
-  },
-  {
-    question: "Jak mogę zapłacić za usługę?",
-    answer: "Akceptujemy płatności gotówką, kartą płatniczą oraz przelewem bankowym. W przypadku większych zleceń możliwa jest płatność w ratach - ustalamy to indywidualnie."
+    answer: "Tak, wystawiamy faktury VAT dla firm oraz rachunki dla osób prywatnych."
   },
   {
     question: "Czy pracujecie w weekendy?",
-    answer: "Tak, pracujemy również w soboty. W przypadku pilnych awarii jesteśmy dostępni także w niedziele i święta - wiąże się to z dodatkową opłatą za pracę w godzinach nietypowych."
+    answer: "Tak, pracujemy w soboty. W przypadku pilnych awarii jesteśmy dostępni także w niedziele i święta."
   }
 ]
 
