@@ -38,12 +38,11 @@ export const DEFAULT_SECTIONS: Pick<PageSection, "section_key" | "title" | "subt
   { section_key: "bathroom", title: "Remonty lazienek", subtitle: "Kompleksowe remonty", description: "Wykonujemy kompleksowe remonty lazienek - od prac instalacyjnych hydraulicznych i elektrycznych, przez ukladanie gresu i plytek, az po pelne wykonczenie.", is_visible: true, sort_order: 3 },
   { section_key: "panels", title: "Panele podlogowe, scienne i okladziny", subtitle: "Podlogi i sciany", description: "Ukladamy panele podlogowe i scienne oraz montujemy nowoczesne okladziny scienne do lazienek, kuchni i pomieszczen mieszkalnych.", is_visible: false, sort_order: 4 },
   { section_key: "infrared", title: "Ogrzewanie na podczerwien", subtitle: null, description: "Nowoczesne panele grzewcze na podczerwien - energooszczedne i zdrowe cieplo.", is_visible: false, sort_order: 5 },
-  { section_key: "whyus", title: "Dlaczego my?", subtitle: null, description: "Poznaj powody, dla ktorych klienci nam ufaja.", is_visible: true, sort_order: 6 },
-
-  { section_key: "howwework", title: "Jak pracujemy?", subtitle: null, description: "Poznaj nasz sprawdzony proces realizacji zlecen.", is_visible: true, sort_order: 8 },
-  { section_key: "servicearea", title: "Obszar dzialania", subtitle: null, description: "Dzialamy na terenie Warszawy i okolic.", is_visible: true, sort_order: 9 },
-  { section_key: "faq", title: "Czesto zadawane pytania", subtitle: null, description: "Odpowiedzi na najczesciej zadawane pytania.", is_visible: true, sort_order: 10 },
-  { section_key: "contact", title: "Kontakt", subtitle: null, description: "Skontaktuj sie z nami, aby umowic wizyte.", is_visible: true, sort_order: 11 },
+  { section_key: "howwework", title: "Jak pracujemy?", subtitle: null, description: "Poznaj nasz sprawdzony proces realizacji zlecen.", is_visible: true, sort_order: 6 },
+  { section_key: "whyus", title: "Dlaczego my?", subtitle: null, description: "Poznaj powody, dla ktorych klienci nam ufaja.", is_visible: true, sort_order: 7 },
+  { section_key: "servicearea", title: "Obszar dzialania", subtitle: null, description: "Dzialamy na terenie Warszawy i okolic.", is_visible: true, sort_order: 8 },
+  { section_key: "faq", title: "Czesto zadawane pytania", subtitle: null, description: "Odpowiedzi na najczesciej zadawane pytania.", is_visible: true, sort_order: 9 },
+  { section_key: "contact", title: "Kontakt", subtitle: null, description: "Skontaktuj sie z nami, aby umowic wizyte.", is_visible: true, sort_order: 10 },
 ]
 
 // Fetch all sections (for homepage rendering)
