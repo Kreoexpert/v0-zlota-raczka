@@ -61,22 +61,22 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-            {description || "Profesjonalna pomoc techniczna w domu i firmie. Hydraulika, elektryka, montaż mebli, układanie paneli oraz instalacja mat i folii grzewczych. Uczciwe ceny i gwarancja na wykonane prace."}
+            {description || "Profesjonalne remonty łazienek w Warszawie. Kompleksowa wymiana płytek, montaż kabin prysznicowych, instalacja armatury sanitarnej. Od projektu po wykończenie pod klucz - Twoja wymarzona łazienka w rękach doświadczonych fachowców."}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
-              href="https://fixly.pl/profil/2ukmygp6"
+              href="https://fixly.pl/profil/zlotaraczka"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-lg border border-primary/30 bg-secondary/60 backdrop-blur-sm px-6 py-3 hover:border-primary/50 hover:bg-secondary/80 transition-all duration-300 group"
+              className="inline-flex items-center gap-3 rounded-xl border-2 border-border bg-secondary/80 backdrop-blur-sm px-6 py-3 hover:border-primary/50 hover:bg-secondary transition-all duration-300 group"
               aria-label="Zobacz profil na Fixly"
             >
               <img
                 alt="Polecaja mnie na Fixly"
                 width={140}
                 height={40}
-                src="https://fixly.pl/profil/2ukmygp6/widget-a01-2x.png"
+                src="https://fixly.pl/profil/zlotaraczka/widget-a01-2x.png"
                 className="h-[32px] w-auto brightness-110 group-hover:brightness-125 transition-all duration-300"
                 style={{ border: "0 none" }}
               />
@@ -85,7 +85,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
               href="https://zlotaraczka2026.oferteo.pl"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-lg border border-primary/30 bg-secondary/60 backdrop-blur-sm px-6 py-3 hover:border-primary/50 hover:bg-secondary/80 transition-all duration-300 group"
+              className="inline-flex items-center gap-3 rounded-xl border-2 border-border bg-secondary/80 backdrop-blur-sm px-6 py-3 hover:border-primary/50 hover:bg-secondary transition-all duration-300 group"
               aria-label="Zobacz profil na Oferteo"
             >
               <img
