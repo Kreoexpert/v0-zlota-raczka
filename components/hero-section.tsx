@@ -57,11 +57,11 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 text-balance">
-            {title || <>{"Usługi Techniczne i Remontowe "}<span className="text-primary">{"Warszawa i okolice"}</span></>}
+            {title || <>{"Złota Rączka "}<span className="text-primary">{"profesjonalne remonty łazienek"}</span></>}
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-            {description || "Profesjonalne remonty łazienek w Warszawie. Kompleksowa wymiana płytek, montaż kabin prysznicowych, instalacja armatury sanitarnej. Od projektu po wykończenie pod klucz - Twoja wymarzona łazienka w rękach doświadczonych fachowców."}
+            {description || "Zamienimy Twoją łazienkę w luksusowe prywatne spa. Profesjonalne projektowanie, najwyższej jakości materiały i wykończenie pod klucz. Gwarancja na wszystkie prace i dokonamy remontu bez stresu i bałaganu."}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
