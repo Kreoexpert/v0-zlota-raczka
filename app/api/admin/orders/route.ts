@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@supabase/supabase-js"
 
 // Admin password - should match the one in admin/sklep/page.tsx
-const ADMIN_PASSWORD = "zlota2024admin"
+const ADMIN_PASSWORD = "1.Kuba1212"
 
 // Create Supabase client with service role for admin operations
 const supabaseAdmin = createClient(
