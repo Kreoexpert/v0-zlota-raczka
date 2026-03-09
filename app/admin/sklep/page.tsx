@@ -1123,7 +1123,7 @@ export default function AdminShopPage() {
       <Dialog open={!!receiptOrder} onOpenChange={(open) => !open && setReceiptOrder(null)}>
         <DialogContent className="sm:max-w-md bg-card">
           <DialogHeader>
-            <DialogTitle className="text-foreground">Paragon niefiskalny</DialogTitle>
+            <DialogTitle className="text-foreground">Faktura</DialogTitle>
           </DialogHeader>
           
           {receiptOrder && (
@@ -1145,14 +1145,15 @@ export default function AdminShopPage() {
 
                   {/* Non-fiscal notice */}
                   <div className="non-fiscal">
-                    PARAGON NIEFISKALNY
+                    FAKTURA
                   </div>
 
                   {/* Order info */}
                   <div className="section">
-                    <div className="section-title">ZAMOWIENIE</div>
-                    <div>Nr: {receiptOrder.order_number || receiptOrder.id.slice(0, 8)}</div>
-                    <div>Data: {new Date(receiptOrder.created_at).toLocaleString("pl-PL")}</div>
+                    <div className="section-title">FAKTURA</div>
+                    <div>Nr: FV-{new Date(receiptOrder.created_at).getFullYear()}/{receiptOrder.order_number || receiptOrder.id.slice(0, 8)}</div>
+                    <div>Data wystawienia: {new Date(receiptOrder.created_at).toLocaleString("pl-PL")}</div>
+                    <div>Termin płatności: {new Date(new Date(receiptOrder.created_at).getTime() + 14 * 24 * 60 * 60 * 1000).toLocaleDateString("pl-PL")}</div>
                   </div>
 
                   {/* Customer info */}
@@ -1172,13 +1173,24 @@ export default function AdminShopPage() {
 
                   {/* Items */}
                   <div className="section">
-                    <div className="section-title">POZYCJE</div>
+                    <div className="section-title">POZYCJE / USŁUGI</div>
+                    <div style={{ marginBottom: '5px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #000', paddingBottom: '3px', fontWeight: 'bold' }}>
+                        <span>Lp.</span>
+                        <span>Opis</span>
+                        <span>Ilość</span>
+                        <span>Cena j.</span>
+                        <span>Netto</span>
+                      </div>
+                    </div>
                     {receiptOrder.items?.map((item, idx) => (
-                      <div key={idx} style={{ marginBottom: '5px' }}>
-                        <div>{item.name} {item.model ? `(${item.model})` : ""}</div>
-                        <div className="item">
-                          <span className="item-name">{item.quantity} x {item.price.toFixed(2)} zl</span>
-                          <span className="item-price">{(item.price * item.quantity).toFixed(2)} zl</span>
+                      <div key={idx} style={{ marginBottom: '3px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px' }}>
+                          <span>{idx + 1}.</span>
+                          <span>{item.name} {item.model ? `(${item.model})` : ""}</span>
+                          <span>{item.quantity}</span>
+                          <span>{item.price.toFixed(2)} zl</span>
+                          <span>{(item.price * item.quantity).toFixed(2)} zl</span>
                         </div>
                       </div>
                     ))}
@@ -1188,25 +1200,30 @@ export default function AdminShopPage() {
                   <div className="section" style={{ borderBottom: 'none' }}>
                     {receiptOrder.subtotal != null && (
                       <div className="item">
-                        <span>Produkty:</span>
+                        <span>Razem netto:</span>
                         <span>{receiptOrder.subtotal.toFixed(2)} zl</span>
                       </div>
                     )}
-                    {receiptOrder.shipping_cost != null && (
+                    {receiptOrder.shipping_cost != null && receiptOrder.shipping_cost > 0 && (
                       <div className="item">
-                        <span>Dostawa:</span>
-                        <span>{receiptOrder.shipping_cost === 0 ? "GRATIS" : `${receiptOrder.shipping_cost.toFixed(2)} zl`}</span>
+                        <span>Dostawa (netto):</span>
+                        <span>{receiptOrder.shipping_cost.toFixed(2)} zl</span>
                       </div>
                     )}
-                    <div className="total-section item" style={{ borderTop: '1px dashed #000', paddingTop: '5px', marginTop: '5px' }}>
-                      <span>RAZEM:</span>
+                    <div className="item" style={{ marginTop: '5px' }}>
+                      <span style={{ fontSize: '11px' }}>VAT (23%):</span>
+                      <span>{(((receiptOrder.subtotal || 0) + (receiptOrder.shipping_cost || 0)) * 0.23).toFixed(2)} zl</span>
+                    </div>
+                    <div className="total-section item" style={{ borderTop: '1px solid #000', paddingTop: '5px', marginTop: '8px', fontSize: '13px' }}>
+                      <span>RAZEM DO ZAPŁATY:</span>
                       <span>{receiptOrder.total.toFixed(2)} zl</span>
                     </div>
                   </div>
 
                   {/* Footer */}
                   <div className="footer">
-                    <div>Dziekujemy za zakupy!</div>
+                    <div style={{ marginTop: '10px', fontSize: '9px' }}>Faktura wystawiona w systemie zarządzania sklepem</div>
+                    <div>ZŁOTA RĄCZKA</div>
                     <div>www.zlotaraczka.pl</div>
                   </div>
                 </div>
@@ -1215,7 +1232,7 @@ export default function AdminShopPage() {
               {/* Print Button */}
               <Button onClick={printReceipt} className="w-full gap-2 bg-primary text-primary-foreground">
                 <Printer className="w-4 h-4" />
-                Drukuj paragon
+                Drukuj fakturę
               </Button>
             </div>
           )}
