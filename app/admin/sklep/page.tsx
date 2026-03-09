@@ -13,7 +13,14 @@ import { Switch } from "@/components/ui/switch"
 import {
   Lock, LogOut, Plus, Trash2, Edit, Save, X, Package, Tag, ShoppingCart,
   ArrowLeft, Home, Loader2, Upload, ImageIcon, GripVertical, ClipboardList,
+  Printer,
 } from "lucide-react"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import Link from "next/link"
 import Image from "next/image"
 
@@ -158,6 +165,9 @@ export default function AdminShopPage() {
     sort_order: "0",
   })
   const [savingCategory, setSavingCategory] = useState(false)
+
+  // Receipt dialog state
+  const [receiptOrder, setReceiptOrder] = useState<Order | null>(null)
 
   const supabase = createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -406,6 +416,58 @@ export default function AdminShopPage() {
   const updateOrderStatus = async (id: string, status: string) => {
     await supabase.from("shop_orders").update({ status, updated_at: new Date().toISOString() }).eq("id", id)
     await fetchData()
+  }
+
+  // ========== DELETE ORDER ==========
+  const deleteOrder = async (id: string) => {
+    if (!confirm("Czy na pewno chcesz usunac to zamowienie? Ta operacja jest nieodwracalna.")) return
+    await supabase.from("shop_orders").delete().eq("id", id)
+    await fetchData()
+  }
+
+  // ========== PRINT RECEIPT ==========
+  const printReceipt = () => {
+    const printContent = document.getElementById("receipt-content")
+    if (!printContent) return
+
+    const printWindow = window.open("", "_blank")
+    if (!printWindow) return
+
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Paragon - ${receiptOrder?.order_number || receiptOrder?.id.slice(0, 8)}</title>
+        <style>
+          * { margin: 0; padding: 0; box-sizing: border-box; }
+          body { font-family: 'Courier New', monospace; padding: 20px; max-width: 80mm; margin: 0 auto; font-size: 12px; }
+          .receipt { border: 1px dashed #000; padding: 15px; }
+          .header { text-align: center; border-bottom: 1px dashed #000; padding-bottom: 10px; margin-bottom: 10px; }
+          .company-name { font-size: 16px; font-weight: bold; }
+          .company-info { font-size: 10px; margin-top: 5px; }
+          .section { margin: 10px 0; padding: 10px 0; border-bottom: 1px dashed #000; }
+          .section-title { font-weight: bold; margin-bottom: 5px; font-size: 11px; }
+          .item { display: flex; justify-content: space-between; margin: 3px 0; }
+          .item-name { flex: 1; }
+          .item-price { text-align: right; }
+          .total-section { margin-top: 10px; font-weight: bold; font-size: 14px; }
+          .footer { text-align: center; margin-top: 15px; font-size: 10px; }
+          .non-fiscal { text-align: center; font-weight: bold; margin: 10px 0; border: 1px solid #000; padding: 5px; }
+          @media print {
+            body { padding: 0; }
+            .receipt { border: none; }
+          }
+        </style>
+      </head>
+      <body>
+        ${printContent.innerHTML}
+      </body>
+      </html>
+    `)
+    printWindow.document.close()
+    printWindow.focus()
+    printWindow.print()
+    printWindow.close()
   }
 
   // ========== LOGIN SCREEN ==========
@@ -925,6 +987,15 @@ export default function AdminShopPage() {
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => setReceiptOrder(order)}
+                              className="gap-1.5 bg-transparent text-xs"
+                            >
+                              <Printer className="w-3.5 h-3.5" />
+                              Paragon
+                            </Button>
                             <select
                               value={order.status}
                               onChange={(e) => updateOrderStatus(order.id, e.target.value)}
@@ -946,6 +1017,14 @@ export default function AdminShopPage() {
                             }>
                               {order.status}
                             </Badge>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => deleteOrder(order.id)}
+                              className="bg-transparent text-destructive hover:text-destructive"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </Button>
                           </div>
                         </div>
 
@@ -1039,6 +1118,109 @@ export default function AdminShopPage() {
           </Tabs>
         )}
       </div>
+
+      {/* Receipt Dialog */}
+      <Dialog open={!!receiptOrder} onOpenChange={(open) => !open && setReceiptOrder(null)}>
+        <DialogContent className="sm:max-w-md bg-card">
+          <DialogHeader>
+            <DialogTitle className="text-foreground">Paragon niefiskalny</DialogTitle>
+          </DialogHeader>
+          
+          {receiptOrder && (
+            <div className="flex flex-col gap-4">
+              {/* Receipt Preview */}
+              <div id="receipt-content" className="bg-white text-black p-4 rounded border font-mono text-xs">
+                <div className="receipt">
+                  {/* Header - Company Info */}
+                  <div className="header">
+                    <div className="company-name">ZLOTA RACZKA</div>
+                    <div className="company-info">
+                      <div>Uslugi remontowo-budowlane</div>
+                      <div>ul. Przykladowa 123, 00-001 Warszawa</div>
+                      <div>NIP: 123-456-78-90</div>
+                      <div>Tel: +48 123 456 789</div>
+                      <div>www.zlotaraczka.pl</div>
+                    </div>
+                  </div>
+
+                  {/* Non-fiscal notice */}
+                  <div className="non-fiscal">
+                    PARAGON NIEFISKALNY
+                  </div>
+
+                  {/* Order info */}
+                  <div className="section">
+                    <div className="section-title">ZAMOWIENIE</div>
+                    <div>Nr: {receiptOrder.order_number || receiptOrder.id.slice(0, 8)}</div>
+                    <div>Data: {new Date(receiptOrder.created_at).toLocaleString("pl-PL")}</div>
+                  </div>
+
+                  {/* Customer info */}
+                  <div className="section">
+                    <div className="section-title">DANE KLIENTA</div>
+                    <div>{receiptOrder.customer_name}</div>
+                    {receiptOrder.customer_email && <div>{receiptOrder.customer_email}</div>}
+                    {receiptOrder.customer_phone && <div>Tel: {receiptOrder.customer_phone}</div>}
+                    {receiptOrder.shipping_address && (
+                      <>
+                        <div style={{ marginTop: '5px' }}>Adres dostawy:</div>
+                        <div>{receiptOrder.shipping_address}</div>
+                        <div>{receiptOrder.shipping_postal_code} {receiptOrder.shipping_city}</div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Items */}
+                  <div className="section">
+                    <div className="section-title">POZYCJE</div>
+                    {receiptOrder.items?.map((item, idx) => (
+                      <div key={idx} style={{ marginBottom: '5px' }}>
+                        <div>{item.name} {item.model ? `(${item.model})` : ""}</div>
+                        <div className="item">
+                          <span className="item-name">{item.quantity} x {item.price.toFixed(2)} zl</span>
+                          <span className="item-price">{(item.price * item.quantity).toFixed(2)} zl</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Totals */}
+                  <div className="section" style={{ borderBottom: 'none' }}>
+                    {receiptOrder.subtotal != null && (
+                      <div className="item">
+                        <span>Produkty:</span>
+                        <span>{receiptOrder.subtotal.toFixed(2)} zl</span>
+                      </div>
+                    )}
+                    {receiptOrder.shipping_cost != null && (
+                      <div className="item">
+                        <span>Dostawa:</span>
+                        <span>{receiptOrder.shipping_cost === 0 ? "GRATIS" : `${receiptOrder.shipping_cost.toFixed(2)} zl`}</span>
+                      </div>
+                    )}
+                    <div className="total-section item" style={{ borderTop: '1px dashed #000', paddingTop: '5px', marginTop: '5px' }}>
+                      <span>RAZEM:</span>
+                      <span>{receiptOrder.total.toFixed(2)} zl</span>
+                    </div>
+                  </div>
+
+                  {/* Footer */}
+                  <div className="footer">
+                    <div>Dziekujemy za zakupy!</div>
+                    <div>www.zlotaraczka.pl</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Print Button */}
+              <Button onClick={printReceipt} className="w-full gap-2 bg-primary text-primary-foreground">
+                <Printer className="w-4 h-4" />
+                Drukuj paragon
+              </Button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
