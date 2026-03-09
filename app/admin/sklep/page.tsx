@@ -420,9 +420,29 @@ export default function AdminShopPage() {
 
   // ========== DELETE ORDER ==========
   const deleteOrder = async (id: string) => {
-    if (!confirm("Czy na pewno chcesz usunac to zamowienie? Ta operacja jest nieodwracalna.")) return
-    await supabase.from("shop_orders").delete().eq("id", id)
-    await fetchData()
+    if (!confirm("Czy na pewno chcesz usunąć to zamówienie? Ta operacja jest nieodwracalna.")) return
+    
+    try {
+      const response = await fetch(`/api/admin/orders?id=${id}`, {
+        method: "DELETE",
+        headers: {
+          "x-admin-password": ADMIN_PASSWORD,
+        },
+      })
+      
+      const data = await response.json()
+      
+      if (!response.ok) {
+        alert(`Błąd podczas usuwania zamówienia: ${data.error}`)
+        return
+      }
+      
+      // Update local state immediately
+      setOrders(prevOrders => prevOrders.filter(order => order.id !== id))
+    } catch (err) {
+      console.log("[v0] Delete order exception:", err)
+      alert("Wystąpił błąd podczas usuwania zamówienia")
+    }
   }
 
   // ========== PRINT RECEIPT ==========
