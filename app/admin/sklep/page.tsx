@@ -460,9 +460,13 @@ export default function AdminShopPage() {
         <title>Paragon - ${receiptOrder?.order_number || receiptOrder?.id.slice(0, 8)}</title>
         <style>
           * { margin: 0; padding: 0; box-sizing: border-box; }
-          body { font-family: Arial, sans-serif; padding: 30px; max-width: 400px; margin: 0 auto; }
+          body { font-family: Arial, sans-serif; padding: 10mm; }
+          @page { 
+            size: A5 landscape; 
+            margin: 10mm;
+          }
           @media print {
-            body { padding: 20px; }
+            body { padding: 0; }
           }
         </style>
       </head>
@@ -1128,89 +1132,141 @@ export default function AdminShopPage() {
 
       {/* Receipt Dialog */}
       <Dialog open={!!receiptOrder} onOpenChange={(open) => !open && setReceiptOrder(null)}>
-        <DialogContent className="sm:max-w-lg bg-card">
+        <DialogContent className="sm:max-w-3xl bg-card">
           <DialogHeader>
             <DialogTitle className="text-foreground">Paragon</DialogTitle>
           </DialogHeader>
           
           {receiptOrder && (
             <div className="flex flex-col gap-4">
-              {/* Receipt Preview */}
-              <div id="receipt-content" className="bg-white text-black p-6 rounded-lg">
-                <div className="receipt" style={{ fontFamily: 'Arial, sans-serif', border: '2px solid #000', padding: '20px' }}>
+              {/* Receipt Preview - A5 Landscape format */}
+              <div id="receipt-content" className="bg-white text-black rounded overflow-hidden">
+                <div style={{ 
+                  fontFamily: 'Arial, sans-serif', 
+                  border: '1px solid #ccc', 
+                  padding: '24px',
+                  width: '100%',
+                  minHeight: '297px',
+                  position: 'relative'
+                }}>
                   
-                  {/* Header - Company Info */}
-                  <div style={{ textAlign: 'center', paddingBottom: '15px', marginBottom: '15px', borderBottom: '2px solid #000' }}>
-                    <div style={{ fontSize: '22px', fontWeight: 'bold', color: '#000', letterSpacing: '2px' }}>ZŁOTA RĄCZKA</div>
-                    <div style={{ fontSize: '11px', marginTop: '8px', color: '#000', lineHeight: '1.6' }}>
-                      <div>ul. Jana Blatona 1/72</div>
-                      <div>01-494 Warszawa</div>
-                      <div style={{ marginTop: '4px' }}>Tel: 453 633 382</div>
-                    </div>
-                  </div>
-
-                  {/* Receipt title */}
-                  <div style={{ textAlign: 'center', marginBottom: '15px' }}>
-                    <div style={{ fontSize: '16px', fontWeight: 'bold', letterSpacing: '3px', color: '#000' }}>PARAGON</div>
-                    <div style={{ fontSize: '10px', color: '#000', marginTop: '4px' }}>Nr: {receiptOrder.order_number || receiptOrder.id.slice(0, 8)}</div>
-                    <div style={{ fontSize: '10px', color: '#000' }}>Data: {new Date(receiptOrder.created_at).toLocaleString("pl-PL")}</div>
-                  </div>
-
-                  {/* Customer info */}
-                  <div style={{ marginBottom: '15px', paddingBottom: '10px', borderBottom: '1px solid #000' }}>
-                    <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#000', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px' }}>Nabywca</div>
-                    <div style={{ fontSize: '12px', color: '#000', lineHeight: '1.5' }}>
-                      <div style={{ fontWeight: '500' }}>{receiptOrder.customer_name}</div>
-                      {receiptOrder.customer_email && <div>{receiptOrder.customer_email}</div>}
-                      {receiptOrder.customer_phone && <div>Tel: {receiptOrder.customer_phone}</div>}
-                      {receiptOrder.shipping_address && (
-                        <div style={{ marginTop: '6px' }}>
-                          <div>{receiptOrder.shipping_address}</div>
-                          <div>{receiptOrder.shipping_postal_code} {receiptOrder.shipping_city}</div>
+                  {/* Two Column Layout */}
+                  <div style={{ display: 'flex', gap: '24px' }}>
+                    
+                    {/* Left Column - Seller & Buyer Info */}
+                    <div style={{ flex: '1', borderRight: '1px solid #eee', paddingRight: '24px' }}>
+                      
+                      {/* Seller Info */}
+                      <div style={{ marginBottom: '20px' }}>
+                        <div style={{ fontSize: '9px', color: '#666', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>Sprzedawca</div>
+                        <div style={{ fontSize: '16px', fontWeight: 'bold', color: '#000' }}>ZŁOTA RĄCZKA</div>
+                        <div style={{ fontSize: '11px', color: '#333', lineHeight: '1.6', marginTop: '4px' }}>
+                          <div>Sklep z elektronarzędziami</div>
+                          <div>ul. Jana Blatona 1/72</div>
+                          <div>01-494 Warszawa</div>
+                          <div>Tel: 453 633 382</div>
                         </div>
-                      )}
-                    </div>
-                  </div>
+                      </div>
 
-                  {/* Items */}
-                  <div style={{ marginBottom: '15px' }}>
-                    <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#000', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '1px' }}>Pozycje</div>
-                    {receiptOrder.items?.map((item, idx) => (
-                      <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '6px 0', borderBottom: '1px solid #ccc' }}>
-                        <div style={{ flex: 1, fontSize: '12px' }}>
-                          <div style={{ fontWeight: '500', color: '#000' }}>{item.name}</div>
-                          {item.model && <div style={{ fontSize: '10px', color: '#000' }}>{item.model}</div>}
-                          <div style={{ fontSize: '10px', color: '#000', marginTop: '2px' }}>{item.quantity} szt. x {item.price.toFixed(2)} zł</div>
+                      {/* Buyer Info */}
+                      <div style={{ marginBottom: '20px' }}>
+                        <div style={{ fontSize: '9px', color: '#666', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '6px' }}>Nabywca</div>
+                        <div style={{ fontSize: '12px', color: '#000', lineHeight: '1.5' }}>
+                          <div style={{ fontWeight: '600' }}>{receiptOrder.customer_name}</div>
+                          {receiptOrder.customer_email && <div>{receiptOrder.customer_email}</div>}
+                          {receiptOrder.customer_phone && <div>Tel: {receiptOrder.customer_phone}</div>}
+                          {receiptOrder.shipping_address && (
+                            <>
+                              <div style={{ marginTop: '4px' }}>{receiptOrder.shipping_address}</div>
+                              <div>{receiptOrder.shipping_postal_code} {receiptOrder.shipping_city}</div>
+                            </>
+                          )}
                         </div>
-                        <div style={{ fontSize: '12px', fontWeight: '600', color: '#000' }}>{(item.price * item.quantity).toFixed(2)} zł</div>
                       </div>
-                    ))}
-                  </div>
 
-                  {/* Totals */}
-                  <div style={{ background: '#f5f5f5', padding: '12px', border: '1px solid #000' }}>
-                    {receiptOrder.subtotal != null && (
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#000', marginBottom: '6px' }}>
-                        <span>Produkty:</span>
-                        <span>{receiptOrder.subtotal.toFixed(2)} zł</span>
+                      {/* Receipt Number & Date */}
+                      <div style={{ background: '#f9f9f9', padding: '10px', fontSize: '11px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+                          <span style={{ color: '#666' }}>Nr paragonu:</span>
+                          <span style={{ fontWeight: '600' }}>{receiptOrder.order_number || receiptOrder.id.slice(0, 8)}</span>
+                        </div>
+                        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                          <span style={{ color: '#666' }}>Data:</span>
+                          <span style={{ fontWeight: '600' }}>{new Date(receiptOrder.created_at).toLocaleDateString("pl-PL")}</span>
+                        </div>
                       </div>
-                    )}
-                    {receiptOrder.shipping_cost != null && (
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#000', marginBottom: '8px' }}>
-                        <span>Dostawa:</span>
-                        <span>{receiptOrder.shipping_cost === 0 ? "GRATIS" : `${receiptOrder.shipping_cost.toFixed(2)} zł`}</span>
+                    </div>
+
+                    {/* Right Column - Items & Total */}
+                    <div style={{ flex: '1.5' }}>
+                      
+                      {/* Header */}
+                      <div style={{ textAlign: 'right', marginBottom: '16px' }}>
+                        <div style={{ fontSize: '20px', fontWeight: 'bold', letterSpacing: '2px', color: '#000' }}>PARAGON</div>
                       </div>
-                    )}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '16px', fontWeight: 'bold', color: '#000', paddingTop: '8px', borderTop: '2px solid #000' }}>
-                      <span>RAZEM:</span>
-                      <span>{receiptOrder.total.toFixed(2)} zł</span>
+
+                      {/* Items Table */}
+                      <table style={{ width: '100%', fontSize: '11px', borderCollapse: 'collapse', marginBottom: '16px' }}>
+                        <thead>
+                          <tr style={{ borderBottom: '2px solid #000' }}>
+                            <th style={{ textAlign: 'left', padding: '6px 0', fontWeight: '600' }}>Lp.</th>
+                            <th style={{ textAlign: 'left', padding: '6px 0', fontWeight: '600' }}>Nazwa towaru</th>
+                            <th style={{ textAlign: 'center', padding: '6px 0', fontWeight: '600' }}>Ilość</th>
+                            <th style={{ textAlign: 'right', padding: '6px 0', fontWeight: '600' }}>Cena</th>
+                            <th style={{ textAlign: 'right', padding: '6px 0', fontWeight: '600' }}>Wartość</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {receiptOrder.items?.map((item, idx) => (
+                            <tr key={idx} style={{ borderBottom: '1px solid #eee' }}>
+                              <td style={{ padding: '8px 0', verticalAlign: 'top' }}>{idx + 1}.</td>
+                              <td style={{ padding: '8px 0', verticalAlign: 'top' }}>
+                                {item.name}
+                                {item.model && <span style={{ color: '#666' }}> ({item.model})</span>}
+                              </td>
+                              <td style={{ padding: '8px 0', textAlign: 'center', verticalAlign: 'top' }}>{item.quantity} szt.</td>
+                              <td style={{ padding: '8px 0', textAlign: 'right', verticalAlign: 'top' }}>{item.price.toFixed(2)} zł</td>
+                              <td style={{ padding: '8px 0', textAlign: 'right', verticalAlign: 'top', fontWeight: '500' }}>{(item.price * item.quantity).toFixed(2)} zł</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+
+                      {/* Totals */}
+                      <div style={{ borderTop: '1px solid #eee', paddingTop: '12px' }}>
+                        {receiptOrder.subtotal != null && (
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '4px' }}>
+                            <span style={{ color: '#666' }}>Suma produktów:</span>
+                            <span>{receiptOrder.subtotal.toFixed(2)} zł</span>
+                          </div>
+                        )}
+                        {receiptOrder.shipping_cost != null && (
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '8px' }}>
+                            <span style={{ color: '#666' }}>Koszt dostawy:</span>
+                            <span>{receiptOrder.shipping_cost === 0 ? "GRATIS" : `${receiptOrder.shipping_cost.toFixed(2)} zł`}</span>
+                          </div>
+                        )}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '16px', fontWeight: 'bold', paddingTop: '8px', borderTop: '2px solid #000' }}>
+                          <span>DO ZAPŁATY:</span>
+                          <span>{receiptOrder.total.toFixed(2)} zł</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
                   {/* Footer */}
-                  <div style={{ textAlign: 'center', marginTop: '20px', paddingTop: '12px', borderTop: '2px solid #000' }}>
-                    <div style={{ fontSize: '12px', color: '#000', fontWeight: '500' }}>Dziękujemy za zakupy!</div>
-                    <div style={{ fontSize: '10px', color: '#000', marginTop: '4px', fontWeight: 'bold' }}>ZŁOTA RĄCZKA - Sklep z elektronarzędziami</div>
+                  <div style={{ 
+                    marginTop: '20px', 
+                    paddingTop: '12px', 
+                    borderTop: '1px solid #eee',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    fontSize: '10px',
+                    color: '#666'
+                  }}>
+                    <div>Dziękujemy za zakupy!</div>
+                    <div style={{ fontWeight: '500' }}>ZŁOTA RĄCZKA - Sklep z elektronarzędziami</div>
                   </div>
                 </div>
               </div>
