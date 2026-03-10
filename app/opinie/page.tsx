@@ -8,17 +8,31 @@ import { ReviewsList } from '@/components/reviews-list'
 import Image from 'next/image'
 
 export const metadata = {
-  title: 'Opinie klientów | Złota Rączka Warszawa',
+  title: 'Wystaw opinie | Zlota Raczka Warszawa',
   description:
-    'Zobacz co mówią o nas nasi klienci. Przeczytaj opinie i recenzje usług Złotej Rączki Warszawa. Hydraulik, elektryk, złota rączka - ponad 127 pozytywnych opinii. Ocena 4.9/5.',
+    'Jestes zadowolony z naszych uslug? Wystaw nam opinie! Zeskanuj kod QR lub wypelnij formularz. Twoja recenzja pomaga nam sie rozwijac.',
   alternates: {
     canonical: 'https://zlota-raczka.eu/opinie',
   },
   openGraph: {
-    title: 'Opinie klientów | Złota Rączka Warszawa',
-    description: 'Przeczytaj opinie naszych klientów. Ocena 4.9/5, ponad 127 pozytywnych recenzji. Hydraulik, elektryk, złota rączka Warszawa.',
+    title: 'Wystaw opinie - Zlota Raczka Warszawa',
+    description: 'Jestes zadowolony z naszych uslug? Wystaw nam opinie! Zeskanuj kod QR lub wypelnij formularz. Twoja recenzja pomaga nam sie rozwijac.',
     url: 'https://zlota-raczka.eu/opinie',
     type: 'website',
+    images: [
+      {
+        url: 'https://zlota-raczka.eu/images/qr-opinie.jpg',
+        width: 1200,
+        height: 1200,
+        alt: 'Kod QR - Wystaw opinie Zlota Raczka',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Wystaw opinie - Zlota Raczka Warszawa',
+    description: 'Jestes zadowolony z naszych uslug? Wystaw nam opinie! Zeskanuj kod QR lub wypelnij formularz.',
+    images: ['https://zlota-raczka.eu/images/qr-opinie.jpg'],
   },
 }
 
