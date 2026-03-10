@@ -47,7 +47,7 @@ export function DailyCounter() {
   if (!isVisible || !mounted) return null
 
   return (
-    <div className="fixed left-4 bottom-44 z-30 animate-in slide-in-from-left duration-500">
+    <div className="fixed left-4 bottom-8 z-30 animate-in slide-in-from-left duration-500">
       <Link href="/opinie" className="block">
         <div className="bg-zinc-900/95 backdrop-blur-sm border border-zinc-800 rounded-xl p-3 shadow-lg max-w-[220px] transition-all hover:border-yellow-500/40 hover:shadow-yellow-500/10 hover:shadow-xl">
           <button
