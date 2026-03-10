@@ -23,6 +23,7 @@ const quickLinks = [
   { href: "/strefa-klienta", label: "Strefa klienta", icon: User },
   { href: "/program-lojalnosciowy", label: "Program lojalnosciowy", icon: ShoppingBag },
   { href: "/dla-firm", label: "Dla firm", icon: Wrench },
+  { href: "https://www.infakt.pl/polecam/damian-fratczak_1773147991", label: "Polecam", icon: ShoppingBag, external: true },
 ]
 
 function HamburgerButton({ isOpen, onClick }: { isOpen: boolean; onClick: () => void }) {
@@ -238,17 +239,32 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
                 Szybkie linki
               </h3>
               <div className="flex flex-row flex-wrap gap-x-4 gap-y-2 lg:flex-col lg:gap-3">
-                {quickLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={onClose}
-                    className="group flex items-center gap-2 md:gap-3 text-muted-foreground hover:text-foreground transition-colors duration-300"
-                  >
-                    <link.icon className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary/60 group-hover:text-primary transition-colors" />
-                    <span className="text-xs md:text-sm">{link.label}</span>
-                  </Link>
-                ))}
+                {quickLinks.map((link) => {
+                  const isExternal = 'external' in link && link.external
+                  return isExternal ? (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={onClose}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-2 md:gap-3 text-muted-foreground hover:text-foreground transition-colors duration-300"
+                    >
+                      <link.icon className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary/60 group-hover:text-primary transition-colors" />
+                      <span className="text-xs md:text-sm">{link.label}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={onClose}
+                      className="group flex items-center gap-2 md:gap-3 text-muted-foreground hover:text-foreground transition-colors duration-300"
+                    >
+                      <link.icon className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary/60 group-hover:text-primary transition-colors" />
+                      <span className="text-xs md:text-sm">{link.label}</span>
+                    </Link>
+                  )
+                })}
               </div>
             </div>
 

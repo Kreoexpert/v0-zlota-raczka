@@ -104,7 +104,7 @@ export function QuickContactButton() {
         <button
           onClick={() => setIsOpen(!isOpen)}
           className={cn(
-            "flex items-center gap-1 md:gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl",
+            "flex items-center gap-1 md:gap-2 bg-green-600 hover:bg-green-700 text-white px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl",
             isOpen ? "translate-x-56 md:translate-x-64" : "translate-x-0",
           )}
           aria-label={isOpen ? "Zamknij szybki kontakt" : "Otwórz szybki kontakt"}
@@ -122,7 +122,7 @@ export function QuickContactButton() {
         {/* Zakładka sklep */}
         <Link
           href="/sklep"
-          className="flex items-center gap-1 md:gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl"
+          className="flex items-center gap-1 md:gap-2 bg-red-600 hover:bg-red-700 text-white px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl"
           aria-label="Przejdź do sklepu"
         >
           <ShoppingBag className="h-4 w-4 md:hidden" />
@@ -133,6 +133,27 @@ export function QuickContactButton() {
             Sklep
           </span>
         </Link>
+
+        {/* Zakładka polecam - Infakt */}
+        <a
+          href="https://www.infakt.pl/polecam/damian-fratczak_1773147991"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center bg-[#1E90FF] hover:bg-[#1a7fe6] text-white px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl"
+          aria-label="Polecam Infakt"
+        >
+          <img 
+            src="/images/logo-infakt.png" 
+            alt="Infakt" 
+            className="h-5 w-5 md:hidden object-contain"
+          />
+          <span
+            className="font-semibold text-xs md:text-sm whitespace-nowrap hidden md:block"
+            style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
+          >
+            Polecam
+          </span>
+        </a>
       </div>
     </div>
   )
