@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { Star } from 'lucide-react'
+import { Star, MessageSquareHeart, Smartphone } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
@@ -46,29 +46,60 @@ export default async function OpiniePage() {
       <Header />
       <main className="min-h-screen pt-24">
         {/* QR Code CTA Banner */}
-        <section className="bg-primary text-primary-foreground py-10">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
-              <div className="text-center md:text-left max-w-md">
-                <h2 className="text-2xl md:text-3xl font-bold mb-3 text-balance">
-                  Jestes zadowolony z naszych uslug?
-                </h2>
-                <p className="text-primary-foreground/80 text-lg mb-4 text-pretty">
-                  Wystaw nam opinie! Twoja recenzja pomaga nam sie rozwijac i docierac do nowych klientow, ktorzy szukaja rzetelnych fachowcow.
-                </p>
-                <p className="text-primary-foreground/60 text-sm">
-                  Zeskanuj kod QR telefonem lub skorzystaj z formularza ponizej.
-                </p>
-              </div>
-              <div className="flex-shrink-0">
-                <div className="bg-white p-3 rounded-2xl shadow-2xl">
-                  <Image
-                    src="/images/qr-opinie.jpg"
-                    alt="Kod QR do wystawienia opinii o Zlotej Raczce"
-                    width={200}
-                    height={200}
-                    className="rounded-xl"
-                  />
+        <section className="relative overflow-hidden bg-gradient-to-br from-card via-card to-secondary py-16 md:py-20">
+          {/* Decorative elements */}
+          <div className="absolute inset-0 opacity-5">
+            <div className="absolute top-0 left-0 w-96 h-96 bg-primary rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
+          </div>
+          
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="max-w-5xl mx-auto">
+              <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+                {/* Text content */}
+                <div className="flex-1 text-center lg:text-left">
+                  <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-2 mb-6">
+                    <MessageSquareHeart className="w-4 h-4 text-primary" />
+                    <span className="text-sm font-medium text-primary">Twoja opinia ma znaczenie</span>
+                  </div>
+                  
+                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance leading-tight">
+                    Jestes zadowolony
+                    <span className="block text-primary">z naszych uslug?</span>
+                  </h2>
+                  
+                  <p className="text-lg md:text-xl text-muted-foreground mb-8 text-pretty max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Wystaw nam opinie! Twoja recenzja pomaga nam sie rozwijac i docierac do nowych klientow szukajacych rzetelnych fachowcow.
+                  </p>
+                  
+                  <div className="flex items-center gap-3 justify-center lg:justify-start text-muted-foreground">
+                    <Smartphone className="w-5 h-5 text-primary" />
+                    <span className="text-sm">Zeskanuj kod QR telefonem lub skorzystaj z formularza ponizej</span>
+                  </div>
+                </div>
+                
+                {/* QR Code */}
+                <div className="flex-shrink-0">
+                  <div className="relative group">
+                    {/* Glow effect */}
+                    <div className="absolute -inset-4 bg-primary/20 rounded-3xl blur-2xl group-hover:bg-primary/30 transition-colors duration-500" />
+                    
+                    {/* QR container */}
+                    <div className="relative bg-white p-5 rounded-2xl shadow-2xl transform group-hover:scale-105 transition-transform duration-300">
+                      <Image
+                        src="/images/qr-opinie.jpg"
+                        alt="Kod QR do wystawienia opinii o Zlotej Raczce"
+                        width={220}
+                        height={220}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    
+                    {/* Label */}
+                    <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-xs font-semibold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
+                      Zeskanuj i wystaw opinie
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
