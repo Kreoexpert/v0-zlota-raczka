@@ -5,6 +5,7 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ReviewForm } from '@/components/review-form'
 import { ReviewsList } from '@/components/reviews-list'
+import Image from 'next/image'
 
 export const metadata = {
   title: 'Opinie klientów | Złota Rączka Warszawa',
@@ -44,6 +45,36 @@ export default async function OpiniePage() {
     <>
       <Header />
       <main className="min-h-screen pt-24">
+        {/* QR Code CTA Banner */}
+        <section className="bg-primary text-primary-foreground py-10">
+          <div className="container mx-auto px-4">
+            <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
+              <div className="text-center md:text-left max-w-md">
+                <h2 className="text-2xl md:text-3xl font-bold mb-3 text-balance">
+                  Jestes zadowolony z naszych uslug?
+                </h2>
+                <p className="text-primary-foreground/80 text-lg mb-4 text-pretty">
+                  Wystaw nam opinie! Twoja recenzja pomaga nam sie rozwijac i docierac do nowych klientow, ktorzy szukaja rzetelnych fachowcow.
+                </p>
+                <p className="text-primary-foreground/60 text-sm">
+                  Zeskanuj kod QR telefonem lub skorzystaj z formularza ponizej.
+                </p>
+              </div>
+              <div className="flex-shrink-0">
+                <div className="bg-white p-3 rounded-2xl shadow-2xl">
+                  <Image
+                    src="/images/qr-opinie.jpg"
+                    alt="Kod QR do wystawienia opinii o Zlotej Raczce"
+                    width={200}
+                    height={200}
+                    className="rounded-xl"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/5 via-background to-primary/10 py-16">
           <div className="container mx-auto px-4">
