@@ -1,7 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Phone, Mail, X, MessageCircle } from "lucide-react"
+import { Phone, Mail, X, MessageCircle, ShoppingBag } from "lucide-react"
+import Link from "next/link"
 import { cn } from "@/lib/utils"
 
 export function QuickContactButton() {
@@ -97,24 +98,42 @@ export function QuickContactButton() {
         </div>
       </div>
 
-      {/* Przycisk wysuwający - na mobile mniejszy i bardziej schowany */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className={cn(
-          "flex items-center gap-1 md:gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl",
-          isOpen ? "translate-x-56 md:translate-x-64" : "translate-x-0",
-        )}
-        aria-label={isOpen ? "Zamknij szybki kontakt" : "Otwórz szybki kontakt"}
-        aria-expanded={isOpen}
-      >
-        <MessageCircle className={cn("h-4 w-4 md:hidden transition-transform", isOpen && "rotate-180")} />
-        <span
-          className="font-semibold text-xs md:text-sm whitespace-nowrap hidden md:block"
-          style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
+      {/* Zakładki boczne - kontakt + sklep */}
+      <div className="flex flex-col gap-2">
+        {/* Przycisk wysuwający - Szybki kontakt */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className={cn(
+            "flex items-center gap-1 md:gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl",
+            isOpen ? "translate-x-56 md:translate-x-64" : "translate-x-0",
+          )}
+          aria-label={isOpen ? "Zamknij szybki kontakt" : "Otwórz szybki kontakt"}
+          aria-expanded={isOpen}
         >
-          Szybki kontakt
-        </span>
-      </button>
+          <MessageCircle className={cn("h-4 w-4 md:hidden transition-transform", isOpen && "rotate-180")} />
+          <span
+            className="font-semibold text-xs md:text-sm whitespace-nowrap hidden md:block"
+            style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
+          >
+            Szybki kontakt
+          </span>
+        </button>
+
+        {/* Zakładka sklep */}
+        <Link
+          href="/sklep"
+          className="flex items-center gap-1 md:gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl"
+          aria-label="Przejdź do sklepu"
+        >
+          <ShoppingBag className="h-4 w-4 md:hidden" />
+          <span
+            className="font-semibold text-xs md:text-sm whitespace-nowrap hidden md:block"
+            style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
+          >
+            Sklep
+          </span>
+        </Link>
+      </div>
     </div>
   )
 }
