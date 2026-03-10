@@ -12,11 +12,11 @@ const inter = Inter({ subsets: ["latin", "latin-ext"] })
 
 export const metadata: Metadata = {
   title: {
-    default: "Złota Rączka Warszawa | Hydraulik, Elektryk, Usługi Techniczne 24h",
+    default: "Złota Rączka - Profesjonalne Remonty Łazienek i Drobne Naprawy | Warszawa",
     template: "%s | Złota Rączka Warszawa",
   },
   description:
-    "Profesjonalny hydraulik i elektryk Warszawa. Złota rączka - naprawy domowe, montaż mebli IKEA, drobne remonty. Szybki dojazd w 24h, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 453 633 382. Działamy w całej Warszawie: Mokotów, Ursynów, Wola, Ochota, Śródmieście, Praga, Bielany i okolice.",
+    "Złota Rączka Warszawa - profesjonalne remonty łazienek i drobne naprawy. Hydraulik, elektryk, montaż mebli IKEA. Szybki dojazd w 24h, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 453 633 382. Działamy w całej Warszawie: Mokotów, Ursynów, Wola, Ochota, Śródmieście, Praga, Bielany i okolice.",
   keywords: [
     // Główne frazy
     "złota rączka Warszawa",
@@ -184,22 +184,15 @@ export const metadata: Metadata = {
     locale: "pl_PL",
     url: "https://zlota-raczka.eu",
     siteName: "Złota Rączka Warszawa",
-    title: "Złota Rączka Warszawa | Hydraulik, Elektryk, Usługi Techniczne 24h",
+    title: "Złota Rączka - Profesjonalne Remonty Łazienek i Drobne Naprawy",
     description:
-      "Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, złota rączka, drobne remonty. Szybki dojazd, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 453 633 382",
+      "Profesjonalne remonty łazienek i drobne naprawy w Warszawie. Hydraulik, elektryk, złota rączka. Szybki dojazd, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 453 633 382",
     images: [
       {
         url: "https://zlota-raczka.eu/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Złota Rączka Warszawa - Profesjonalne Usługi Techniczne: Hydraulik, Elektryk, Naprawy Domowe",
-        type: "image/jpeg",
-      },
-      {
-        url: "https://zlota-raczka.eu/og-image-square.jpg",
-        width: 600,
-        height: 600,
-        alt: "Złota Rączka Warszawa - Hydraulik i Elektryk",
+        alt: "Złota Rączka - Profesjonalne Remonty Łazienek i Drobne Naprawy w Warszawie",
         type: "image/jpeg",
       },
     ],
@@ -207,9 +200,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Złota Rączka Warszawa | Hydraulik, Elektryk 24h",
+    title: "Złota Rączka - Profesjonalne Remonty Łazienek i Drobne Naprawy",
     description:
-      "Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, złota rączka. Szybki dojazd, uczciwe ceny. Zadzwoń: +48 453 633 382",
+      "Profesjonalne remonty łazienek i drobne naprawy w Warszawie. Hydraulik, elektryk, złota rączka. Szybki dojazd, uczciwe ceny. Zadzwoń: +48 453 633 382",
     images: ["https://zlota-raczka.eu/og-image.jpg"],
     creator: "@zlotaraczka",
     site: "@zlotaraczka",
