@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { Phone, Mail, X, MessageCircle, ShoppingBag } from "lucide-react"
 import Link from "next/link"
+import Image from "next/image"
 import { cn } from "@/lib/utils"
 
 export function QuickContactButton() {
@@ -133,6 +134,29 @@ export function QuickContactButton() {
             Sklep
           </span>
         </Link>
+
+        {/* Zakładka inFakt */}
+        <a
+          href="https://www.infakt.pl/polecam/damian-fratczak_1773147991"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-1 md:gap-2 bg-[#1aabf0] hover:bg-[#0e95d8] text-white px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl"
+          aria-label="inFakt - program polecający"
+        >
+          <Image
+            src="/images/logo-infakt.png"
+            alt="inFakt"
+            width={16}
+            height={16}
+            className="h-4 w-4 rounded-sm md:hidden"
+          />
+          <span
+            className="font-semibold text-xs md:text-sm whitespace-nowrap hidden md:flex md:flex-col md:items-center md:gap-1"
+            style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
+          >
+            inFakt
+          </span>
+        </a>
       </div>
     </div>
   )
