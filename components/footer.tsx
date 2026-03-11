@@ -93,6 +93,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/sklep/regulamin" className="hover:text-foreground transition-colors">
+                  Regulamin Sklepu
+                </Link>
+              </li>
+              <li>
                 <Link href="/polityka-prywatnosci" className="hover:text-foreground transition-colors">
                   Polityka Prywatności
                 </Link>
