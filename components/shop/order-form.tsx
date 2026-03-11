@@ -7,7 +7,7 @@ import dynamic from "next/dynamic"
 import { Button } from "@/components/ui/button"
 import { useCart } from "./cart-provider"
 import { SHIPPING_OPTIONS, FREE_SHIPPING_THRESHOLD, getShippingCost } from "@/lib/shipping-options"
-import { InpostGeowidget, type InpostPoint } from "./inpost-geowidget"
+import { InpostMap, type InpostLocker } from "./inpost-map"
 
 const StripeCheckout = dynamic(
   () => import("./stripe-checkout-embed"),
@@ -25,7 +25,7 @@ export function OrderForm() {
   const [error, setError] = useState<string | null>(null)
 
   const [selectedShipping, setSelectedShipping] = useState<string>(SHIPPING_OPTIONS[0].id)
-  const [selectedPoint, setSelectedPoint] = useState<InpostPoint | null>(null)
+  const [selectedPoint, setSelectedPoint] = useState<InpostLocker | null>(null)
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -374,7 +374,7 @@ export function OrderForm() {
               <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
                 Wybierz paczkomat *
               </p>
-              <InpostGeowidget
+              <InpostMap
                 selectedPoint={selectedPoint}
                 onSelect={setSelectedPoint}
                 onClear={() => setSelectedPoint(null)}
