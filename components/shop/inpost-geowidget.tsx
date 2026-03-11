@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import { MapPin, X } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { MapPin, X, Loader2 } from "lucide-react"
 
 export interface InpostPoint {
   name: string
@@ -29,10 +29,9 @@ declare global {
     interface IntrinsicElements {
       "inpost-geowidget": React.DetailedHTMLProps<
         React.HTMLAttributes<HTMLElement> & {
-          "onpoint-select"?: string
+          onpoint?: string
           language?: string
           config?: string
-          "sandbox-api-key"?: string
         },
         HTMLElement
       >
@@ -40,39 +39,40 @@ declare global {
   }
 }
 
-let scriptsLoaded = false
-
-function loadInpostScripts() {
-  if (scriptsLoaded) return
-  scriptsLoaded = true
-
-  if (!document.querySelector('link[href*="inpost-geowidget.css"]')) {
-    const link = document.createElement("link")
-    link.rel = "stylesheet"
-    link.href = "https://geowidget.inpost.pl/inpost-geowidget.css"
-    document.head.appendChild(link)
-  }
-
-  if (!document.querySelector('script[src*="inpost-geowidget.js"]')) {
-    const script = document.createElement("script")
-    script.src = "https://geowidget.inpost.pl/inpost-geowidget.js"
-    script.defer = true
-    document.head.appendChild(script)
-  }
-}
-
 export function InpostGeowidget({ selectedPoint, onSelect, onClear }: InpostGeowidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const callbackName = useRef(`inpostCallback_${Math.random().toString(36).slice(2)}`)
+  const [isLoading, setIsLoading] = useState(true)
+  const callbackId = useRef(`afterPointSelected_${Date.now()}_${Math.random().toString(36).slice(2)}`)
 
   useEffect(() => {
-    // Register global callback that the widget will call
-    const cbName = callbackName.current;
-    (window as Record<string, unknown>)[cbName] = (point: InpostPoint) => {
+    const cbName = callbackId.current
+    
+    // Register the global callback function that InPost widget calls
+    ;(window as Record<string, unknown>)[cbName] = (point: InpostPoint) => {
+      console.log("[v0] InPost point selected:", point)
       onSelect(point)
     }
 
-    loadInpostScripts()
+    // Load CSS
+    if (!document.querySelector('link[href*="inpost-geowidget.css"]')) {
+      const link = document.createElement("link")
+      link.rel = "stylesheet"
+      link.href = "https://geowidget.inpost.pl/inpost-geowidget.css"
+      document.head.appendChild(link)
+    }
+
+    // Load Script
+    if (!document.querySelector('script[src*="inpost-geowidget.js"]')) {
+      const script = document.createElement("script")
+      script.src = "https://geowidget.inpost.pl/inpost-geowidget.js"
+      script.defer = true
+      script.onload = () => {
+        setIsLoading(false)
+      }
+      document.head.appendChild(script)
+    } else {
+      setIsLoading(false)
+    }
 
     return () => {
       delete (window as Record<string, unknown>)[cbName]
@@ -111,11 +111,16 @@ export function InpostGeowidget({ selectedPoint, onSelect, onClear }: InpostGeow
       {/* InPost Geowidget */}
       <div
         ref={containerRef}
-        className="w-full rounded-lg overflow-hidden border border-border"
+        className="w-full rounded-lg overflow-hidden border border-border relative"
         style={{ height: 420 }}
       >
+        {isLoading && (
+          <div className="absolute inset-0 flex items-center justify-center bg-card z-10">
+            <Loader2 className="w-8 h-8 text-primary animate-spin" />
+          </div>
+        )}
         <inpost-geowidget
-          onpoint-select={callbackName.current}
+          onpoint={callbackId.current}
           language="pl"
           config="parcelCollect"
           style={{ width: "100%", height: "100%", display: "block" }}
