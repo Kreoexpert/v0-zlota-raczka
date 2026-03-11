@@ -211,9 +211,9 @@ export default function AdminShopPage() {
     setOrders(ordResult.data || [])
     if (popupResult.data) {
       setPopupSettings({
-        enabled: popupResult.data.enabled,
-        title: popupResult.data.title,
-        description: popupResult.data.description,
+        enabled: popupResult.data.is_enabled,
+        title: popupResult.data.title || "",
+        description: popupResult.data.description || "",
         image_url: popupResult.data.image_url || "",
       })
     }
@@ -307,18 +307,43 @@ export default function AdminShopPage() {
   const savePopup = async () => {
     setSavingPopup(true)
     try {
-      const { error } = await supabase
+      // First, check if a record exists
+      const { data: existingData } = await supabase
         .from("shop_popup_settings")
-        .update({
-          enabled: popupSettings.enabled,
-          title: popupSettings.title,
-          description: popupSettings.description,
-          image_url: popupSettings.image_url,
-        })
-        .eq("id", "default")
+        .select("id")
+        .limit(1)
+        .single()
       
-      if (error) {
-        console.error("Save error:", error)
+      if (existingData) {
+        // Update existing record
+        const { error } = await supabase
+          .from("shop_popup_settings")
+          .update({
+            is_enabled: popupSettings.enabled,
+            title: popupSettings.title,
+            description: popupSettings.description,
+            image_url: popupSettings.image_url,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", existingData.id)
+        
+        if (error) {
+          console.error("Update error:", error)
+        }
+      } else {
+        // Insert new record
+        const { error } = await supabase
+          .from("shop_popup_settings")
+          .insert({
+            is_enabled: popupSettings.enabled,
+            title: popupSettings.title,
+            description: popupSettings.description,
+            image_url: popupSettings.image_url,
+          })
+        
+        if (error) {
+          console.error("Insert error:", error)
+        }
       }
     } catch (err) {
       console.error("Error:", err)
