@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useCart } from "./cart-provider"
@@ -41,11 +42,20 @@ export function CartContent() {
             key={item.product.id}
             className="flex items-start gap-4 p-4 bg-card border border-border rounded-lg"
           >
-            {/* Image placeholder */}
-            <div className="w-20 h-20 shrink-0 bg-secondary/50 rounded-lg flex items-center justify-center">
-              <span className="text-xs text-muted-foreground/40 font-bold">
-                {item.product.brand}
-              </span>
+            {/* Product Image */}
+            <div className="w-20 h-20 shrink-0 bg-secondary/50 rounded-lg flex items-center justify-center overflow-hidden relative">
+              {item.product.images && item.product.images.length > 0 ? (
+                <Image
+                  src={item.product.images[0]}
+                  alt={item.product.name}
+                  fill
+                  className="object-contain p-1"
+                />
+              ) : (
+                <span className="text-xs text-muted-foreground/40 font-bold">
+                  {item.product.brand}
+                </span>
+              )}
             </div>
 
             {/* Info */}
