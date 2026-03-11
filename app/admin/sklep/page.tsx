@@ -13,7 +13,7 @@ import { Switch } from "@/components/ui/switch"
 import {
   Lock, LogOut, Plus, Trash2, Edit, Save, X, Package, Tag, ShoppingCart,
   ArrowLeft, Home, Loader2, Upload, ImageIcon, GripVertical, ClipboardList,
-  Printer,
+  Printer, Settings,
 } from "lucide-react"
 import {
   Dialog,
@@ -169,6 +169,17 @@ export default function AdminShopPage() {
   // Receipt dialog state
   const [receiptOrder, setReceiptOrder] = useState<Order | null>(null)
 
+  // Popup settings state
+  const [popupSettings, setPopupSettings] = useState({
+    enabled: false,
+    title: "",
+    description: "",
+    image_url: "",
+  })
+  const [savingPopup, setSavingPopup] = useState(false)
+  const [uploadingPopupImage, setUploadingPopupImage] = useState(false)
+  const popupImageInputRef = useRef<HTMLInputElement>(null)
+
   const supabase = createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -186,14 +197,23 @@ export default function AdminShopPage() {
 
   const fetchData = useCallback(async () => {
     setLoading(true)
-    const [catResult, prodResult, ordResult] = await Promise.all([
+    const [catResult, prodResult, ordResult, popupResult] = await Promise.all([
       supabase.from("shop_categories").select("*").order("sort_order"),
       supabase.from("shop_products").select("*").order("created_at", { ascending: false }),
       supabase.from("shop_orders").select("*").order("created_at", { ascending: false }),
+      supabase.from("shop_popup_settings").select("*").single(),
     ])
     setCategories(catResult.data || [])
     setProducts(prodResult.data || [])
     setOrders(ordResult.data || [])
+    if (popupResult.data) {
+      setPopupSettings({
+        enabled: popupResult.data.enabled,
+        title: popupResult.data.title,
+        description: popupResult.data.description,
+        image_url: popupResult.data.image_url || "",
+      })
+    }
     setLoading(false)
   }, [])
 
@@ -240,6 +260,67 @@ export default function AdminShopPage() {
       console.error("Delete error:", err)
     }
     setProductImages((prev) => prev.filter((u) => u !== url))
+  }
+
+  // ========== POPUP IMAGE UPLOAD ==========
+  const handlePopupImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files
+    if (!files || files.length === 0) return
+
+    setUploadingPopupImage(true)
+    const file = files[0]
+    const formData = new FormData()
+    formData.append("file", file)
+    formData.append("folder", "popup")
+
+    try {
+      const res = await fetch("/api/upload", { method: "POST", body: formData })
+      const data = await res.json()
+      if (data.url) {
+        setPopupSettings({ ...popupSettings, image_url: data.url })
+      }
+    } catch (err) {
+      console.error("Upload error:", err)
+    }
+
+    setUploadingPopupImage(false)
+    if (popupImageInputRef.current) popupImageInputRef.current.value = ""
+  }
+
+  const removePopupImage = async () => {
+    if (!popupSettings.image_url) return
+    try {
+      await fetch("/api/upload", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: popupSettings.image_url }),
+      })
+    } catch (err) {
+      console.error("Delete error:", err)
+    }
+    setPopupSettings({ ...popupSettings, image_url: "" })
+  }
+
+  const savePopup = async () => {
+    setSavingPopup(true)
+    try {
+      const { error } = await supabase
+        .from("shop_popup_settings")
+        .update({
+          enabled: popupSettings.enabled,
+          title: popupSettings.title,
+          description: popupSettings.description,
+          image_url: popupSettings.image_url,
+        })
+        .eq("id", "default")
+      
+      if (error) {
+        console.error("Save error:", error)
+      }
+    } catch (err) {
+      console.error("Error:", err)
+    }
+    setSavingPopup(false)
   }
 
   // ========== SPEC ROWS ==========
@@ -559,6 +640,10 @@ export default function AdminShopPage() {
               <TabsTrigger value="orders" className="gap-2">
                 <ShoppingCart className="w-4 h-4" />
                 Zamowienia ({orders.length})
+              </TabsTrigger>
+              <TabsTrigger value="popup" className="gap-2">
+                <Settings className="w-4 h-4" />
+                Popup
               </TabsTrigger>
             </TabsList>
 
@@ -1121,6 +1206,112 @@ export default function AdminShopPage() {
                   ))}
                 </div>
               )}
+            </TabsContent>
+
+            {/* ==================== POPUP TAB ==================== */}
+            <TabsContent value="popup">
+              <Card className="bg-card">
+                <CardHeader>
+                  <CardTitle className="text-foreground text-base">Ustawienia popupu</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-col gap-6">
+                    {/* Enable/Disable */}
+                    <div className="flex items-center gap-4 p-4 bg-muted/30 rounded-lg border border-border">
+                      <Switch
+                        checked={popupSettings.enabled}
+                        onCheckedChange={(v) => setPopupSettings({ ...popupSettings, enabled: v })}
+                      />
+                      <div className="flex-1">
+                        <Label className="text-sm font-semibold text-foreground">Wlacz popup</Label>
+                        <p className="text-xs text-muted-foreground mt-0.5">Gdy wlaczony, popup pojawi sie na stronie sklepu</p>
+                      </div>
+                    </div>
+
+                    {/* Form fields */}
+                    <div className="flex flex-col gap-4">
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Tytul *</Label>
+                        <Input
+                          required
+                          value={popupSettings.title}
+                          onChange={(e) => setPopupSettings({ ...popupSettings, title: e.target.value })}
+                          className="bg-input text-foreground"
+                          placeholder="np. Specjalna oferta"
+                        />
+                      </div>
+
+                      <div className="flex flex-col gap-1.5">
+                        <Label className="text-muted-foreground text-xs">Opis *</Label>
+                        <Textarea
+                          required
+                          value={popupSettings.description}
+                          onChange={(e) => setPopupSettings({ ...popupSettings, description: e.target.value })}
+                          rows={4}
+                          className="bg-input text-foreground"
+                          placeholder="Wpisz tresc popupu..."
+                        />
+                      </div>
+
+                      {/* Image upload */}
+                      <div className="flex flex-col gap-3">
+                        <Label className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">Zdjecie popupu</Label>
+
+                        {/* Current image */}
+                        {popupSettings.image_url && (
+                          <div className="relative w-full h-48 rounded-lg overflow-hidden border border-border bg-muted/30 group">
+                            <Image
+                              src={popupSettings.image_url}
+                              alt="Popup image"
+                              fill
+                              className="object-cover"
+                            />
+                            <button
+                              type="button"
+                              onClick={removePopupImage}
+                              className="absolute top-2 right-2 p-2 rounded-full bg-destructive/90 text-destructive-foreground opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
+                          </div>
+                        )}
+
+                        {/* Upload button */}
+                        {!popupSettings.image_url && (
+                          <div
+                            onClick={() => popupImageInputRef.current?.click()}
+                            className="flex flex-col items-center justify-center gap-2 py-8 border-2 border-dashed border-border rounded-lg cursor-pointer hover:border-primary/50 hover:bg-muted/20 transition-colors"
+                          >
+                            <Upload className="w-6 h-6 text-muted-foreground" />
+                            <span className="text-sm text-muted-foreground">Kliknij aby dodac zdjecie</span>
+                          </div>
+                        )}
+
+                        <input
+                          ref={popupImageInputRef}
+                          type="file"
+                          accept="image/*"
+                          onChange={handlePopupImageUpload}
+                          disabled={uploadingPopupImage}
+                          className="hidden"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Save button */}
+                    <div className="flex items-center gap-2 border-t border-border pt-4">
+                      <Button
+                        onClick={savePopup}
+                        disabled={savingPopup}
+                        className="gap-2 bg-primary text-primary-foreground"
+                      >
+                        {savingPopup ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                        Zapisz ustawienia popupu
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </TabsContent>
           </Tabs>
         )}
