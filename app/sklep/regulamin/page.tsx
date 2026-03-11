@@ -266,6 +266,66 @@ export default function RegulaminSklepu() {
                 <h2 className="text-xl font-semibold text-foreground">5. Platnosci</h2>
               </div>
               <div className="pl-13 space-y-4">
+                <p className="text-muted-foreground mb-4">Wszystkie platnosci elektroniczne przetwarzane sa przez systemy platnosci Stripe, ktorego uslugi zapewniaja bezpieczenstwo i szyfrowanie poziomu bankowego. Dostepne metody platnosci to:</p>
+                <div className="grid gap-3">
+                  <div className="bg-card border border-border rounded-lg p-4 flex items-center gap-4">
+                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                    <div>
+                      <p className="text-foreground font-medium">Karta kredytowa/debetowa</p>
+                      <p className="text-muted-foreground text-sm">
+                        Platnosc karta visa, mastercard, oraz inne karty wspierane przez Stripe. Platnosc realizowana na bezpiecznym serwisie Stripe.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="bg-card border border-border rounded-lg p-4 flex items-center gap-4">
+                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                    <div>
+                      <p className="text-foreground font-medium">BLIK</p>
+                      <p className="text-muted-foreground text-sm">
+                        Szybka platnosc mobilna za pomoca kodu BLIK. Transakcja autoryzowana kodem z aplikacji banku.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="bg-card border border-border rounded-lg p-4 flex items-center gap-4">
+                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                    <div>
+                      <p className="text-foreground font-medium">Przelewy24</p>
+                      <p className="text-muted-foreground text-sm">
+                        Platnosc poprzez system Przelewy24, umozliwiajaca przelew bezposredni z konta bankowego.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 mt-4">
+                  <p className="text-foreground text-sm">
+                    <strong>Bezpieczenstwo:</strong> Wszystkie platnosci elektroniczne sa szyfrowane za pomoca standardu SSL/TLS i przetwarzane przez Stripe, ktorego narzedzia spelnuaja wymogi PCI DSS, GDPR i innych standardow bezpieczenstwa. Dane karty nie sa przechowywane na serwerach Sklepu.
+                  </p>
+                </div>
+                <div className="bg-card border border-border rounded-lg p-4 mt-4">
+                  <p className="text-muted-foreground text-sm">
+                    <strong>Potwierdzenie platnosci:</strong> Po zaksiegowaniu platnosci na koncie Sprzedawcy, Klient otrzymuje powiadomienie mailowe z potwierdzeniem zalaczeniem faktury VAT. Realizacja zamowienia rozpoczyna sie niezwlocznie po potwierdzeniu platnosci.
+                  </p>
+                </div>
+                <p className="text-muted-foreground font-medium mt-4">Zasady zwrotu srodkow:</p>
+                <ul className="space-y-2 text-muted-foreground text-sm">
+                  <li className="flex items-start gap-2">
+                    <span className="w-2 h-2 bg-primary rounded-full mt-1.5 flex-shrink-0"></span>
+                    <span>W przypadku zwrotu produktu w trybie prawo odstapienia od umowy lub reklamacji, srodki zostaja zwrocone na rachunek bankowy, z ktorego dokonano platnosci.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-2 h-2 bg-primary rounded-full mt-1.5 flex-shrink-0"></span>
+                    <span>Zwrot srodkow nastepuje w ciagu 14 dni od potwierdzenia odebrania zwrotnego produktu.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-2 h-2 bg-primary rounded-full mt-1.5 flex-shrink-0"></span>
+                    <span>Czas pojawienia sie srodkow na koncie Klienta zalezny jest od banku - zwykle 1-3 dni robocze.</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+                <h2 className="text-xl font-semibold text-foreground">5. Platnosci</h2>
+              </div>
+              <div className="pl-13 space-y-4">
                 <p className="text-muted-foreground mb-4">Dostepne metody platnosci:</p>
                 <div className="grid gap-3">
                   <div className="bg-card border border-border rounded-lg p-4 flex items-center gap-4">
