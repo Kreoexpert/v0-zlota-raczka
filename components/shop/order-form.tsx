@@ -7,6 +7,7 @@ import dynamic from "next/dynamic"
 import { Button } from "@/components/ui/button"
 import { useCart } from "./cart-provider"
 import { SHIPPING_OPTIONS, FREE_SHIPPING_THRESHOLD, getShippingCost } from "@/lib/shipping-options"
+import { InpostGeowidget, type InpostPoint } from "./inpost-geowidget"
 
 const StripeCheckout = dynamic(
   () => import("./stripe-checkout-embed"),
@@ -24,6 +25,7 @@ export function OrderForm() {
   const [error, setError] = useState<string | null>(null)
 
   const [selectedShipping, setSelectedShipping] = useState<string>(SHIPPING_OPTIONS[0].id)
+  const [selectedPoint, setSelectedPoint] = useState<InpostPoint | null>(null)
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -47,9 +49,18 @@ export function OrderForm() {
 
 
 
+  const isPaczkomat = SHIPPING_OPTIONS.find((o) => o.id === selectedShipping)?.type === "paczkomat"
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
+
+    // Walidacja - jesli paczkomat, musi byc wybrany punkt
+    if (isPaczkomat && !selectedPoint) {
+      setError("Wybierz paczkomat z mapy aby kontynuowac.")
+      return
+    }
+
     setLoading(true)
 
     try {
@@ -78,6 +89,13 @@ export function OrderForm() {
             invoiceCity: form.invoiceCity,
             invoicePostalCode: form.invoicePostalCode,
             shippingOptionId: selectedShipping,
+            inpostPoint: selectedPoint
+              ? {
+                  name: selectedPoint.name,
+                  address: selectedPoint.address.line1,
+                  city: selectedPoint.address.line2,
+                }
+              : null,
           },
         }),
       })
@@ -289,7 +307,10 @@ export function OrderForm() {
                   type="button"
                   onClick={() => {
                     const firstOfType = SHIPPING_OPTIONS.find((o) => o.type === shippingType)
-                    if (firstOfType) setSelectedShipping(firstOfType.id)
+                    if (firstOfType) {
+                      setSelectedShipping(firstOfType.id)
+                      setSelectedPoint(null)
+                    }
                   }}
                   className={`flex items-center gap-3 p-3 rounded-lg border text-left transition-colors ${
                     isGroupSelected ? "border-primary bg-primary/5" : "border-border hover:border-muted-foreground/30"
@@ -346,6 +367,20 @@ export function OrderForm() {
                 )
               })}
           </div>
+
+          {/* Wybor paczkomatu - pokazuje sie tylko dla typu paczkomat */}
+          {isPaczkomat && (
+            <div className="mt-5">
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">
+                Wybierz paczkomat *
+              </p>
+              <InpostGeowidget
+                selectedPoint={selectedPoint}
+                onSelect={setSelectedPoint}
+                onClear={() => setSelectedPoint(null)}
+              />
+            </div>
+          )}
         </div>
 
         {/* Invoice section */}
