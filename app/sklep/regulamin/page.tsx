@@ -323,56 +323,6 @@ export default function RegulaminSklepu() {
                 </ul>
               </div>
             </section>
-                <h2 className="text-xl font-semibold text-foreground">5. Platnosci</h2>
-              </div>
-              <div className="pl-13 space-y-4">
-                <p className="text-muted-foreground mb-4">Dostepne metody platnosci:</p>
-                <div className="grid gap-3">
-                  <div className="bg-card border border-border rounded-lg p-4 flex items-center gap-4">
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                    <div>
-                      <p className="text-foreground font-medium">Przelew bankowy</p>
-                      <p className="text-muted-foreground text-sm">
-                        Tradycyjny przelew na konto bankowe Sprzedawcy. Dane do przelewu przesylane sa w potwierdzeniu
-                        zamowienia.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="bg-card border border-border rounded-lg p-4 flex items-center gap-4">
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                    <div>
-                      <p className="text-foreground font-medium">BLIK</p>
-                      <p className="text-muted-foreground text-sm">Szybka platnosc mobilna za pomoca kodu BLIK.</p>
-                    </div>
-                  </div>
-                  <div className="bg-card border border-border rounded-lg p-4 flex items-center gap-4">
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                    <div>
-                      <p className="text-foreground font-medium">Platnosc przy odbiorze (za pobraniem)</p>
-                      <p className="text-muted-foreground text-sm">
-                        Platnosc gotowka lub karta przy odbiorze przesylki od kuriera.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="bg-card border border-border rounded-lg p-4 flex items-center gap-4">
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                    <div>
-                      <p className="text-foreground font-medium">Gotowka przy odbiorze osobistym</p>
-                      <p className="text-muted-foreground text-sm">
-                        Platnosc gotowka przy osobistym odbiorze zamowienia w Warszawie.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="bg-card border border-border rounded-lg p-4 mt-4">
-                  <p className="text-muted-foreground text-sm">
-                    W przypadku platnosci przelewem, zamowienie jest realizowane po zaksiegowaniu wplaty na koncie
-                    Sprzedawcy. Termin platnosci wynosi 7 dni od daty zlozenia zamowienia. Po tym terminie zamowienie
-                    moze zostac anulowane.
-                  </p>
-                </div>
-              </div>
-            </section>
 
             {/* Sekcja 6 - Dostawa */}
             <section className="mb-10">
