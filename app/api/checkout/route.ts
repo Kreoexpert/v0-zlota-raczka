@@ -97,6 +97,12 @@ export async function POST(request: NextRequest) {
         invoice_address: customer.invoiceAddress || null,
         invoice_city: customer.invoiceCity || null,
         invoice_postal_code: customer.invoicePostalCode || null,
+        // InPost parcel locker data
+        inpost_point_name: customer.inpostPoint?.name || null,
+        inpost_point_address: customer.inpostPoint ? `${customer.inpostPoint.address.line1}, ${customer.inpostPoint.address.line2}` : null,
+        inpost_point_city: customer.inpostPoint?.address?.line2?.split(" ")[0] || null,
+        shipping_option_id: shippingOptionId,
+        shipping_option_name: shippingOption?.name || null,
       })
       .select("id")
       .single()
