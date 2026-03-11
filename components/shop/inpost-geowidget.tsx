@@ -30,6 +30,7 @@ declare global {
       "inpost-geowidget": React.DetailedHTMLProps<
         React.HTMLAttributes<HTMLElement> & {
           onpoint?: string
+          token?: string
           language?: string
           config?: string
         },
@@ -42,16 +43,21 @@ declare global {
 export function InpostGeowidget({ selectedPoint, onSelect, onClear }: InpostGeowidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [isLoading, setIsLoading] = useState(true)
-  const callbackId = useRef(`afterPointSelected_${Date.now()}_${Math.random().toString(36).slice(2)}`)
+  const callbackName = "handleInpostPointSelect"
 
   useEffect(() => {
-    const cbName = callbackId.current
-    
     // Register the global callback function that InPost widget calls
-    ;(window as Record<string, unknown>)[cbName] = (point: InpostPoint) => {
-      console.log("[v0] InPost point selected:", point)
+    ;(window as Record<string, unknown>)[callbackName] = (point: InpostPoint) => {
       onSelect(point)
     }
+
+    // Also listen for the custom event (alternative method from docs)
+    const handlePointSelect = (event: CustomEvent) => {
+      if (event.detail) {
+        onSelect(event.detail)
+      }
+    }
+    document.addEventListener("onpointselect", handlePointSelect as EventListener)
 
     // Load CSS
     if (!document.querySelector('link[href*="inpost-geowidget.css"]')) {
@@ -75,9 +81,24 @@ export function InpostGeowidget({ selectedPoint, onSelect, onClear }: InpostGeow
     }
 
     return () => {
-      delete (window as Record<string, unknown>)[cbName]
+      delete (window as Record<string, unknown>)[callbackName]
+      document.removeEventListener("onpointselect", handlePointSelect as EventListener)
     }
   }, [onSelect])
+
+  const token = process.env.NEXT_PUBLIC_INPOST_GEOWIDGET_TOKEN
+
+  if (!token) {
+    return (
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-2 p-4 bg-destructive/10 border border-destructive/30 rounded-lg">
+          <p className="text-sm text-destructive">
+            Brak tokena InPost Geowidget. Ustaw NEXT_PUBLIC_INPOST_GEOWIDGET_TOKEN w zmiennych srodowiskowych.
+          </p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="flex flex-col gap-3">
@@ -120,7 +141,8 @@ export function InpostGeowidget({ selectedPoint, onSelect, onClear }: InpostGeow
           </div>
         )}
         <inpost-geowidget
-          onpoint={callbackId.current}
+          onpoint={callbackName}
+          token={token}
           language="pl"
           config="parcelCollect"
           style={{ width: "100%", height: "100%", display: "block" }}
