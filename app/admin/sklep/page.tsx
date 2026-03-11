@@ -74,7 +74,10 @@ interface Order {
   invoice_address: string | null
   invoice_city: string | null
   invoice_postal_code: string | null
-
+  inpost_point_name: string | null
+  inpost_point_address: string | null
+  inpost_point_city: string | null
+  shipping_option_name: string | null
   items: Array<{
     name: string
     model: string | null
@@ -1159,6 +1162,25 @@ export default function AdminShopPage() {
                                 {order.invoice_postal_code && <span>{order.invoice_postal_code} </span>}
                                 {order.invoice_city && <span className="text-foreground font-medium">{order.invoice_city}</span>}
                               </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* InPost Locker Data */}
+                        {order.inpost_point_name && (
+                          <div className="mb-4 p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg">
+                            <h4 className="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-2">Paczkomat InPost</h4>
+                            <div className="flex flex-col gap-1.5">
+                              <div className="text-xs text-muted-foreground">Nazwa: <span className="text-foreground font-medium">{order.inpost_point_name}</span></div>
+                              {order.inpost_point_address && (
+                                <div className="text-xs text-muted-foreground">Adres: <span className="text-foreground font-medium">{order.inpost_point_address}</span></div>
+                              )}
+                              {order.inpost_point_city && (
+                                <div className="text-xs text-muted-foreground">Miasto: <span className="text-foreground font-medium">{order.inpost_point_city}</span></div>
+                              )}
+                              {order.shipping_option_name && (
+                                <div className="text-xs text-muted-foreground">Opcja dostawy: <span className="text-foreground font-medium">{order.shipping_option_name}</span></div>
+                              )}
                             </div>
                           </div>
                         )}
