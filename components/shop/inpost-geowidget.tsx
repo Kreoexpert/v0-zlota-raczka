@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useCallback } from "react"
+import { useEffect, useRef } from "react"
 import { MapPin, X } from "lucide-react"
 
 export interface InpostPoint {
@@ -9,7 +9,7 @@ export interface InpostPoint {
     line1: string
     line2: string
   }
-  address_details: {
+  address_details?: {
     city: string
     post_code: string
     street: string
@@ -23,73 +23,61 @@ interface InpostGeowidgetProps {
   onClear: () => void
 }
 
+// Extend JSX to allow the custom element
 declare global {
-  interface Window {
-    easyPackAsyncInit?: () => void
-    easyPack?: {
-      init: (config: object) => void
-      mapWidget: (id: string, callback: (point: InpostPoint) => void) => void
+  namespace JSX {
+    interface IntrinsicElements {
+      "inpost-geowidget": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement> & {
+          "onpoint-select"?: string
+          language?: string
+          config?: string
+          "sandbox-api-key"?: string
+        },
+        HTMLElement
+      >
     }
   }
 }
 
-export function InpostGeowidget({ selectedPoint, onSelect, onClear }: InpostGeowidgetProps) {
-  const widgetRef = useRef<HTMLDivElement>(null)
-  const scriptLoaded = useRef(false)
-  const widgetInitialized = useRef(false)
+let scriptsLoaded = false
 
-  const initWidget = useCallback(() => {
-    if (widgetInitialized.current) return
-    if (!window.easyPack || !widgetRef.current) return
+function loadInpostScripts() {
+  if (scriptsLoaded) return
+  scriptsLoaded = true
 
-    widgetInitialized.current = true
-
-    window.easyPack.init({
-      defaultLocale: "pl",
-      mapType: "osm",
-      searchType: "osm",
-      points: {
-        types: ["parcel_locker"],
-      },
-      map: {
-        initialTypes: ["parcel_locker"],
-      },
-    })
-
-    window.easyPack.mapWidget("inpost-map-widget", (point: InpostPoint) => {
-      onSelect(point)
-    })
-  }, [onSelect])
-
-  useEffect(() => {
-    if (scriptLoaded.current) {
-      initWidget()
-      return
-    }
-
-    // Load CSS
+  if (!document.querySelector('link[href*="inpost-geowidget.css"]')) {
     const link = document.createElement("link")
     link.rel = "stylesheet"
     link.href = "https://geowidget.inpost.pl/inpost-geowidget.css"
     document.head.appendChild(link)
+  }
 
-    // Load JS
+  if (!document.querySelector('script[src*="inpost-geowidget.js"]')) {
     const script = document.createElement("script")
     script.src = "https://geowidget.inpost.pl/inpost-geowidget.js"
     script.defer = true
-    script.dataset.token = process.env.NEXT_PUBLIC_INPOST_GEOWIDGET_TOKEN || ""
+    document.head.appendChild(script)
+  }
+}
 
-    script.onload = () => {
-      scriptLoaded.current = true
-      initWidget()
+export function InpostGeowidget({ selectedPoint, onSelect, onClear }: InpostGeowidgetProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const callbackName = useRef(`inpostCallback_${Math.random().toString(36).slice(2)}`)
+
+  useEffect(() => {
+    // Register global callback that the widget will call
+    const cbName = callbackName.current;
+    (window as Record<string, unknown>)[cbName] = (point: InpostPoint) => {
+      onSelect(point)
     }
 
-    document.head.appendChild(script)
+    loadInpostScripts()
 
     return () => {
-      // cleanup
+      delete (window as Record<string, unknown>)[cbName]
     }
-  }, [initWidget])
+  }, [onSelect])
 
   return (
     <div className="flex flex-col gap-3">
@@ -99,17 +87,13 @@ export function InpostGeowidget({ selectedPoint, onSelect, onClear }: InpostGeow
           <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-bold text-foreground">{selectedPoint.name}</p>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              {selectedPoint.address.line1}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {selectedPoint.address.line2}
-            </p>
+            <p className="text-xs text-muted-foreground mt-0.5">{selectedPoint.address.line1}</p>
+            <p className="text-xs text-muted-foreground">{selectedPoint.address.line2}</p>
           </div>
           <button
             type="button"
             onClick={onClear}
-            className="p-1 text-muted-foreground hover:text-destructive transition-colors"
+            className="p-1 text-muted-foreground hover:text-destructive transition-colors rounded"
             aria-label="Zmien paczkomat"
           >
             <X className="w-4 h-4" />
@@ -124,13 +108,19 @@ export function InpostGeowidget({ selectedPoint, onSelect, onClear }: InpostGeow
         </div>
       )}
 
-      {/* Map widget */}
+      {/* InPost Geowidget */}
       <div
-        id="inpost-map-widget"
-        ref={widgetRef}
+        ref={containerRef}
         className="w-full rounded-lg overflow-hidden border border-border"
-        style={{ height: "400px" }}
-      />
+        style={{ height: 420 }}
+      >
+        <inpost-geowidget
+          onpoint-select={callbackName.current}
+          language="pl"
+          config="parcelCollect"
+          style={{ width: "100%", height: "100%", display: "block" }}
+        />
+      </div>
     </div>
   )
 }
