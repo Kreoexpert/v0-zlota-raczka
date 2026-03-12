@@ -69,6 +69,21 @@ const galleryItems: GalleryItem[] = [
     title: "Prysznic bezprogowy",
     description: "Minimalistyczny prysznic bezprogowy z odpływem liniowym i wnęką na kosmetyki",
   },
+  {
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%C5%81azienka%20%E2%80%93%20styl%20grafit%20%2B%20beton-jcQ2mxcZcF2uvrT33pe0BLvQfBgUkU.png",
+    title: "Styl grafit + beton",
+    description: "Nowoczesna łazienka z betonowymi płytkami, okrągłym podświetlanym lustrem, drewnianą szafką i elegancką czarną armaturą",
+  },
+  {
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%C5%81azienka-grafitowa-QdLTaQJfA3do6uCt7FIIGB2pOyn6SI.png",
+    title: "Łazienka grafitowa",
+    description: "Ciemna grafitowa łazienka z zabudową pralki, prysznicem walk-in i podświetlanymi wnękami",
+  },
+  {
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%C5%81azienka%20new-modern-k1GV1jfMjCshXgMwDhH0r1LRtzm4aG.png",
+    title: "Łazienka new-modern",
+    description: "Minimalistyczna łazienka z dużym prysznicem walk-in, drewnianą szafką z marmurowym blatem i industrialnym oświetleniem",
+  },
 ]
 
 function GalleryLightbox({ 
