@@ -252,10 +252,10 @@ export default function DlaFirmPage() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
- <a href="tel:+48453633382" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
+ <a href="tel:+48531123661" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
   <Button size="lg" variant="outline" className="bg-transparent">
   <Phone className="mr-2 h-4 w-4" />
-  +48 453 633 382
+  +48 531 123 661
   </Button>
   </a>
             </div>

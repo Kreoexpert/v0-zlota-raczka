@@ -459,10 +459,10 @@ export default function CennikPage() {
                   Zamów fachowca
                 </Button>
               </Link>
- <PhoneLink href="tel:+48453633382">
+ <PhoneLink href="tel:+48531123661">
   <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent">
   <Phone className="mr-2 h-4 w-4" />
-  +48 453 633 382
+  +48 531 123 661
   </Button>
   </PhoneLink>
             </div>

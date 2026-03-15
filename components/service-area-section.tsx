@@ -93,7 +93,7 @@ export function ServiceAreaSection({ title, subtitle, description }: ServiceArea
             Usługi techniczne na Bielanach, Żoliborzu i w Śródmieściu - od wymiany kranu po montaż oświetlenia.
             Fachowiec na Targówku, Pradze-Północ i Pradze-Południe - hydraulika, elektryka, prace wykończeniowe.
             Naprawy domowe na Białołęce, w Ursusie i we Włochach - szybko, tanio i solidnie.
-            Obsługujemy wszystkie 15 dzielnic Warszawy. Zadzwoń i umów wizytę: +48 453 633 382.
+            Obsługujemy wszystkie 15 dzielnic Warszawy. Zadzwoń i umów wizytę: +48 531 123 661.
           </p>
         </div>
       </div>

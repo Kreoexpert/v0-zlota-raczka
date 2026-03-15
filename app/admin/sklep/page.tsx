@@ -1383,7 +1383,7 @@ export default function AdminShopPage() {
                     <div style={{ fontSize: '11px', marginTop: '8px', color: '#000', lineHeight: '1.6' }}>
                       <div>ul. Jana Blatona 1/72</div>
                       <div>01-494 Warszawa</div>
-                      <div style={{ marginTop: '4px' }}>Tel: 453 633 382</div>
+                      <div style={{ marginTop: '4px' }}>Tel: 531 123 661</div>
                     </div>
                   </div>
 

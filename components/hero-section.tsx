@@ -21,7 +21,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
         itemProp="description"
         content="Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, złota rączka, drobne remonty."
       />
-      <meta itemProp="telephone" content="+48453633382" />
+      <meta itemProp="telephone" content="+48531123661" />
       <meta itemProp="email" content="zlotaraczka.zlecenia@gmail.com" />
       <meta itemProp="url" content="https://zlota-raczka.eu" />
       <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress" className="hidden">

@@ -28,7 +28,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Sprzątanie po remoncie Warszawa | Zabezpieczenie mieszkania",
   description:
-    "Profesjonalne sprzątanie po remoncie w Warszawie. Zabezpieczenie mieszkania przed remontem. Sprzęt przemysłowy, dokładność, przejrzyste ceny. Działamy na terenie całej Warszawy. Zadzwoń: +48 453 633 382",
+    "Profesjonalne sprzątanie po remoncie w Warszawie. Zabezpieczenie mieszkania przed remontem. Sprzęt przemysłowy, dokładność, przejrzyste ceny. Działamy na terenie całej Warszawy. Zadzwoń: +48 531 123 661",
   keywords: [
     "sprzątanie po remoncie Warszawa",
     "sprzątanie poremontowe Warszawa",
@@ -229,10 +229,10 @@ export default function SprzataniePoRemonciePage() {
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
-                <PhoneLink href="tel:+48453633382">
+                <PhoneLink href="tel:+48531123661">
                   <Button size="lg" variant="outline" className="bg-transparent">
                     <Phone className="mr-2 h-4 w-4" />
-                    +48 453 633 382
+                    +48 531 123 661
                   </Button>
                 </PhoneLink>
               </div>
@@ -412,7 +412,7 @@ export default function SprzataniePoRemonciePage() {
                     wyborze pakietu udzielamy rabatu 10% na obie usługi.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4">
-                    <PhoneLink href="tel:+48453633382">
+                    <PhoneLink href="tel:+48531123661">
                       <Button size="lg">
                         <Phone className="mr-2 h-4 w-4" />
                         Zapytaj o pakiet
@@ -495,10 +495,10 @@ export default function SprzataniePoRemonciePage() {
                 Skontaktuj się z nami - przygotujemy indywidualną wycenę na podstawie metrażu i zakresu prac.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <PhoneLink href="tel:+48453633382">
+                <PhoneLink href="tel:+48531123661">
                   <Button size="lg">
                     <Phone className="mr-2 h-4 w-4" />
-                    +48 453 633 382
+                    +48 531 123 661
                   </Button>
                 </PhoneLink>
                 <Link href="/#kontakt">

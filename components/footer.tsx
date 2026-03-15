@@ -122,13 +122,13 @@ export function Footer() {
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-primary" aria-hidden="true" />
                   <a
-                    href="tel:+48453633382"
+                    href="tel:+48531123661"
                     className="hover:text-foreground transition-colors"
                     itemProp="telephone"
-                    aria-label="Zadzwoń pod numer główny +48 453 633 382"
+                    aria-label="Zadzwoń pod numer główny +48 531 123 661"
                     onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
                   >
-                    +48 453 633 382
+                    +48 531 123 661
                   </a>
                 </li>
                 <li className="flex items-center gap-2">

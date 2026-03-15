@@ -143,8 +143,8 @@ export default function RegulaminSklepu() {
                     <div className="flex items-center gap-3">
                       <Phone className="w-5 h-5 text-primary flex-shrink-0" />
                       <div>
-                        <a href="tel:+48453633382" className="text-primary hover:underline">
-                          +48 453 633 382
+                        <a href="tel:+48531123661" className="text-primary hover:underline">
+                          +48 531 123 661
                         </a>
                         <span className="text-muted-foreground mx-2">|</span>
                         <a href="tel:+48222270766" className="text-primary hover:underline">
@@ -236,7 +236,7 @@ export default function RegulaminSklepu() {
                   <div className="bg-card border border-border rounded-lg p-4">
                     <p className="text-foreground font-medium mb-2">Telefonicznie</p>
                     <p className="text-muted-foreground text-sm">
-                      W godzinach pracy pod numerami: +48 453 633 382 lub 22 227 07 66
+                      W godzinach pracy pod numerami: +48 531 123 661 lub 22 227 07 66
                     </p>
                   </div>
                 </div>
@@ -487,7 +487,7 @@ export default function RegulaminSklepu() {
                     <p className="text-foreground font-medium mb-2">Zgloszenie reklamacji:</p>
                     <ul className="text-muted-foreground text-sm space-y-1">
                       <li>E-mail: zlotaraczka.zlecenia@gmail.com</li>
-                      <li>Tel: +48 453 633 382</li>
+                      <li>Tel: +48 531 123 661</li>
                       <li>Tel: 22 227 07 66</li>
                     </ul>
                   </div>
@@ -627,7 +627,7 @@ export default function RegulaminSklepu() {
                     Napisz e-mail
                   </a>
                   <a
-                    href="tel:+48453633382"
+                    href="tel:+48531123661"
                     className="inline-flex items-center gap-2 px-4 py-2 bg-secondary text-foreground rounded-lg hover:bg-secondary/80 transition-colors"
                   >
                     <Phone className="w-4 h-4" />

@@ -43,7 +43,7 @@ export function QuickContactButton() {
           <div className="space-y-2 md:space-y-3">
             {/* Telefon główny */}
             <a
-              href="tel:+48453633382"
+              href="tel:+48531123661"
               className="flex items-center gap-2 md:gap-3 p-2 md:p-3 bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors group"
               onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
             >
@@ -53,7 +53,7 @@ export function QuickContactButton() {
               <div>
                 <p className="text-[10px] md:text-xs text-muted-foreground">Telefon główny</p>
                 <p className="font-semibold text-foreground group-hover:text-primary transition-colors text-sm md:text-base">
-                  +48 453 633 382
+                  +48 531 123 661
                 </p>
               </div>
             </a>

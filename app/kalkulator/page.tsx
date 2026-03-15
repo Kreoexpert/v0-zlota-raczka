@@ -63,7 +63,7 @@ import Link from "next/link"
 const WEB3FORMS_ACCESS_KEY = "688dae4c-1fdd-43b7-8bd1-2c824d52529e"
 
 const phoneNumbers = [
-  { name: "Numer główny (komórkowy)", number: "+48 453 633 382", href: "tel:+48453633382" },
+  { name: "Numer główny (komórkowy)", number: "+48 531 123 661", href: "tel:+48531123661" },
   { name: "Numer stacjonarny", number: "22 227 07 66", href: "tel:+48222270766" },
 ]
 
@@ -505,13 +505,13 @@ export default function KalkulatorPage() {
       } else {
         setSendStatus({
           type: "error",
-          message: "Nie udało się wysłać. Spróbuj ponownie lub zadzwoń pod +48 453 633 382."
+            message: "Nie udało się wysłać. Spróbuj ponownie lub zadzwoń pod +48 531 123 661."
         })
       }
     } catch (error) {
       setSendStatus({
         type: "error",
-        message: "Wystąpił błąd połączenia. Spróbuj ponownie lub zadzwoń pod +48 453 633 382."
+            message: "Wystąpił błąd połączenia. Spróbuj ponownie lub zadzwoń pod +48 531 123 661."
       })
     }
 

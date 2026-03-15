@@ -471,7 +471,7 @@ export default function ZamowFachowcaPage() {
         setSubmitStatus({ type: "error", message: "Nie udało się wysłać. Spróbuj ponownie lub zadzwoń." })
       }
     } catch {
-      setSubmitStatus({ type: "error", message: "Wystąpił błąd. Spróbuj ponownie lub zadzwoń pod +48 453 633 382." })
+      setSubmitStatus({ type: "error", message: "Wystąpił błąd. Spróbuj ponownie lub zadzwoń pod +48 531 123 661." })
     }
 
     setIsSubmitting(false)
@@ -1382,12 +1382,9 @@ export default function ZamowFachowcaPage() {
                     </div>
                   </div>
                   <div className="pt-3 border-t border-zinc-700">
-                    <a href="tel:+48453633382" className="flex items-center gap-3 group" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
-                      <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center shrink-0">
-                        <Phone className="h-5 w-5 text-primary-foreground" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium group-hover:text-primary transition-colors">+48 453 633 382</p>
+            <a href="tel:+48531123661" className="flex items-center gap-3 group" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
+              <Phone className="w-6 h-6 text-primary group-hover:text-primary/80 transition-colors" />
+              <p className="text-sm font-medium group-hover:text-primary transition-colors">+48 531 123 661</p>
                         <p className="text-xs text-muted-foreground">Zadzwoń, jeśli masz pytania</p>
                       </div>
                     </a>

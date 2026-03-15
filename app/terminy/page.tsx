@@ -185,7 +185,7 @@ export default function TerminyPage() {
 
       if (!web3formsResult.success) {
         console.error("Web3Forms error:", web3formsResult)
-        setError("Nie udalo sie wyslac wiadomosci. Sprobuj ponownie lub zadzwon pod +48 453 633 382.")
+        setError("Nie udalo sie wyslac wiadomosci. Sprobuj ponownie lub zadzwon pod +48 531 123 661.")
         setSubmitting(false)
         return
       }
@@ -214,7 +214,7 @@ export default function TerminyPage() {
       setSelectedDate(null)
     } catch (err) {
       console.error("Unexpected error:", err)
-      setError("Wystapil blad. Sprobuj ponownie lub zadzwon pod +48 453 633 382.")
+      setError("Wystapil blad. Sprobuj ponownie lub zadzwon pod +48 531 123 661.")
     }
 
     setSubmitting(false)
