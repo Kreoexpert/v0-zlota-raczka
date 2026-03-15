@@ -1382,9 +1382,10 @@ export default function ZamowFachowcaPage() {
                     </div>
                   </div>
                   <div className="pt-3 border-t border-zinc-700">
-            <a href="tel:+48531123661" className="flex items-center gap-3 group" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
-              <Phone className="w-6 h-6 text-primary group-hover:text-primary/80 transition-colors" />
-              <p className="text-sm font-medium group-hover:text-primary transition-colors">+48 531 123 661</p>
+                    <a href="tel:+48531123661" className="flex items-center gap-3 group" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
+                      <Phone className="w-6 h-6 text-primary group-hover:text-primary/80 transition-colors" />
+                      <div>
+                        <p className="text-sm font-medium group-hover:text-primary transition-colors">+48 531 123 661</p>
                         <p className="text-xs text-muted-foreground">Zadzwoń, jeśli masz pytania</p>
                       </div>
                     </a>
