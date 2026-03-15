@@ -69,8 +69,8 @@ export default function RODO() {
                   </p>
                   <p className="text-muted-foreground">
                     Tel.:{" "}
-                    <a href="tel:+48453633382" className="text-primary hover:underline">
-                      +48 453 633 382
+                    <a               href="tel:+48531123661" className="text-primary hover:underline">
+                      +48 531 123 661
                     </a>
                   </p>
                 </div>
@@ -440,7 +440,7 @@ export default function RODO() {
                   </p>
                   <p className="text-muted-foreground">
                     Telefon:{" "}
-                    <a href="tel:+48453633382" className="text-primary hover:underline">
+                    <a               href="tel:+48531123661" className="text-primary hover:underline">
                       +48 453 633 382
                     </a>
                   </p>

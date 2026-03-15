@@ -6,7 +6,7 @@ const SYSTEM_PROMPT = `Jesteś wirtualnym asystentem firmy "Złota Rączka" - pr
 
 INFORMACJE O FIRMIE:
 - Nazwa: Złota Rączka
-- Telefon główny: +48 453 633 382
+- Telefon główny: +48 531 123 661
 - Telefon stacjonarny: 22 227 07 66
 - Email: zlotaraczka.zlecenia@gmail.com
 - Godziny pracy: Pon-Pt 7:00-20:00, Sob 8:00-16:00

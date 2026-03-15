@@ -166,7 +166,7 @@ export default async function PoradnikPage({ searchParams }: PageProps) {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <PhoneLink
-                href="tel:+48453633382"
+                href="tel:+48531123661"
                 className="inline-flex items-center justify-center px-6 py-3 bg-background text-foreground rounded-lg font-medium hover:bg-background/90 transition-colors"
               >
                 Zadzwon teraz

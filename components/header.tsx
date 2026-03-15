@@ -271,12 +271,12 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
             {/* Contact info */}
             <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-1">
               <a
-                href="tel:+48453633382"
+                href="tel:+48531123661"
                 className="group flex items-center gap-2 md:gap-3 text-foreground hover:text-primary transition-colors duration-300"
                 onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
               >
                 <Phone className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                <span className="text-sm md:text-lg font-medium">+48 453 633 382</span>
+                <span className="text-sm md:text-lg font-medium">+48 531 123 661</span>
               </a>
               <p className="text-[10px] md:text-xs text-muted-foreground">
                 {"Pon-Sob: 7:00 - 20:00"}
@@ -284,7 +284,7 @@ function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
             </div>
 
             {/* CTA */}
-            <a href="tel:+48453633382" className="lg:block hidden" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
+            <a href="tel:+48531123661" className="lg:block hidden" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
               <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 gap-2 h-12 text-base">
                 <Phone className="w-4 h-4" />
                 Zadzwon teraz
@@ -357,13 +357,13 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
                 <span>Kalkulator</span>
               </Link>
               <div className="w-px h-5 bg-border" aria-hidden="true" />
-              <a href="tel:+48453633382" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
+              <a href="tel:+48531123661" onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}>
                 <Button
                   size="sm"
                   className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2"
                 >
                   <Phone className="w-3.5 h-3.5" />
-                  <span>+48 453 633 382</span>
+                  <span>+48 531 123 661</span>
                 </Button>
               </a>
             </div>
@@ -372,7 +372,7 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
             <div className="flex items-center gap-1 md:gap-2">
               <CartIcon />
               <a
-                href="tel:+48453633382"
+                href="tel:+48531123661"
                 className="lg:hidden p-2 text-primary hover:text-primary/80 transition-colors"
                 aria-label="Zadzwon"
                 onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}

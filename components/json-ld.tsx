@@ -18,7 +18,7 @@ export function JsonLd() {
     description:
       "Profesjonalne usługi techniczne w Warszawie i okolicach. Hydraulik, elektryk, złota rączka, drobne remonty, montaż mebli IKEA. Szybki dojazd w 24h, uczciwe ceny, gwarancja na wykonane prace. Ponad 20 lat doświadczenia.",
     url: "https://zlota-raczka.eu",
-    telephone: ["+48453633382", "+48222270766"],
+    telephone: ["+48531123661", "+48222270766"],
     email: "zlotaraczka.zlecenia@gmail.com",
     image: ["https://zlota-raczka.eu/og-image.jpg", "https://zlota-raczka.eu/logo.png"],
     logo: {
@@ -318,21 +318,7 @@ export function JsonLd() {
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: "https://zlota-raczka.eu/#kontakt",
-      servicePhone: "+48453633382",
-    },
-    termsOfService: "https://zlota-raczka.eu/#kontakt",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Usługi hydrauliczne",
-      itemListElement: [
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Naprawa przecieków wody" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Montaż armatury łazienkowej" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Wymiana WC i toalet" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Wymiana baterii łazienkowych" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Udrażnianie rur i odpływów" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Naprawa spłuczek" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Montaż pralki i zmywarki" } },
-      ],
+      servicePhone: "+48531123661",
     },
   }
 
@@ -357,7 +343,7 @@ export function JsonLd() {
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: "https://zlota-raczka.eu/#kontakt",
-      servicePhone: "+48453633382",
+      servicePhone: "+48531123661",
     },
   }
 
@@ -382,7 +368,7 @@ export function JsonLd() {
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: "https://zlota-raczka.eu/#kontakt",
-      servicePhone: "+48453633382",
+      servicePhone: "+48531123661",
     },
   }
 

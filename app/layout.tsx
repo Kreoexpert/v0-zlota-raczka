@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Złota Rączka Warszawa",
   },
   description:
-    "Złota Rączka Warszawa - profesjonalne remonty łazienek i drobne naprawy. Hydraulik, elektryk, montaż mebli IKEA. Szybki dojazd w 24h, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 453 633 382. Działamy w całej Warszawie: Mokotów, Ursynów, Wola, Ochota, Śródmieście, Praga, Bielany i okolice.",
+    "Złota Rączka Warszawa - profesjonalne remonty łazienek i drobne naprawy. Hydraulik, elektryk, montaż mebli IKEA. Szybki dojazd w 24h, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 531 123 661. Działamy w całej Warszawie: Mokotów, Ursynów, Wola, Ochota, Śródmieście, Praga, Bielany i okolice.",
   keywords: [
     // Główne frazy
     "złota rączka Warszawa",
@@ -186,7 +186,7 @@ export const metadata: Metadata = {
     siteName: "Złota Rączka Warszawa",
     title: "Złota Rączka - Profesjonalne Remonty Łazienek i Drobne Naprawy",
     description:
-      "Profesjonalne remonty łazienek i drobne naprawy w Warszawie. Hydraulik, elektryk, złota rączka. Szybki dojazd, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 453 633 382",
+      "Profesjonalne remonty łazienek i drobne naprawy w Warszawie. Hydraulik, elektryk, złota rączka. Szybki dojazd, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 531 123 661",
     images: [
       {
         url: "https://zlota-raczka.eu/og-image.jpg",
@@ -202,7 +202,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Złota Rączka - Profesjonalne Remonty Łazienek i Drobne Naprawy",
     description:
-      "Profesjonalne remonty łazienek i drobne naprawy w Warszawie. Hydraulik, elektryk, złota rączka. Szybki dojazd, uczciwe ceny. Zadzwoń: +48 453 633 382",
+      "Profesjonalne remonty łazienek i drobne naprawy w Warszawie. Hydraulik, elektryk, złota rączka. Szybki dojazd, uczciwe ceny. Zadzwoń: +48 531 123 661",
     images: ["https://zlota-raczka.eu/og-image.jpg"],
     creator: "@zlotaraczka",
     site: "@zlotaraczka",
@@ -289,7 +289,7 @@ export default function RootLayout({
         <meta name="business:contact_data:region" content="Mazowieckie" />
         <meta name="business:contact_data:postal_code" content="00-001" />
         <meta name="business:contact_data:country_name" content="Polska" />
-        <meta name="business:contact_data:phone_number" content="+48453633382" />
+        <meta name="business:contact_data:phone_number" content="+48531123661" />
         <meta name="business:contact_data:email" content="zlotaraczka.zlecenia@gmail.com" />
 
         <meta name="place:location:latitude" content="52.2297" />

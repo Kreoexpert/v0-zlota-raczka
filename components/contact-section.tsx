@@ -97,16 +97,16 @@ export function ContactSection({ title, subtitle, description }: ContactSectionP
         setConsent(false)
       } else {
         console.error("Web3Forms error:", web3formsResult)
-        setSubmitStatus({
-          type: "error",
-          message: "Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń.",
-        })
+      setSubmitStatus({
+        type: "error",
+        message: "Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń pod numer +48 531 123 661.",
+      })
       }
     } catch (error) {
       console.error("Form submission error:", error)
       setSubmitStatus({
         type: "error",
-        message: "Wystąpił błąd. Spróbuj ponownie lub zadzwoń pod numer +48 453 633 382.",
+        message: "Wystąpił błąd. Spróbuj ponownie lub zadzwoń pod numer +48 531 123 661.",
       })
     }
 
@@ -131,9 +131,9 @@ export function ContactSection({ title, subtitle, description }: ContactSectionP
               <meta itemProp="name" content="Złota Rączka Warszawa" />
               <meta itemProp="email" content="zlotaraczka.zlecenia@gmail.com" />
               <a
-                href="tel:+48453633382"
+                href="tel:+48531123661"
                 className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors group"
-                aria-label="Zadzwoń pod numer główny +48 453 633 382"
+                aria-label="Zadzwoń pod numer główny +48 531 123 661"
                 itemProp="telephone"
                 onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
               >
@@ -142,6 +142,23 @@ export function ContactSection({ title, subtitle, description }: ContactSectionP
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">Numer główny</div>
+                  <div className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+                    +48 531 123 661
+                  </div>
+                </div>
+              </a>
+              <a
+                href="tel:+48453633382"
+                className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors group"
+                aria-label="Zadzwoń na infolinię +48 453 633 382"
+                itemProp="telephone"
+                onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
+              >
+                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
+                  <Phone className="w-7 h-7 text-primary" />
+                </div>
+                <div>
+                  <div className="text-sm text-muted-foreground">Infolinia</div>
                   <div className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
                     +48 453 633 382
                   </div>
