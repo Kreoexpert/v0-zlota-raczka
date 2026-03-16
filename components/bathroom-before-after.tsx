@@ -11,49 +11,49 @@ interface GalleryItem {
 
 const galleryItems: GalleryItem[] = [
   {
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Prysznic%20walk-in-ouCszsmoLoKFXOnifBdHlsZr60HDUe.jpeg",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1-BWn2azyQVt0HjqVkiHNb2J6YUhU74n.png",
+    title: "Łazienka grafitowa z pralką",
+    description: "Ciemna grafitowa łazienka z zabudową pralki, prysznicem walk-in i podświetlanymi wnękami",
+  },
+  {
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2-u6jRERTTlVLMlpijFCl13rQgTJXBt6.png",
     title: "Prysznic walk-in",
     description: "Elegancki prysznic walk-in z ciemnym kamieniem i podświetlaną wnęką na kosmetyki",
   },
   {
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Wolnostoja%CC%A8ca%20wanna-2U4pXBvY6OsBM5ZngyPLDbcwEnWsCC.jpeg",
-    title: "Wolnostojąca wanna",
-    description: "Nowoczesna łazienka z wolnostojącą wanną i podświetlanym lustrem",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/3-kdvQ2Q6KLj649HQxac1Z9myvyqeNDq.png",
+    title: "Łazienka jasna z wanną",
+    description: "Jasna łazienka z wanną, drewnianymi elementami i podświetlanym lustrem LED",
   },
   {
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Zabudowa%20stelaz%CC%87a%20WC-aTEFPl0LKDK9xlz7nBWr3p02O2h0AJ.jpeg",
-    title: "Zabudowa stelaża WC",
-    description: "Stylowa łazienka z geometrycznymi płytkami i zabudową stelaża WC",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/4-PVA8SQ1jApjIljup47WHavwvbrXLvX.png",
+    title: "Nowoczesny przedpokój",
+    description: "Elegancki przedpokój z drewnianymi elementami, białymi szafkami i funkcjonalną ławką",
   },
   {
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Podwo%CC%81jna%20umywalka-xnhBViNfv4MqwOp80tnRIKiPDRJs0m.jpeg",
-    title: "Podwójna umywalka",
-    description: "Elegancka strefa umywalkowa z podwójną umywalką i marmurowym wykończeniem",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/5-0AVr9HWV4ILBSg2S1qj1JrJGCK2Zwo.png",
+    title: "Łazienka z okrągłym lustrem",
+    description: "Nowoczesna łazienka z podświetlanym okrągłym lustrem, prysznicem walk-in i drewnianymi akcentami",
   },
   {
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Ma%C5%82a%20%C5%82azienka-hJP45gMZfaWdwUNIiAzXbHcI5nZJPZ.jpeg",
-    title: "Mała łazienka",
-    description: "Funkcjonalna mała łazienka z prysznicem i nowoczesnym wykończeniem",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/6-ilKcEcARCmWzOHFGnryvdIYRqKJlJO.png",
+    title: "Ciemna industrialna łazienka",
+    description: "Minimalistyczna ciemna łazienka z dużym prysznicem walk-in i industrialnym oświetleniem",
   },
   {
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Pryszn%20ic%20bezprogowy-oPIezmqtGO7QMvigINipYP3OWlXY6b.jpeg",
-    title: "Prysznic bezprogowy",
-    description: "Minimalistyczny prysznic bezprogowy z odpływem liniowym i wnęką na kosmetyki",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/7-D18j6LdQA8E1sIkPCXDtosDfSQN9le.png",
+    title: "Luksusowa łazienka z wanną",
+    description: "Ekskluzywna łazienka z wolnostojącą wanną, podwójnymi umywalkami i podświetlanym lustrem",
   },
   {
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%C5%81azienka%20%E2%80%93%20styl%20grafit%20%2B%20beton-jcQ2mxcZcF2uvrT33pe0BLvQfBgUkU.png",
-    title: "Styl grafit + beton",
-    description: "Nowoczesna łazienka z betonowymi płytkami, okrągłym podświetlanym lustrem, drewnianą szafką i elegancką czarną armaturą",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/8-VcUSdco7CGxXtcV30DTLnetdEVcVBz.png",
+    title: "Elegancka łazienka ze złotą armaturą",
+    description: "Luksusowa łazienka z beżowymi płytkami, złotą armaturą i szklanymi lampami",
   },
   {
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%C5%81azienka-grafitowa-QdLTaQJfA3do6uCt7FIIGB2pOyn6SI.png",
-    title: "Łazienka grafitowa",
-    description: "Ciemna grafitowa łazienka z zabudową pralki, prysznicem walk-in i podświetlanymi wnękami",
-  },
-  {
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%C5%81azienka%20new-modern-k1GV1jfMjCshXgMwDhH0r1LRtzm4aG.png",
-    title: "Łazienka new-modern",
-    description: "Minimalistyczna łazienka z dużym prysznicem walk-in, drewnianą szafką z marmurowym blatem i industrialnym oświetleniem",
+    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/9-LoIOpjOeRKbhRAAh6Vf7eGpUw2LoZl.png",
+    title: "Marmurowa łazienka czarno-biała",
+    description: "Luksusowa łazienka z czarnym i białym marmurem, wolnostojącą wanną i podwójnymi umywalkami",
   },
 ]
 

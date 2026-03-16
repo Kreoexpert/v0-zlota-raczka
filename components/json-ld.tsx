@@ -475,7 +475,7 @@ export function JsonLd() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "Jaki jest czas dojazdu złotej rączki w Warszawie?",
+        name: "Jaki jest czas dojazdu DAMBUD TEAM w Warszawie?",
         acceptedAnswer: {
           "@type": "Answer",
           text: "Standardowy czas dojazdu to 24 godziny od zgłoszenia. W przypadku pilnych awarii hydraulicznych lub elektrycznych staramy się dojechać tego samego dnia. Obsługujemy całą Warszawę i okolice w promieniu 30 km.",
