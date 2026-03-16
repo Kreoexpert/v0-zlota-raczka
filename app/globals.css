@@ -3,26 +3,26 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Dark professional theme with DAMBUD TEAM burgundy red accents (#a80112) */
+/* Light professional theme with DAMBUD TEAM burgundy red accents (#a80112) */
 :root {
-  --background: oklch(0.13 0.005 250);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.17 0.005 250);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.17 0.005 250);
-  --popover-foreground: oklch(0.98 0 0);
+  --background: oklch(0.98 0 0);
+  --foreground: oklch(0.13 0.005 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.13 0.005 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.13 0.005 250);
   --primary: oklch(0.35 0.44 20);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.22 0.005 250);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.25 0.005 250);
-  --muted-foreground: oklch(0.65 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.92 0.005 250);
+  --secondary-foreground: oklch(0.13 0.005 250);
+  --muted: oklch(0.85 0.005 250);
+  --muted-foreground: oklch(0.45 0 0);
   --accent: oklch(0.35 0.44 20);
-  --accent-foreground: oklch(0.98 0 0);
+  --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.28 0.005 250);
-  --input: oklch(0.22 0.005 250);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.005 250);
+  --input: oklch(0.96 0.005 250);
   --ring: oklch(0.35 0.44 20);
   --chart-1: oklch(0.35 0.44 20);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -30,13 +30,13 @@
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0.5rem;
-  --sidebar: oklch(0.17 0.005 250);
-  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar: oklch(0.98 0 0);
+  --sidebar-foreground: oklch(0.13 0.005 250);
   --sidebar-primary: oklch(0.35 0.44 20);
-  --sidebar-primary-foreground: oklch(0.98 0 0);
-  --sidebar-accent: oklch(0.22 0.005 250);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.28 0.005 250);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.92 0.005 250);
+  --sidebar-accent-foreground: oklch(0.13 0.005 250);
+  --sidebar-border: oklch(0.9 0.005 250);
   --sidebar-ring: oklch(0.35 0.44 20);
 }
 
@@ -151,14 +151,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: oklch(0.17 0.005 250);
+  background: oklch(0.92 0.005 250);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.35 0.005 250);
+  background: oklch(0.75 0.005 250);
   border-radius: 5px;
-  border: 2px solid oklch(0.17 0.005 250);
+  border: 2px solid oklch(0.92 0.005 250);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -166,13 +166,13 @@ body {
 }
 
 ::-webkit-scrollbar-corner {
-  background: oklch(0.17 0.005 250);
+  background: oklch(0.92 0.005 250);
 }
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: oklch(0.35 0.005 250) oklch(0.17 0.005 250);
+  scrollbar-color: oklch(0.75 0.005 250) oklch(0.92 0.005 250);
 }
 
 /* Smaller scrollbar for smaller containers like chatbot */
@@ -182,12 +182,12 @@ body {
 }
 
 .scrollbar-thin::-webkit-scrollbar-track {
-  background: oklch(0.13 0.005 250);
+  background: oklch(0.96 0.005 250);
   border-radius: 3px;
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: oklch(0.35 0.005 250);
+  background: oklch(0.75 0.005 250);
   border-radius: 3px;
 }
 
