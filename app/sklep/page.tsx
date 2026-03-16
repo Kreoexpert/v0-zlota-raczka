@@ -4,7 +4,6 @@ import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ShopContent } from "@/components/shop/shop-content"
-import { UnderConstructionPopup } from "@/components/shop/under-construction-popup"
 import { ShopHeroBanner } from "@/components/shop/shop-hero-banner"
 
 export default async function ShopPage() {
@@ -27,7 +26,6 @@ export default async function ShopPage() {
   return (
     <>
       <Header />
-      <UnderConstructionPopup />
       <main className="min-h-screen pt-20 md:pt-24">
         {/* Hero Banner */}
         <ShopHeroBanner />

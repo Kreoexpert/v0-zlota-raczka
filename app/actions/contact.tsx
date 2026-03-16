@@ -17,7 +17,7 @@ export async function submitContactForm(data: ContactFormData) {
     const serviceLabels: Record<string, string> = {
       hydraulika: "Usługi hydrauliczne",
       elektryka: "Usługi elektryczne",
-      "zlota-raczka": "Złota rączka / Drobne naprawy",
+      "fachowiec": "Fachowiec / Drobne naprawy",
       remonty: "Drobne remonty",
       montaz: "Montaż mebli i sprzętów",
       awarie: "Awarie / Pilne naprawy",

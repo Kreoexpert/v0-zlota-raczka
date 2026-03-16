@@ -66,7 +66,7 @@ export function WelcomePopup() {
             controls={false}
             className="w-full h-auto object-cover"
           >
-            <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/popup-animacja-zlota-raczka-tFMbxsc0XierYc6SeCh2mVrBhSQqeK.mp4" type="video/mp4" />
+            <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/popup-animacja-dambud-team-tFMbxsc0XierYc6SeCh2mVrBhSQqeK.mp4" type="video/mp4" />
           </video>
 
           {/* CTA section */}

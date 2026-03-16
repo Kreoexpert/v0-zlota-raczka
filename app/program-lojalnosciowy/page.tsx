@@ -17,16 +17,16 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 
 export const metadata = {
-  title: 'Program Lojalnościowy | Złota Rączka Warszawa',
+  title: 'Program Lojalnościowy | DAMBUD TEAM Warszawa',
   description:
-    'Dołącz do programu lojalnościowego Złotej Rączki Warszawa. Zbieraj punkty za każde zlecenie i wymieniaj je na atrakcyjne rabaty. Hydraulik, elektryk, złota rączka z bonusami.',
+    'Dołącz do programu lojalnościowego DAMBUD TEAM Warszawa. Zbieraj punkty za każde zlecenie i wymieniaj je na atrakcyjne rabaty. Hydraulik, elektryk, DAMBUD TEAM z bonusami.',
   alternates: {
-    canonical: 'https://zlota-raczka.eu/program-lojalnosciowy',
+    canonical: 'https://dambudteam.com/program-lojalnosciowy',
   },
   openGraph: {
-    title: 'Program Lojalnościowy | Złota Rączka Warszawa',
-    description: 'Zbieraj punkty za zlecenia i wymieniaj na rabaty. Program lojalnościowy Złotej Rączki Warszawa.',
-    url: 'https://zlota-raczka.eu/program-lojalnosciowy',
+    title: 'Program Lojalnościowy | DAMBUD TEAM Warszawa',
+    description: 'Zbieraj punkty za zlecenia i wymieniaj na rabaty. Program lojalnościowy DAMBUD TEAM Warszawa.',
+    url: 'https://dambudteam.com/program-lojalnosciowy',
     type: 'website',
   },
 }

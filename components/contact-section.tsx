@@ -18,7 +18,7 @@ const WEB3FORMS_ACCESS_KEY = "688dae4c-1fdd-43b7-8bd1-2c824d52529e"
 const services = [
   { value: "hydraulika", label: "Usługi hydrauliczne" },
   { value: "elektryka", label: "Usługi elektryczne" },
-  { value: "zlota-raczka", label: "Złota rączka / Drobne naprawy" },
+  { value: "fachowiec", label: "Fachowiec / Drobne naprawy" },
   { value: "remonty", label: "Drobne remonty" },
   { value: "montaz", label: "Montaż mebli i sprzętów" },
   { value: "awarie", label: "Awarie / Pilne naprawy" },
@@ -69,7 +69,7 @@ export function ContactSection({ title, subtitle, description }: ContactSectionP
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
           subject: `Nowe zgłoszenie: ${serviceLabel} - ${formData.name}`,
-          from_name: "Złota Rączka - Formularz",
+          from_name: "DAMBUD TEAM - Formularz",
           name: formData.name,
           phone: formData.phone,
           email: formData.email || "Nie podano",
@@ -128,8 +128,8 @@ export function ContactSection({ title, subtitle, description }: ContactSectionP
             </p>
 
             <div className="space-y-4 mb-8" itemScope itemType="https://schema.org/LocalBusiness">
-              <meta itemProp="name" content="Złota Rączka Warszawa" />
-              <meta itemProp="email" content="zlotaraczka.zlecenia@gmail.com" />
+              <meta itemProp="name" content="DAMBUD TEAM Warszawa" />
+              <meta itemProp="email" content="kontakt@dambudteam.com" />
               <a
                 href="tel:+48531123661"
                 className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors group"

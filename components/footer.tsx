@@ -12,20 +12,20 @@ export function Footer() {
       itemScope
       itemType="https://schema.org/LocalBusiness"
     >
-      <meta itemProp="name" content="Złota Rączka Warszawa" />
+      <meta itemProp="name" content="DAMBUD TEAM Warszawa" />
       <meta
         itemProp="description"
-        content="Profesjonalne usługi techniczne w Warszawie i okolicach. Hydraulik, elektryk, złota rączka, drobne remonty."
+        content="Profesjonalne usługi techniczne w Warszawie i okolicach. Hydraulik, elektryk, fachowiec, drobne remonty."
       />
 
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="inline-block mb-4" aria-label="Złota Rączka Warszawa - Strona główna">
+            <Link href="/" className="inline-block mb-4" aria-label="DAMBUD TEAM Warszawa - Strona główna">
               <Image
-                src="/images/logo-zlota-raczka.png"
-                alt="Złota Rączka - Usługi Techniczne Warszawa"
+                src="/images/logo-dambud-team.png"
+                alt="DAMBUD TEAM - Usługi Techniczne Warszawa"
                 width={240}
                 height={80}
                 className="h-16 md:h-20 w-auto"
@@ -33,7 +33,7 @@ export function Footer() {
               />
             </Link>
             <p className="text-muted-foreground text-sm">
-              Profesjonalne usługi techniczne dla Twojego domu i firmy. Hydraulik, elektryk, złota rączka wszystko w
+              Profesjonalne usługi techniczne dla Twojego domu i firmy. Hydraulik, elektryk, fachowiec — wszystko w
               jednym miejscu.
             </p>
           </div>
@@ -53,7 +53,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/#uslugi" className="hover:text-foreground transition-colors">
-                  Złota rączka Warszawa
+                  Fachowiec Warszawa
                 </Link>
               </li>
               <li>
@@ -145,12 +145,12 @@ export function Footer() {
                 <li className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-primary" aria-hidden="true" />
                   <a
-                    href="mailto:zlotaraczka.zlecenia@gmail.com"
+                    href="mailto:kontakt@dambudteam.com"
                     className="hover:text-foreground transition-colors"
                     itemProp="email"
-                    aria-label="Napisz email na zlotaraczka.zlecenia@gmail.com"
+                    aria-label="Napisz email na kontakt@dambudteam.com"
                   >
-                    zlotaraczka.zlecenia@gmail.com
+                    kontakt@dambudteam.com
                   </a>
                 </li>
                 <li
@@ -172,33 +172,15 @@ export function Footer() {
         {/* Bottom */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Złota Rączka Warszawa. Wszystkie prawa zastrzeżone.
+            © {new Date().getFullYear()} DAMBUD TEAM Warszawa. Wszystkie prawa zastrzeżone.
           </p>
           <p className="text-sm text-muted-foreground">
             <span className="sr-only">Słowa kluczowe: </span>
-            Usługi techniczne Warszawa · Hydraulik Warszawa · Elektryk Warszawa · Złota Rączka
+            Usługi techniczne Warszawa · Hydraulik Warszawa · Elektryk Warszawa · DAMBUD TEAM
           </p>
         </div>
 
-        <div className="mt-6 pt-6 border-t border-border/50 flex flex-col sm:flex-row justify-center items-center gap-2 text-sm text-muted-foreground">
-          <span>Strona zaprojektowana przez</span>
-          <a
-            href="https://kreoexpert.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-            aria-label="KreoExpert - Twórca strony"
-          >
-            <Image
-              src="/images/logo-kreoexpert-greywhite.png"
-              alt="KreoExpert"
-              width={100}
-              height={24}
-              className="h-5 w-auto"
-              style={{ width: "auto" }}
-            />
-          </a>
-        </div>
+
       </div>
     </footer>
   )

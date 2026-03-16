@@ -12,14 +12,14 @@ const inter = Inter({ subsets: ["latin", "latin-ext"] })
 
 export const metadata: Metadata = {
   title: {
-    default: "Złota Rączka - Profesjonalne Remonty Łazienek i Drobne Naprawy | Warszawa",
-    template: "%s | Złota Rączka Warszawa",
+    default: "DAMBUD TEAM - Profesjonalne Remonty Łazienek i Drobne Naprawy | Warszawa",
+    template: "%s | DAMBUD TEAM Warszawa",
   },
   description:
-    "Złota Rączka Warszawa - profesjonalne remonty łazienek i drobne naprawy. Hydraulik, elektryk, montaż mebli IKEA. Szybki dojazd w 24h, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 531 123 661. Działamy w całej Warszawie: Mokotów, Ursynów, Wola, Ochota, Śródmieście, Praga, Bielany i okolice.",
+    "DAMBUD TEAM Warszawa - profesjonalne remonty łazienek i drobne naprawy. Hydraulik, elektryk, montaż mebli IKEA. Szybki dojazd w 24h, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 531 123 661. Działamy w całej Warszawie: Mokotów, Ursynów, Wola, Ochota, Śródmieście, Praga, Bielany i okolice.",
   keywords: [
     // Główne frazy
-    "złota rączka Warszawa",
+    "DAMBUD TEAM Warszawa",
     "hydraulik Warszawa",
     "elektryk Warszawa",
     "usługi techniczne Warszawa",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     "wymiana bezpieczników Warszawa",
     "instalacja elektryczna Warszawa",
     "elektryk 24h Warszawa",
-    // Złota rączka
+    // Fachowiec - DAMBUD TEAM
     "montaż mebli Warszawa",
     "montaż mebli IKEA Warszawa",
     "składanie mebli Warszawa",
@@ -60,64 +60,64 @@ export const metadata: Metadata = {
     // Śródmieście
     "hydraulik Śródmieście",
     "elektryk Śródmieście",
-    "złota rączka Śródmieście",
+    "fachowiec Śródmieście",
     // Mokotów
     "hydraulik Mokotów",
     "elektryk Mokotów",
-    "złota rączka Mokotów",
+    "fachowiec Mokotów",
     "fachowiec Mokotów",
     // Ursynów
     "hydraulik Ursynów",
     "elektryk Ursynów",
-    "złota rączka Ursynów",
+    "fachowiec Ursynów",
     "fachowiec Ursynów",
     // Wilanów
     "hydraulik Wilanów",
     "elektryk Wilanów",
-    "złota rączka Wilanów",
+    "fachowiec Wilanów",
     // Wola
     "hydraulik Wola",
     "elektryk Wola",
-    "złota rączka Wola",
+    "fachowiec Wola",
     // Ochota
     "hydraulik Ochota",
     "elektryk Ochota",
-    "złota rączka Ochota",
+    "fachowiec Ochota",
     // Bemowo
     "hydraulik Bemowo",
     "elektryk Bemowo",
-    "złota rączka Bemowo",
+    "fachowiec Bemowo",
     // Bielany
     "hydraulik Bielany",
     "elektryk Bielany",
-    "złota rączka Bielany",
+    "fachowiec Bielany",
     // Żoliborz
     "hydraulik Żoliborz",
     "elektryk Żoliborz",
-    "złota rączka Żoliborz",
+    "fachowiec Żoliborz",
     // Targówek
     "hydraulik Targówek",
     "elektryk Targówek",
-    "złota rączka Targówek",
+    "fachowiec Targówek",
     // Praga-Północ
     "hydraulik Praga-Północ",
     "elektryk Praga-Północ",
-    "złota rączka Praga",
+    "fachowiec Praga",
     // Praga-Południe
     "hydraulik Praga-Południe",
     "elektryk Praga-Południe",
     // Białołęka
     "hydraulik Białołęka",
     "elektryk Białołęka",
-    "złota rączka Białołęka",
+    "fachowiec Białołęka",
     // Ursus
     "hydraulik Ursus",
     "elektryk Ursus",
-    "złota rączka Ursus",
+    "fachowiec Ursus",
     // Włochy
     "hydraulik Włochy",
     "elektryk Włochy",
-    "złota rączka Włochy",
+    "fachowiec Włochy",
     // Long-tail
     "tani hydraulik Warszawa",
     "dobry hydraulik Warszawa",
@@ -150,10 +150,10 @@ export const metadata: Metadata = {
     "kto naprawi kran Warszawa",
     "gdzie znaleźć fachowca Warszawa",
     // Frazy dla okolicznych miast
-    "złota rączka Piaseczno",
+    "fachowiec Piaseczno",
     "hydraulik Pruszków",
     "elektryk Legionowo",
-    "złota rączka Marki",
+    "fachowiec Marki",
     "fachowiec Ząbki",
     "usługi techniczne okolice Warszawy",
     // Sprzątanie po remoncie
@@ -163,36 +163,36 @@ export const metadata: Metadata = {
     "zabezpieczenie podłogi remont Warszawa",
     "mycie po remoncie Warszawa",
   ],
-  authors: [{ name: "Złota Rączka Warszawa", url: "https://zlota-raczka.eu" }],
-  creator: "Złota Rączka Warszawa",
-  publisher: "Złota Rączka Warszawa",
+  authors: [{ name: "DAMBUD TEAM Warszawa", url: "https://dambudteam.com" }],
+  creator: "DAMBUD TEAM Warszawa",
+  publisher: "DAMBUD TEAM Warszawa",
   formatDetection: {
     email: false,
     address: false,
     telephone: true,
   },
-  metadataBase: new URL("https://zlota-raczka.eu"),
+  metadataBase: new URL("https://dambudteam.com"),
   alternates: {
-    canonical: "https://zlota-raczka.eu",
+    canonical: "https://dambudteam.com",
     languages: {
-      "pl-PL": "https://zlota-raczka.eu",
-      pl: "https://zlota-raczka.eu",
+      "pl-PL": "https://dambudteam.com",
+      pl: "https://dambudteam.com",
     },
   },
   openGraph: {
     type: "website",
     locale: "pl_PL",
-    url: "https://zlota-raczka.eu",
-    siteName: "Złota Rączka Warszawa",
-    title: "Złota Rączka - Profesjonalne Remonty Łazienek i Drobne Naprawy",
+    url: "https://dambudteam.com",
+    siteName: "DAMBUD TEAM Warszawa",
+    title: "DAMBUD TEAM - Profesjonalne Remonty Łazienek i Drobne Naprawy",
     description:
-      "Profesjonalne remonty łazienek i drobne naprawy w Warszawie. Hydraulik, elektryk, złota rączka. Szybki dojazd, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 531 123 661",
+      "Profesjonalne remonty łazienek i drobne naprawy w Warszawie. Hydraulik, elektryk, fachowiec. Szybki dojazd, uczciwe ceny, gwarancja na prace. Zadzwoń: +48 531 123 661",
     images: [
       {
-        url: "https://zlota-raczka.eu/og-image.jpg",
+        url: "https://dambudteam.com/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Złota Rączka - Profesjonalne Remonty Łazienek i Drobne Naprawy w Warszawie",
+        alt: "DAMBUD TEAM - Profesjonalne Remonty Łazienek i Drobne Naprawy w Warszawie",
         type: "image/jpeg",
       },
     ],
@@ -200,12 +200,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Złota Rączka - Profesjonalne Remonty Łazienek i Drobne Naprawy",
+    title: "DAMBUD TEAM - Profesjonalne Remonty Łazienek i Drobne Naprawy",
     description:
-      "Profesjonalne remonty łazienek i drobne naprawy w Warszawie. Hydraulik, elektryk, złota rączka. Szybki dojazd, uczciwe ceny. Zadzwoń: +48 531 123 661",
-    images: ["https://zlota-raczka.eu/og-image.jpg"],
-    creator: "@zlotaraczka",
-    site: "@zlotaraczka",
+      "Profesjonalne remonty łazienek i drobne naprawy w Warszawie. Hydraulik, elektryk, fachowiec. Szybki dojazd, uczciwe ceny. Zadzwoń: +48 531 123 661",
+    images: ["https://dambudteam.com/og-image.jpg"],
+    creator: "@dambudteam",
+    site: "@dambudteam",
   },
   robots: {
     index: true,
@@ -234,10 +234,10 @@ export const metadata: Metadata = {
     google: "G1jWhW3XRQrKFUprLG2r38VrC6XKSlAruaxu6iJ4JFU",
   },
   category: "business",
-  classification: "Usługi techniczne, Hydraulik, Elektryk, Złota rączka, Naprawy domowe",
+  classification: "Usługi techniczne, Hydraulik, Elektryk, DAMBUD TEAM, Naprawy domowe",
   other: {
-    "theme-color": "#f97316",
-    "msapplication-TileColor": "#f97316",
+    "theme-color": "#B40012",
+    "msapplication-TileColor": "#B40012",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
     "format-detection": "telephone=yes",
@@ -275,7 +275,7 @@ export default function RootLayout({
         <meta httpEquiv="content-language" content="pl" />
         <meta name="language" content="Polish" />
 
-        <meta name="subject" content="Usługi techniczne, hydraulik, elektryk, złota rączka Warszawa" />
+        <meta name="subject" content="Usługi techniczne, hydraulik, elektryk, DAMBUD TEAM Warszawa" />
         <meta name="coverage" content="Warszawa, Mazowieckie, Polska" />
         <meta name="distribution" content="local" />
         <meta name="rating" content="general" />
@@ -290,7 +290,7 @@ export default function RootLayout({
         <meta name="business:contact_data:postal_code" content="00-001" />
         <meta name="business:contact_data:country_name" content="Polska" />
         <meta name="business:contact_data:phone_number" content="+48531123661" />
-        <meta name="business:contact_data:email" content="zlotaraczka.zlecenia@gmail.com" />
+        <meta name="business:contact_data:email" content="kontakt@dambudteam.com" />
 
         <meta name="place:location:latitude" content="52.2297" />
         <meta name="place:location:longitude" content="21.0122" />

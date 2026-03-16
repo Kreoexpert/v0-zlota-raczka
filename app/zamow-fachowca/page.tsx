@@ -429,7 +429,7 @@ export default function ZamowFachowcaPage() {
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
           subject: `Nowe zamówienie fachowca - ${customerName}`,
-          from_name: "Złota Rączka - Zamów Fachowca",
+          from_name: "DAMBUD TEAM - Zamów Fachowca",
           name: customerName,
           phone: customerPhone,
           email: customerEmail || "Nie podano",

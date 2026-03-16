@@ -44,20 +44,20 @@ export const metadata: Metadata = {
     "sprzątanie po budowie Warszawa",
   ],
   alternates: {
-    canonical: "https://zlota-raczka.eu/sprzatanie-po-remoncie",
+    canonical: "https://dambudteam.com/sprzatanie-po-remoncie",
   },
   openGraph: {
     title: "Sprzątanie po remoncie Warszawa | Zabezpieczenie mieszkania",
     description:
       "Profesjonalne sprzątanie po remoncie i zabezpieczenie mieszkania. Sprzęt przemysłowy, przejrzyste ceny. Cała Warszawa.",
-    url: "https://zlota-raczka.eu/sprzatanie-po-remoncie",
+    url: "https://dambudteam.com/sprzatanie-po-remoncie",
     type: "website",
     images: [
       {
-        url: "https://zlota-raczka.eu/images/sprzatanie-po-remoncie-hero.jpg",
+        url: "https://dambudteam.com/images/sprzatanie-po-remoncie-hero.jpg",
         width: 1200,
         height: 630,
-        alt: "Sprzątanie po remoncie Warszawa - Złota Rączka",
+        alt: "Sprzątanie po remoncie Warszawa - DAMBUD TEAM",
       },
     ],
   },

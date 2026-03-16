@@ -31,7 +31,7 @@ export function ServiceAreaSection({ title, subtitle, description }: ServiceArea
       itemScope
       itemType="https://schema.org/LocalBusiness"
     >
-      <meta itemProp="name" content="Złota Rączka Warszawa" />
+      <meta itemProp="name" content="DAMBUD TEAM Warszawa" />
       <div itemProp="areaServed" itemScope itemType="https://schema.org/City" className="hidden">
         <meta itemProp="name" content="Warszawa" />
       </div>
@@ -42,8 +42,8 @@ export function ServiceAreaSection({ title, subtitle, description }: ServiceArea
           <div className="relative order-2 lg:order-1">
             <div className="aspect-square rounded-2xl bg-secondary/50 border border-border overflow-hidden p-4 md:p-8">
               <img
-                src="/images/mapa-zlota-raczka.png"
-                alt="Mapa obszaru działania Złota Rączka Warszawa - hydraulik i elektryk obsługujący dzielnice: Mokotów, Ursynów, Wilanów, Wola, Ochota, Śródmieście, Praga Północ, Praga Południe, Bielany, Bemowo, Żoliborz, Targówek, Białołęka, Ursus, Włochy"
+                src="/images/mapa-dambud-team.png"
+                alt="Mapa obszaru działania DAMBUD TEAM Warszawa - hydraulik i elektryk obsługujący dzielnice: Mokotów, Ursynów, Wilanów, Wola, Ochota, Śródmieście, Praga Północ, Praga Południe, Bielany, Bemowo, Żoliborz, Targówek, Białołęka, Ursus, Włochy"
                 className="w-full h-full object-contain"
                 loading="lazy"
                 width={600}
@@ -89,7 +89,7 @@ export function ServiceAreaSection({ title, subtitle, description }: ServiceArea
           </h3>
           <p className="text-sm text-muted-foreground leading-relaxed">
             Hydraulik i elektryk na Mokotowie, Ursynowie i Wilanowie - szybki dojazd i profesjonalna obsługa.
-            Złota rączka na Woli, Ochocie i Bemowie - montaż mebli, naprawy domowe, drobne remonty.
+            DAMBUD TEAM na Woli, Ochocie i Bemowie - montaż mebli, naprawy domowe, drobne remonty.
             Usługi techniczne na Bielanach, Żoliborzu i w Śródmieściu - od wymiany kranu po montaż oświetlenia.
             Fachowiec na Targówku, Pradze-Północ i Pradze-Południe - hydraulika, elektryka, prace wykończeniowe.
             Naprawy domowe na Białołęce, w Ursusie i we Włochach - szybko, tanio i solidnie.

@@ -5,9 +5,9 @@ import { Footer } from "@/components/footer"
 import { ArrowLeft, Cookie, Settings, BarChart3, Megaphone, Shield, Info, Monitor, Mail } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Polityka Cookies | Złota Rączka Warszawa",
+  title: "Polityka Cookies | DAMBUD TEAM Warszawa",
   description:
-    "Polityka plików cookies - Złota Rączka Warszawa. Dowiedz się jakich plików cookie używamy i jak nimi zarządzać.",
+    "Polityka plików cookies - DAMBUD TEAM Warszawa. Dowiedz się jakich plików cookie używamy i jak nimi zarządzać.",
   robots: "noindex, follow",
 }
 
@@ -314,8 +314,8 @@ export default function PolitykaCookies() {
                 <div className="bg-card border border-border rounded-lg p-4">
                   <p className="text-muted-foreground">
                     E-mail:{" "}
-                    <a href="mailto:zlotaraczka.zlecenia@gmail.com" className="text-primary hover:underline">
-                      zlotaraczka.zlecenia@gmail.com
+                    <a href="mailto:kontakt@dambudteam.com" className="text-primary hover:underline">
+                      kontakt@dambudteam.com
                     </a>
                   </p>
                   <p className="text-muted-foreground">

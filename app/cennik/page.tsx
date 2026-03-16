@@ -9,12 +9,12 @@ import { PhoneLink } from "@/components/phone-link"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Cennik usług | Złota Rączka Warszawa",
-  description: "Sprawdź cennik usług Złotej Rączki w Warszawie. Hydraulik, elektryk, montaż mebli IKEA, drobne remonty, malowanie, podłogi. Przejrzyste ceny bez ukrytych kosztów. Darmowa wycena.",
+  title: "Cennik usług | DAMBUD TEAM Warszawa",
+  description: "Sprawdź cennik usług DAMBUD TEAM w Warszawie. Hydraulik, elektryk, montaż mebli IKEA, drobne remonty, malowanie, podłogi. Przejrzyste ceny bez ukrytych kosztów. Darmowa wycena.",
   keywords: [
     "cennik hydraulik Warszawa",
     "cennik elektryk Warszawa",
-    "cennik złota rączka Warszawa",
+    "cennik DAMBUD TEAM Warszawa",
     "ile kosztuje hydraulik Warszawa",
     "cena montaż mebli IKEA Warszawa",
     "cennik malowanie ścian Warszawa",
@@ -22,12 +22,12 @@ export const metadata: Metadata = {
     "ile kosztuje elektryk Warszawa",
   ],
   alternates: {
-    canonical: "https://zlota-raczka.eu/cennik",
+    canonical: "https://dambudteam.com/cennik",
   },
   openGraph: {
-    title: "Cennik usług | Złota Rączka Warszawa",
+    title: "Cennik usług | DAMBUD TEAM Warszawa",
     description: "Przejrzyste ceny usług technicznych. Hydraulik, elektryk, montaż mebli, remonty. Bez ukrytych kosztów.",
-    url: "https://zlota-raczka.eu/cennik",
+    url: "https://dambudteam.com/cennik",
     type: "website",
   },
 }

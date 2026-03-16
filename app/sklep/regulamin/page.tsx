@@ -24,9 +24,9 @@ import {
 } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Regulamin Sklepu Internetowego | Złota Rączka Warszawa",
+  title: "Regulamin Sklepu Internetowego | DAMBUD TEAM Warszawa",
   description:
-    "Regulamin sklepu internetowego Złota Rączka Warszawa. Zasady zakupów, dostawa, zwroty, reklamacje. Elektronarzędzia Erbauer.",
+    "Regulamin sklepu internetowego DAMBUD TEAM Warszawa. Zasady zakupów, dostawa, zwroty, reklamacje. Elektronarzędzia Erbauer.",
   robots: "noindex, follow",
 }
 
@@ -51,7 +51,7 @@ export default function RegulaminSklepu() {
               </div>
               <div>
                 <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Regulamin Sklepu Internetowego</h1>
-                <p className="text-muted-foreground">Sklep Zlota Raczka - Elektronarzedzia Erbauer</p>
+                <p className="text-muted-foreground">Sklep DAMBUD TEAM - Elektronarzedzia Erbauer</p>
               </div>
             </div>
 
@@ -62,7 +62,7 @@ export default function RegulaminSklepu() {
             <div className="bg-card border border-border rounded-xl p-6 mb-8">
               <p className="text-muted-foreground">
                 Niniejszy Regulamin okresla zasady korzystania ze sklepu internetowego prowadzonego pod adresem
-                zlota-raczka.eu/sklep, w tym zasady skladania zamowien, dostawy, platnosci, zwrotow i reklamacji.
+                dambudteam.com/sklep, w tym zasady skladania zamowien, dostawy, platnosci, zwrotow i reklamacji.
                 Regulamin zostal sporzadzony zgodnie z przepisami prawa polskiego, w tym ustawy o prawach konsumenta
                 oraz Kodeksu cywilnego.
               </p>
@@ -81,14 +81,14 @@ export default function RegulaminSklepu() {
                   <div className="bg-card border border-border rounded-lg p-4">
                     <p className="text-foreground font-medium">Sprzedawca / Administrator</p>
                     <p className="text-muted-foreground text-sm">
-                      Zlota Raczka - Uslugi Techniczne z siedziba w Warszawie, prowadzacy sklep internetowy pod adresem
-                      zlota-raczka.eu/sklep.
+                      DAMBUD TEAM - Uslugi Techniczne z siedziba w Warszawie, prowadzacy sklep internetowy pod adresem
+                      dambudteam.com/sklep.
                     </p>
                   </div>
                   <div className="bg-card border border-border rounded-lg p-4">
                     <p className="text-foreground font-medium">Sklep Internetowy</p>
                     <p className="text-muted-foreground text-sm">
-                      Serwis internetowy dostepny pod adresem zlota-raczka.eu/sklep, za posrednictwem ktorego Klient
+                      Serwis internetowy dostepny pod adresem dambudteam.com/sklep, za posrednictwem ktorego Klient
                       moze skladac Zamowienia na Produkty.
                     </p>
                   </div>
@@ -134,7 +134,7 @@ export default function RegulaminSklepu() {
               </div>
               <div className="pl-13">
                 <div className="bg-card border border-border rounded-lg p-6">
-                  <p className="text-foreground font-bold text-lg mb-4">Zlota Raczka - Uslugi Techniczne</p>
+                  <p className="text-foreground font-bold text-lg mb-4">DAMBUD TEAM - Uslugi Techniczne</p>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
                       <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
@@ -154,8 +154,8 @@ export default function RegulaminSklepu() {
                     </div>
                     <div className="flex items-center gap-3">
                       <Mail className="w-5 h-5 text-primary flex-shrink-0" />
-                      <a href="mailto:zlotaraczka.zlecenia@gmail.com" className="text-primary hover:underline">
-                        zlotaraczka.zlecenia@gmail.com
+                      <a href="mailto:kontakt@dambudteam.com" className="text-primary hover:underline">
+                        kontakt@dambudteam.com
                       </a>
                     </div>
                     <div className="flex items-center gap-3">
@@ -230,7 +230,7 @@ export default function RegulaminSklepu() {
                   <div className="bg-card border border-border rounded-lg p-4">
                     <p className="text-foreground font-medium mb-2">Przez strone internetowa</p>
                     <p className="text-muted-foreground text-sm">
-                      Calodobowo, 7 dni w tygodniu poprzez formularz zamowienia na stronie zlota-raczka.eu/sklep
+                      Calodobowo, 7 dni w tygodniu poprzez formularz zamowienia na stronie dambudteam.com/sklep
                     </p>
                   </div>
                   <div className="bg-card border border-border rounded-lg p-4">
@@ -403,7 +403,7 @@ export default function RegulaminSklepu() {
                 <p className="text-muted-foreground font-medium">Aby skorzystac z prawa odstapienia:</p>
                 <ol className="space-y-3 text-muted-foreground list-decimal list-inside">
                   <li>
-                    Zlozyc jednoznaczne oswiadczenie o odstapieniu od umowy (e-mailem na zlotaraczka.zlecenia@gmail.com
+                    Zlozyc jednoznaczne oswiadczenie o odstapieniu od umowy (e-mailem na kontakt@dambudteam.com
                     lub pisemnie)
                   </li>
                   <li>Zwrocic Produkt w stanie nienaruszonym, w oryginalnym opakowaniu</li>
@@ -486,7 +486,7 @@ export default function RegulaminSklepu() {
                   <div className="bg-card border border-border rounded-lg p-4">
                     <p className="text-foreground font-medium mb-2">Zgloszenie reklamacji:</p>
                     <ul className="text-muted-foreground text-sm space-y-1">
-                      <li>E-mail: zlotaraczka.zlecenia@gmail.com</li>
+                      <li>E-mail: kontakt@dambudteam.com</li>
                       <li>Tel: +48 531 123 661</li>
                       <li>Tel: 22 227 07 66</li>
                     </ul>
@@ -505,7 +505,7 @@ export default function RegulaminSklepu() {
               </div>
               <div className="pl-13 space-y-4">
                 <p className="text-muted-foreground">
-                  Administratorem danych osobowych Klientow jest Zlota Raczka - Uslugi Techniczne. Dane osobowe
+                  Administratorem danych osobowych Klientow jest DAMBUD TEAM - Uslugi Techniczne. Dane osobowe
                   przetwarzane sa zgodnie z Rozporzadzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27
                   kwietnia 2016 r. (RODO).
                 </p>
@@ -620,7 +620,7 @@ export default function RegulaminSklepu() {
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a
-                    href="mailto:zlotaraczka.zlecenia@gmail.com"
+                    href="mailto:kontakt@dambudteam.com"
                     className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
                   >
                     <Mail className="w-4 h-4" />

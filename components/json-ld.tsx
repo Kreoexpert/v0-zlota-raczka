@@ -6,24 +6,24 @@ export function JsonLd() {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "HomeAndConstructionBusiness", "Plumber", "Electrician"],
-    "@id": "https://zlota-raczka.eu/#organization",
-    name: "Złota Rączka Warszawa",
+    "@id": "https://dambudteam.com/#organization",
+    name: "DAMBUD TEAM Warszawa",
     alternateName: [
-      "Złota Rączka",
+      "DAMBUD TEAM",
       "Usługi Techniczne Warszawa",
       "Hydraulik Warszawa",
       "Elektryk Warszawa",
       "Fachowiec Warszawa",
     ],
     description:
-      "Profesjonalne usługi techniczne w Warszawie i okolicach. Hydraulik, elektryk, złota rączka, drobne remonty, montaż mebli IKEA. Szybki dojazd w 24h, uczciwe ceny, gwarancja na wykonane prace. Ponad 20 lat doświadczenia.",
-    url: "https://zlota-raczka.eu",
+      "Profesjonalne usługi techniczne w Warszawie i okolicach. Hydraulik, elektryk, fachowiec, drobne remonty, montaż mebli IKEA. Szybki dojazd w 24h, uczciwe ceny, gwarancja na wykonane prace. Ponad 20 lat doświadczenia.",
+    url: "https://dambudteam.com",
     telephone: ["+48531123661", "+48222270766"],
-    email: "zlotaraczka.zlecenia@gmail.com",
-    image: ["https://zlota-raczka.eu/og-image.jpg", "https://zlota-raczka.eu/logo.png"],
+    email: "kontakt@dambudteam.com",
+    image: ["https://dambudteam.com/og-image.jpg", "https://dambudteam.com/logo.png"],
     logo: {
       "@type": "ImageObject",
-      url: "https://zlota-raczka.eu/logo.png",
+      url: "https://dambudteam.com/logo.png",
       width: 240,
       height: 80,
     },
@@ -130,16 +130,16 @@ export function JsonLd() {
       },
     ],
     sameAs: [
-      "https://www.facebook.com/zlotaraczkawarszawa",
-      "https://www.instagram.com/zlotaraczkawarszawa",
-      "https://g.page/zlotaraczkawarszawa",
+      "https://www.facebook.com/dambudteam",
+      "https://www.instagram.com/dambudteam",
+      "https://g.page/dambudteam",
     ],
     foundingDate: `${currentYear - 20}`,
     slogan: "Szybka pomoc techniczna w Twoim domu",
     knowsAbout: ["Hydraulika", "Elektryka", "Montaż mebli", "Naprawy domowe", "Drobne remonty"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Usługi techniczne Złota Rączka Warszawa",
+      name: "Usługi techniczne DAMBUD TEAM Warszawa",
       itemListElement: [
         {
           "@type": "OfferCatalog",
@@ -227,7 +227,7 @@ export function JsonLd() {
         },
         {
           "@type": "OfferCatalog",
-          name: "Złota rączka Warszawa",
+          name: "Fachowiec Warszawa - DAMBUD TEAM",
           itemListElement: [
             {
               "@type": "Offer",
@@ -300,7 +300,7 @@ export function JsonLd() {
   const plumbingServiceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": "https://zlota-raczka.eu/#plumbing-service",
+    "@id": "https://dambudteam.com/#plumbing-service",
     serviceType: "Plumbing",
     name: "Usługi hydrauliczne Warszawa - Hydraulik 24h",
     alternateName: ["Hydraulik Warszawa", "Pogotowie hydrauliczne Warszawa", "Naprawa hydrauliki Warszawa"],
@@ -308,8 +308,8 @@ export function JsonLd() {
       "Profesjonalne usługi hydrauliczne w Warszawie i okolicach. Naprawa przecieków, montaż armatury, wymiana WC i baterii, udrażnianie rur. Szybki dojazd, pogotowie hydrauliczne 24h. Uczciwe ceny, gwarancja na prace.",
     provider: {
       "@type": "LocalBusiness",
-      name: "Złota Rączka Warszawa",
-      "@id": "https://zlota-raczka.eu/#organization",
+      name: "DAMBUD TEAM Warszawa",
+      "@id": "https://dambudteam.com/#organization",
     },
     areaServed: {
       "@type": "City",
@@ -317,7 +317,7 @@ export function JsonLd() {
     },
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: "https://zlota-raczka.eu/#kontakt",
+      serviceUrl: "https://dambudteam.com/#kontakt",
       servicePhone: "+48531123661",
     },
   }
@@ -325,7 +325,7 @@ export function JsonLd() {
   const electricalServiceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": "https://zlota-raczka.eu/#electrical-service",
+    "@id": "https://dambudteam.com/#electrical-service",
     serviceType: "Electrician",
     name: "Usługi elektryczne Warszawa - Elektryk 24h",
     alternateName: ["Elektryk Warszawa", "Instalacje elektryczne Warszawa", "Naprawa elektryki Warszawa"],
@@ -333,8 +333,8 @@ export function JsonLd() {
       "Profesjonalne usługi elektryczne w Warszawie. Montaż gniazdek, instalacja oświetlenia LED, wymiana bezpieczników, diagnostyka usterek elektrycznych. Bezpieczne i profesjonalne wykonanie z gwarancją.",
     provider: {
       "@type": "LocalBusiness",
-      name: "Złota Rączka Warszawa",
-      "@id": "https://zlota-raczka.eu/#organization",
+      name: "DAMBUD TEAM Warszawa",
+      "@id": "https://dambudteam.com/#organization",
     },
     areaServed: {
       "@type": "City",
@@ -342,7 +342,7 @@ export function JsonLd() {
     },
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: "https://zlota-raczka.eu/#kontakt",
+      serviceUrl: "https://dambudteam.com/#kontakt",
       servicePhone: "+48531123661",
     },
   }
@@ -350,16 +350,16 @@ export function JsonLd() {
   const handymanServiceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": "https://zlota-raczka.eu/#handyman-service",
+    "@id": "https://dambudteam.com/#handyman-service",
     serviceType: "Handyman",
-    name: "Złota rączka Warszawa - Fachowiec do wszystkiego",
+    name: "DAMBUD TEAM Warszawa - Fachowiec do wszystkiego",
     alternateName: ["Fachowiec Warszawa", "Majster Warszawa", "Naprawy domowe Warszawa", "Montaż mebli Warszawa"],
     description:
-      "Profesjonalne usługi złotej rączki w Warszawie. Montaż mebli IKEA, półek, karniszy, rolet, obrazów. Regulacja drzwi i okien, drobne naprawy domowe. Szybko, tanio i solidnie.",
+      "Profesjonalne usługi fachowca w Warszawie. Montaż mebli IKEA, półek, karniszy, rolet, obrazów. Regulacja drzwi i okien, drobne naprawy domowe. Szybko, tanio i solidnie.",
     provider: {
       "@type": "LocalBusiness",
-      name: "Złota Rączka Warszawa",
-      "@id": "https://zlota-raczka.eu/#organization",
+      name: "DAMBUD TEAM Warszawa",
+      "@id": "https://dambudteam.com/#organization",
     },
     areaServed: {
       "@type": "City",
@@ -367,7 +367,7 @@ export function JsonLd() {
     },
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: "https://zlota-raczka.eu/#kontakt",
+      serviceUrl: "https://dambudteam.com/#kontakt",
       servicePhone: "+48531123661",
     },
   }
@@ -375,7 +375,7 @@ export function JsonLd() {
   const renovationServiceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": "https://zlota-raczka.eu/#renovation-service",
+    "@id": "https://dambudteam.com/#renovation-service",
     serviceType: "HomeRepair",
     name: "Drobne remonty Warszawa - Prace wykończeniowe",
     alternateName: ["Remonty Warszawa", "Malowanie mieszkań Warszawa", "Usługi remontowe Warszawa"],
@@ -383,8 +383,8 @@ export function JsonLd() {
       "Drobne remonty i prace wykończeniowe w Warszawie. Malowanie ścian, szpachlowanie, gładzie, naprawy kosmetyczne. Odświeżamy i naprawiamy Twoje wnętrza profesjonalnie.",
     provider: {
       "@type": "LocalBusiness",
-      name: "Złota Rączka Warszawa",
-      "@id": "https://zlota-raczka.eu/#organization",
+      name: "DAMBUD TEAM Warszawa",
+      "@id": "https://dambudteam.com/#organization",
     },
     areaServed: {
       "@type": "City",
@@ -395,14 +395,14 @@ export function JsonLd() {
   const webSiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://zlota-raczka.eu/#website",
-    url: "https://zlota-raczka.eu",
-    name: "Złota Rączka Warszawa - Hydraulik, Elektryk, Usługi Techniczne",
+    "@id": "https://dambudteam.com/#website",
+    url: "https://dambudteam.com",
+    name: "DAMBUD TEAM Warszawa - Hydraulik, Elektryk, Usługi Techniczne",
     description:
-      "Profesjonalne usługi techniczne w Warszawie i okolicach. Hydraulik, elektryk, złota rączka, drobne remonty.",
+      "Profesjonalne usługi techniczne w Warszawie i okolicach. Hydraulik, elektryk, fachowiec, drobne remonty.",
     publisher: {
       "@type": "LocalBusiness",
-      "@id": "https://zlota-raczka.eu/#organization",
+      "@id": "https://dambudteam.com/#organization",
     },
     inLanguage: "pl-PL",
     copyrightYear: currentYear,
@@ -410,7 +410,7 @@ export function JsonLd() {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: "https://zlota-raczka.eu/?search={search_term_string}",
+        urlTemplate: "https://dambudteam.com/?search={search_term_string}",
       },
       "query-input": "required name=search_term_string",
     },
@@ -419,51 +419,51 @@ export function JsonLd() {
   const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://zlota-raczka.eu/#webpage",
-    url: "https://zlota-raczka.eu",
-    name: "Złota Rączka Warszawa | Hydraulik, Elektryk, Usługi Techniczne 24h",
+    "@id": "https://dambudteam.com/#webpage",
+    url: "https://dambudteam.com",
+    name: "DAMBUD TEAM Warszawa | Hydraulik, Elektryk, Usługi Techniczne 24h",
     description:
-      "Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, złota rączka, drobne remonty. Szybki dojazd, uczciwe ceny.",
+      "Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, fachowiec, drobne remonty. Szybki dojazd, uczciwe ceny.",
     isPartOf: {
-      "@id": "https://zlota-raczka.eu/#website",
+      "@id": "https://dambudteam.com/#website",
     },
     about: {
-      "@id": "https://zlota-raczka.eu/#organization",
+      "@id": "https://dambudteam.com/#organization",
     },
     inLanguage: "pl-PL",
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: "https://zlota-raczka.eu/og-image.jpg",
+      url: "https://dambudteam.com/og-image.jpg",
     },
     datePublished: "2024-01-01",
-    dateModified: "2026-02-20",
+    dateModified: "2026-03-16",
     breadcrumb: {
-      "@id": "https://zlota-raczka.eu/#breadcrumb",
+      "@id": "https://dambudteam.com/#breadcrumb",
     },
   }
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "@id": "https://zlota-raczka.eu/#breadcrumb",
+    "@id": "https://dambudteam.com/#breadcrumb",
     itemListElement: [
       {
         "@type": "ListItem",
         position: 1,
         name: "Strona główna",
-        item: "https://zlota-raczka.eu",
+        item: "https://dambudteam.com",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Usługi",
-        item: "https://zlota-raczka.eu/#uslugi",
+        item: "https://dambudteam.com/#uslugi",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "Kontakt",
-        item: "https://zlota-raczka.eu/#kontakt",
+        item: "https://dambudteam.com/#kontakt",
       },
     ],
   }
@@ -471,7 +471,7 @@ export function JsonLd() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": "https://zlota-raczka.eu/#faq",
+    "@id": "https://dambudteam.com/#faq",
     mainEntity: [
       {
         "@type": "Question",
@@ -543,10 +543,10 @@ export function JsonLd() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://zlota-raczka.eu/#org",
-    name: "Złota Rączka Warszawa",
-    url: "https://zlota-raczka.eu",
-    logo: "https://zlota-raczka.eu/logo.png",
+    "@id": "https://dambudteam.com/#org",
+    name: "DAMBUD TEAM Warszawa",
+    url: "https://dambudteam.com",
+    logo: "https://dambudteam.com/logo.png",
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+48453633382",

@@ -468,7 +468,7 @@ export default function KalkulatorPage() {
       const formData = {
         access_key: WEB3FORMS_ACCESS_KEY,
         subject: `Nowa wycena z kalkulatora - ${customerName}`,
-        from_name: "Złota Rączka - Kalkulator",
+        from_name: "DAMBUD TEAM - Kalkulator",
         name: customerName,
         phone: customerPhone,
         email: customerEmail || "Nie podano",

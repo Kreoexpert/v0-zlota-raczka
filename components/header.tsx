@@ -330,10 +330,10 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
             {/* Logo */}
             <Link href="/" className="flex items-center relative z-[60]" onClick={closeMenu}>
               <Image
-                src="/images/logo-zlota-raczka.png"
-                alt="Zlota Raczka - Uslugi Techniczne Warszawa"
-                width={240}
-                height={80}
+                src="/images/logo-dambud-team.png"
+                alt="DAMBUD TEAM - Usługi Techniczne Warszawa"
+                width={180}
+                height={70}
                 className="h-14 md:h-16 w-auto"
                 style={{ width: "auto" }}
                 priority

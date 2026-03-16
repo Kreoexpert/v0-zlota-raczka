@@ -12,18 +12,18 @@ export function HeroSection({ title, description }: HeroSectionProps) {
     <section
       id="start"
       className="relative pt-32 md:pt-40 pb-16 md:pb-24 overflow-hidden"
-      aria-label="Strona główna - Złota Rączka Warszawa"
+      aria-label="Strona główna - DAMBUD TEAM Warszawa"
       itemScope
       itemType="https://schema.org/LocalBusiness"
     >
-      <meta itemProp="name" content="Złota Rączka Warszawa" />
+      <meta itemProp="name" content="DAMBUD TEAM Warszawa" />
       <meta
         itemProp="description"
-        content="Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, złota rączka, drobne remonty."
+        content="Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, fachowiec, drobne remonty."
       />
       <meta itemProp="telephone" content="+48531123661" />
-      <meta itemProp="email" content="zlotaraczka.zlecenia@gmail.com" />
-      <meta itemProp="url" content="https://zlota-raczka.eu" />
+      <meta itemProp="email" content="kontakt@dambudteam.com" />
+      <meta itemProp="url" content="https://dambudteam.com" />
       <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress" className="hidden">
         <meta itemProp="addressLocality" content="Warszawa" />
         <meta itemProp="addressRegion" content="Mazowieckie" />
@@ -57,7 +57,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 text-balance">
-            {title || <>{"Złota Rączka "}<span className="text-primary">{"profesjonalne remonty łazienek"}</span></>}
+            {title || <><span className="text-primary">{"DAMBUD TEAM "}</span>{"profesjonalne remonty łazienek"}</>}
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
@@ -66,22 +66,18 @@ export function HeroSection({ title, description }: HeroSectionProps) {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
-              href="https://fixly.pl/profil/zlotaraczka"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl border-2 border-border bg-secondary/80 backdrop-blur-sm px-8 py-3 hover:border-primary/50 hover:bg-secondary transition-all duration-300 group text-foreground font-semibold"
-              aria-label="Polecaj nas na Fixly"
+              href="tel:+48531123661"
+              className="inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-8 py-3 hover:bg-primary/90 transition-all duration-300 font-semibold"
+              aria-label="Zadzwon do nas"
             >
-              Polecaj nas na Fixly
+              Zadzwoń teraz
             </a>
             <a
-              href="https://zlotaraczka2026.oferteo.pl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl border-2 border-border bg-secondary/80 backdrop-blur-sm px-8 py-3 hover:border-primary/50 hover:bg-secondary transition-all duration-300 group text-foreground font-semibold"
-              aria-label="Polecają nas na Oferteo"
+              href="/zamow-fachowca"
+              className="inline-flex items-center justify-center rounded-xl border-2 border-primary text-foreground px-8 py-3 hover:bg-primary/10 transition-all duration-300 font-semibold"
+              aria-label="Zamów fachowca"
             >
-              Polecają nas na Oferteo
+              Zamów fachowca
             </a>
           </div>
 
