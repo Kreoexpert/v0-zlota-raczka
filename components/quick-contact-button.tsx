@@ -20,7 +20,7 @@ export function QuickContactButton() {
   }, [])
 
   return (
-    <div className={cn("fixed -left-2 md:left-0 top-1/2 -translate-y-1/2 z-50 transition-opacity duration-300", menuOpen && "max-lg:opacity-0 max-lg:pointer-events-none")}>
+    <div className={cn("fixed left-0 top-1/2 -translate-y-1/2 z-50 transition-opacity duration-300", menuOpen && "max-lg:opacity-0 max-lg:pointer-events-none")}>
       {/* Panel wysuwany */}
       <div
         className={cn(
