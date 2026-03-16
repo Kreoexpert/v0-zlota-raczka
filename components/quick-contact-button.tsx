@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Phone, Mail, X, MessageCircle, ShoppingBag } from "lucide-react"
+import { Phone, Mail, X, MessageCircle, ShoppingBag, Home } from "lucide-react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
@@ -124,13 +124,13 @@ export function QuickContactButton() {
         <button
           onClick={() => setIsOpen(!isOpen)}
           className={cn(
-            "flex items-center gap-1 md:gap-2 bg-green-600 hover:bg-green-700 text-white px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl",
+            "flex items-center gap-1 md:gap-2 bg-green-600 hover:bg-green-700 text-white md:bg-green-600 md:px-2 md:py-3 md:rounded-r-xl md:shadow-lg md:transition-all md:duration-300 md:hover:shadow-xl px-2 py-3 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl",
             isOpen ? "translate-x-56 md:translate-x-64" : "translate-x-0",
           )}
           aria-label={isOpen ? "Zamknij szybki kontakt" : "Otwórz szybki kontakt"}
           aria-expanded={isOpen}
         >
-          <MessageCircle className={cn("h-4 w-4 md:hidden transition-transform", isOpen && "rotate-180")} />
+          <MessageCircle className={cn("h-4 w-4 md:hidden transition-transform ml-1.5", isOpen && "rotate-180")} />
           <span
             className="font-semibold text-xs md:text-sm whitespace-nowrap hidden md:block"
             style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
