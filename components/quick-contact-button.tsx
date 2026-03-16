@@ -142,11 +142,16 @@ export function QuickContactButton() {
           className="flex items-center justify-center bg-[#1E90FF] hover:bg-[#1a7fe6] text-white px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl"
           aria-label="Polecam Living Home Płytki"
         >
-          <img 
-            src="/images/logo-infakt.png" 
-            alt="Living Home Płytki" 
-            className="h-5 w-5 md:hidden object-contain"
-          />
+          {/* Ikona domku SVG - mobile */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-5 w-5 md:hidden"
+            aria-hidden="true"
+          >
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+          </svg>
           <span
             className="font-semibold text-xs md:text-sm whitespace-nowrap hidden md:block"
             style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
