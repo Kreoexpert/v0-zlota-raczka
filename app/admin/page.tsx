@@ -1607,7 +1607,7 @@ export default function AdminPage() {
 
                           {review.admin_response && respondingToReview !== review.id && (
                             <div className="mt-3 pl-4 border-l-2 border-primary/50 bg-primary/5 p-3 rounded-r-lg">
-                              <p className="text-xs font-semibold text-primary mb-1">Odpowiedz Zlotej Raczki:</p>
+                              <p className="text-xs font-semibold text-primary mb-1">Odpowiedz DAMBUD TEAM:</p>
                               <p className="text-sm">{review.admin_response}</p>
                             </div>
                           )}
