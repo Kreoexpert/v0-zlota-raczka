@@ -60,12 +60,12 @@ export function HeroSection({ title, description }: HeroSectionProps) {
             {title ? (
               <>
                 <span className="block text-foreground">DAMBUD TEAM</span>
-                <span className="block text-primary">{title.replace("DAMBUD TEAM ", "")}</span>
+                <span className="block text-foreground">{title.replace("DAMBUD TEAM ", "")}</span>
               </>
             ) : (
               <>
                 <span className="block text-foreground">DAMBUD TEAM</span>
-                <span className="block text-primary">Profesjonalne remonty łazienek</span>
+                <span className="block text-foreground">Profesjonalne remonty łazienek</span>
               </>
             )}
           </h1>
