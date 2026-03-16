@@ -66,22 +66,18 @@ export function HeroSection({ title, description }: HeroSectionProps) {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
-              href="https://fixly.pl/profil/zlotaraczka"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl border-2 border-border bg-secondary/80 backdrop-blur-sm px-8 py-3 hover:border-primary/50 hover:bg-secondary transition-all duration-300 group text-foreground font-semibold"
-              aria-label="Polecaj nas na Fixly"
+              href="tel:+48531123661"
+              className="inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-8 py-3 hover:bg-primary/90 transition-all duration-300 font-semibold"
+              aria-label="Zadzwon do nas"
             >
-              Polecaj nas na Fixly
+              Zadzwoń teraz
             </a>
             <a
-              href="https://zlotaraczka2026.oferteo.pl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl border-2 border-border bg-secondary/80 backdrop-blur-sm px-8 py-3 hover:border-primary/50 hover:bg-secondary transition-all duration-300 group text-foreground font-semibold"
-              aria-label="Polecają nas na Oferteo"
+              href="/zamow-fachowca"
+              className="inline-flex items-center justify-center rounded-xl border-2 border-primary text-primary px-8 py-3 hover:bg-primary/10 transition-all duration-300 font-semibold"
+              aria-label="Zamów fachowca"
             >
-              Polecają nas na Oferteo
+              Zamów fachowca
             </a>
           </div>
 
