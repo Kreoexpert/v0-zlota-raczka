@@ -23,7 +23,7 @@ const quickLinks = [
   { href: "/strefa-klienta", label: "Strefa klienta", icon: User },
   { href: "/program-lojalnosciowy", label: "Program lojalnosciowy", icon: ShoppingBag },
   { href: "/dla-firm", label: "Dla firm", icon: Wrench },
-  { href: "https://www.infakt.pl/polecam/damian-fratczak_1773147991", label: "Polecam", icon: ShoppingBag, external: true },
+  { href: "https://livinghome-plytki.pl/", label: "Polecam", icon: ShoppingBag, external: true },
 ]
 
 function HamburgerButton({ isOpen, onClick }: { isOpen: boolean; onClick: () => void }) {
