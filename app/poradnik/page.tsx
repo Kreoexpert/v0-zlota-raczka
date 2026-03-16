@@ -10,16 +10,16 @@ import { CategoryFilter } from '@/components/category-filter'
 import { PhoneLink } from '@/components/phone-link'
 
 export const metadata = {
-  title: 'Poradnik | Złota Rączka Warszawa - Porady i wskazówki',
+  title: 'Poradnik | DAMBUD TEAM Warszawa - Porady i wskazówki',
   description:
-    'Praktyczne porady dotyczące napraw domowych, konserwacji i remontów. Dowiedz się jak samodzielnie wykonać drobne naprawy hydrauliczne, elektryczne i remontowe. Blog Złotej Rączki Warszawa.',
+    'Praktyczne porady dotyczące napraw domowych, konserwacji i remontów. Dowiedz się jak samodzielnie wykonać drobne naprawy hydrauliczne, elektryczne i remontowe. Blog DAMBUD TEAM Warszawa.',
   alternates: {
-    canonical: 'https://zlota-raczka.eu/poradnik',
+    canonical: 'https://dambudteam.com/poradnik',
   },
   openGraph: {
-    title: 'Poradnik | Złota Rączka Warszawa',
-    description: 'Praktyczne porady dotyczące napraw domowych, hydrauliki, elektryki i remontów od fachowców Złotej Rączki.',
-    url: 'https://zlota-raczka.eu/poradnik',
+    title: 'Poradnik | DAMBUD TEAM Warszawa',
+    description: 'Praktyczne porady dotyczące napraw domowych, hydrauliki, elektryki i remontów od fachowców DAMBUD TEAM.',
+    url: 'https://dambudteam.com/poradnik',
     type: 'website',
   },
 }

@@ -234,10 +234,10 @@ export const metadata: Metadata = {
     google: "G1jWhW3XRQrKFUprLG2r38VrC6XKSlAruaxu6iJ4JFU",
   },
   category: "business",
-  classification: "Usługi techniczne, Hydraulik, Elektryk, Złota rączka, Naprawy domowe",
+  classification: "Usługi techniczne, Hydraulik, Elektryk, DAMBUD TEAM, Naprawy domowe",
   other: {
-    "theme-color": "#E30613",
-    "msapplication-TileColor": "#E30613",
+    "theme-color": "#a70112",
+    "msapplication-TileColor": "#a70112",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
     "format-detection": "telephone=yes",

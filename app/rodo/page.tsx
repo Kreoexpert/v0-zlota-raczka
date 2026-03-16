@@ -5,9 +5,9 @@ import { Footer } from "@/components/footer"
 import { ArrowLeft, Shield, UserCheck, Lock, FileText, AlertCircle, Mail } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "RODO - Ochrona Danych Osobowych | Złota Rączka Warszawa",
+  title: "RODO - Ochrona Danych Osobowych | DAMBUD TEAM Warszawa",
   description:
-    "Informacje o ochronie danych osobowych zgodnie z RODO (Rozporządzenie Ogólne o Ochronie Danych) - Złota Rączka Warszawa.",
+    "Informacje o ochronie danych osobowych zgodnie z RODO (Rozporządzenie Ogólne o Ochronie Danych) - DAMBUD TEAM Warszawa.",
   robots: "noindex, follow",
 }
 

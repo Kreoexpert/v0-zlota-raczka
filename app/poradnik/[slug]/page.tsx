@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps) {
   }
 
   return {
-    title: `${post.title} | Poradnik Zlota Raczka`,
+    title: `${post.title} | Poradnik DAMBUD TEAM`,
     description: post.excerpt,
   }
 }
@@ -122,7 +122,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <User className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-medium">{post.author || 'Zespol Zlota Raczka'}</p>
+                    <p className="font-medium">{post.author || 'Zespol DAMBUD TEAM'}</p>
                     <p className="text-sm text-muted-foreground">Autor artykulu</p>
                   </div>
                 </div>

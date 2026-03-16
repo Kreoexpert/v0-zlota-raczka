@@ -699,7 +699,7 @@ export default function AdminPage() {
               <div className="w-10 h-10 rounded-lg bg-primary/90 flex items-center justify-center">
                 <Home className="h-5 w-5 text-primary-foreground" />
               </div>
-              <span className="text-foreground font-bold text-xl tracking-tight">Zlota Raczka</span>
+              <span className="text-foreground font-bold text-xl tracking-tight">DAMBUD TEAM</span>
             </div>
             <h2 className="text-3xl xl:text-4xl font-bold text-foreground leading-tight text-balance">
               Panel zarzadzania<br />
@@ -751,7 +751,7 @@ export default function AdminPage() {
                 <div className="w-9 h-9 rounded-lg bg-primary/90 flex items-center justify-center">
                   <Home className="h-4 w-4 text-primary-foreground" />
                 </div>
-                <span className="text-foreground font-bold text-lg tracking-tight">Zlota Raczka</span>
+                <span className="text-foreground font-bold text-lg tracking-tight">DAMBUD TEAM</span>
               </div>
 
               <div className="mb-8">
