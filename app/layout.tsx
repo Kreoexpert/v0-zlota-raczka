@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     "wymiana bezpieczników Warszawa",
     "instalacja elektryczna Warszawa",
     "elektryk 24h Warszawa",
-    // Złota rączka
+    // Fachowiec - DAMBUD TEAM
     "montaż mebli Warszawa",
     "montaż mebli IKEA Warszawa",
     "składanie mebli Warszawa",
@@ -60,64 +60,64 @@ export const metadata: Metadata = {
     // Śródmieście
     "hydraulik Śródmieście",
     "elektryk Śródmieście",
-    "złota rączka Śródmieście",
+    "fachowiec Śródmieście",
     // Mokotów
     "hydraulik Mokotów",
     "elektryk Mokotów",
-    "złota rączka Mokotów",
+    "fachowiec Mokotów",
     "fachowiec Mokotów",
     // Ursynów
     "hydraulik Ursynów",
     "elektryk Ursynów",
-    "złota rączka Ursynów",
+    "fachowiec Ursynów",
     "fachowiec Ursynów",
     // Wilanów
     "hydraulik Wilanów",
     "elektryk Wilanów",
-    "złota rączka Wilanów",
+    "fachowiec Wilanów",
     // Wola
     "hydraulik Wola",
     "elektryk Wola",
-    "złota rączka Wola",
+    "fachowiec Wola",
     // Ochota
     "hydraulik Ochota",
     "elektryk Ochota",
-    "złota rączka Ochota",
+    "fachowiec Ochota",
     // Bemowo
     "hydraulik Bemowo",
     "elektryk Bemowo",
-    "złota rączka Bemowo",
+    "fachowiec Bemowo",
     // Bielany
     "hydraulik Bielany",
     "elektryk Bielany",
-    "złota rączka Bielany",
+    "fachowiec Bielany",
     // Żoliborz
     "hydraulik Żoliborz",
     "elektryk Żoliborz",
-    "złota rączka Żoliborz",
+    "fachowiec Żoliborz",
     // Targówek
     "hydraulik Targówek",
     "elektryk Targówek",
-    "złota rączka Targówek",
+    "fachowiec Targówek",
     // Praga-Północ
     "hydraulik Praga-Północ",
     "elektryk Praga-Północ",
-    "złota rączka Praga",
+    "fachowiec Praga",
     // Praga-Południe
     "hydraulik Praga-Południe",
     "elektryk Praga-Południe",
     // Białołęka
     "hydraulik Białołęka",
     "elektryk Białołęka",
-    "złota rączka Białołęka",
+    "fachowiec Białołęka",
     // Ursus
     "hydraulik Ursus",
     "elektryk Ursus",
-    "złota rączka Ursus",
+    "fachowiec Ursus",
     // Włochy
     "hydraulik Włochy",
     "elektryk Włochy",
-    "złota rączka Włochy",
+    "fachowiec Włochy",
     // Long-tail
     "tani hydraulik Warszawa",
     "dobry hydraulik Warszawa",
@@ -150,10 +150,10 @@ export const metadata: Metadata = {
     "kto naprawi kran Warszawa",
     "gdzie znaleźć fachowca Warszawa",
     // Frazy dla okolicznych miast
-    "złota rączka Piaseczno",
+    "fachowiec Piaseczno",
     "hydraulik Pruszków",
     "elektryk Legionowo",
-    "złota rączka Marki",
+    "fachowiec Marki",
     "fachowiec Ząbki",
     "usługi techniczne okolice Warszawy",
     // Sprzątanie po remoncie
@@ -275,7 +275,7 @@ export default function RootLayout({
         <meta httpEquiv="content-language" content="pl" />
         <meta name="language" content="Polish" />
 
-        <meta name="subject" content="Usługi techniczne, hydraulik, elektryk, złota rączka Warszawa" />
+        <meta name="subject" content="Usługi techniczne, hydraulik, elektryk, DAMBUD TEAM Warszawa" />
         <meta name="coverage" content="Warszawa, Mazowieckie, Polska" />
         <meta name="distribution" content="local" />
         <meta name="rating" content="general" />

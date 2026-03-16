@@ -1379,7 +1379,7 @@ export default function AdminShopPage() {
                   
                   {/* Header - Company Info */}
                   <div style={{ textAlign: 'center', paddingBottom: '15px', marginBottom: '15px', borderBottom: '2px solid #000' }}>
-                    <div style={{ fontSize: '22px', fontWeight: 'bold', color: '#000', letterSpacing: '2px' }}>ZŁOTA RĄCZKA</div>
+                    <div style={{ fontSize: '22px', fontWeight: 'bold', color: '#000', letterSpacing: '2px' }}>DAMBUD TEAM</div>
                     <div style={{ fontSize: '11px', marginTop: '8px', color: '#000', lineHeight: '1.6' }}>
                       <div>ul. Jana Blatona 1/72</div>
                       <div>01-494 Warszawa</div>
@@ -1448,7 +1448,7 @@ export default function AdminShopPage() {
                   {/* Footer */}
                   <div style={{ textAlign: 'center', marginTop: '20px', paddingTop: '12px', borderTop: '2px solid #000' }}>
                     <div style={{ fontSize: '12px', color: '#000', fontWeight: '500' }}>Dziękujemy za zakupy!</div>
-                    <div style={{ fontSize: '10px', color: '#000', marginTop: '4px', fontWeight: 'bold' }}>ZŁOTA RĄCZKA - Sklep z elektronarzędziami</div>
+                    <div style={{ fontSize: '10px', color: '#000', marginTop: '4px', fontWeight: 'bold' }}>DAMBUD TEAM - Sklep z elektronarzędziami</div>
                   </div>
                 </div>
               </div>

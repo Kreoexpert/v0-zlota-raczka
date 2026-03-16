@@ -21,4 +21,4 @@ Allow: /
 User-Agent: Yandex
 Allow: /
 
-Sitemap: https://zlota-raczka.eu/sitemap.xml
+Sitemap: https://dambudteam.com/sitemap.xml

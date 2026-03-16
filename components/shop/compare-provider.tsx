@@ -14,7 +14,7 @@ interface CompareContextType {
 }
 
 const MAX_COMPARE_ITEMS = 2
-const STORAGE_KEY = "zlota-raczka-compare"
+const STORAGE_KEY = "dambud-team-compare"
 
 function loadFromStorage(): Product[] {
   if (typeof window === "undefined") return []

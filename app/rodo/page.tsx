@@ -42,7 +42,7 @@ export default function RODO() {
 
             <div className="bg-card border border-border rounded-xl p-6 mb-8">
               <p className="text-muted-foreground">
-                Niniejszy dokument zawiera informacje dotyczące przetwarzania danych osobowych przez firmę Złota Rączka
+                Niniejszy dokument zawiera informacje dotyczące przetwarzania danych osobowych przez firmę DAMBUD TEAM
                 zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r.
                 (RODO).
               </p>
@@ -59,12 +59,12 @@ export default function RODO() {
               <div className="pl-13 space-y-4">
                 <p className="text-muted-foreground">Administratorem Państwa danych osobowych jest:</p>
                 <div className="bg-card border border-border rounded-lg p-4">
-                  <p className="text-foreground font-medium">Złota Rączka - Usługi Techniczne</p>
+                  <p className="text-foreground font-medium">DAMBUD TEAM - Usługi Techniczne</p>
                   <p className="text-muted-foreground">Warszawa, Polska</p>
                   <p className="text-muted-foreground">
                     E-mail:{" "}
-                    <a href="mailto:zlotaraczka.zlecenia@gmail.com" className="text-primary hover:underline">
-                      zlotaraczka.zlecenia@gmail.com
+                    <a href="mailto:kontakt@dambudteam.com" className="text-primary hover:underline">
+                      kontakt@dambudteam.com
                     </a>
                   </p>
                   <p className="text-muted-foreground">
@@ -434,8 +434,8 @@ export default function RODO() {
                 <div className="bg-card border border-border rounded-lg p-4">
                   <p className="text-muted-foreground">
                     E-mail:{" "}
-                    <a href="mailto:zlotaraczka.zlecenia@gmail.com" className="text-primary hover:underline">
-                      zlotaraczka.zlecenia@gmail.com
+                    <a href="mailto:kontakt@dambudteam.com" className="text-primary hover:underline">
+                      kontakt@dambudteam.com
                     </a>
                   </p>
                   <p className="text-muted-foreground">

@@ -18,7 +18,7 @@ const WEB3FORMS_ACCESS_KEY = "688dae4c-1fdd-43b7-8bd1-2c824d52529e"
 const services = [
   { value: "hydraulika", label: "Usługi hydrauliczne" },
   { value: "elektryka", label: "Usługi elektryczne" },
-  { value: "zlota-raczka", label: "Złota rączka / Drobne naprawy" },
+  { value: "fachowiec", label: "Fachowiec / Drobne naprawy" },
   { value: "remonty", label: "Drobne remonty" },
   { value: "montaz", label: "Montaż mebli i sprzętów" },
   { value: "awarie", label: "Awarie / Pilne naprawy" },

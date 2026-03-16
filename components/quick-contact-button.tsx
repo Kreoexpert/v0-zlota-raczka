@@ -77,7 +77,7 @@ export function QuickContactButton() {
 
             {/* Email */}
             <a
-              href="mailto:zlotaraczka.zlecenia@gmail.com"
+              href="mailto:kontakt@dambudteam.com"
               className="flex items-center gap-2 md:gap-3 p-2 md:p-3 bg-muted/50 hover:bg-muted rounded-lg transition-colors group"
             >
               <div className="p-1.5 md:p-2 bg-muted-foreground/20 rounded-full">
@@ -86,7 +86,7 @@ export function QuickContactButton() {
               <div className="min-w-0">
                 <p className="text-[10px] md:text-xs text-muted-foreground">Email</p>
                 <p className="font-medium text-foreground group-hover:text-primary transition-colors text-xs md:text-sm break-all">
-                  zlotaraczka.zlecenia@gmail.com
+                  kontakt@dambudteam.com
                 </p>
               </div>
             </a>

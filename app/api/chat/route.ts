@@ -14,7 +14,7 @@ INFORMACJE O FIRMIE:
 USŁUGI:
 1. Usługi hydrauliczne - naprawy, instalacje, udrażnianie rur, wymiana armatury
 2. Usługi elektryczne - instalacje, naprawy, modernizacje, wymiana gniazdek
-3. Złota rączka - drobne naprawy domowe, wieszanie obrazów, montaż karniszy
+3. Fachowiec - drobne naprawy domowe, wieszanie obrazów, montaż karniszy
 4. Drobne remonty - malowanie, szpachlowanie, tapetowanie
 5. Montaż mebli - składanie, instalacja mebli IKEA i innych
 6. Awarie - szybka pomoc w nagłych przypadkach 24/7

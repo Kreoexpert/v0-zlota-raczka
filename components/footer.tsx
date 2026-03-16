@@ -53,7 +53,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/#uslugi" className="hover:text-foreground transition-colors">
-                  Złota rączka Warszawa
+                  Fachowiec Warszawa
                 </Link>
               </li>
               <li>
@@ -145,12 +145,12 @@ export function Footer() {
                 <li className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-primary" aria-hidden="true" />
                   <a
-                    href="mailto:zlotaraczka.zlecenia@gmail.com"
+                    href="mailto:kontakt@dambudteam.com"
                     className="hover:text-foreground transition-colors"
                     itemProp="email"
-                    aria-label="Napisz email na zlotaraczka.zlecenia@gmail.com"
+                    aria-label="Napisz email na kontakt@dambudteam.com"
                   >
-                    zlotaraczka.zlecenia@gmail.com
+                    kontakt@dambudteam.com
                   </a>
                 </li>
                 <li

@@ -66,8 +66,8 @@ export default function PolitykaPrywatnosci() {
                   <p className="text-muted-foreground">Warszawa, Polska</p>
                   <p className="text-muted-foreground">
                     E-mail:{" "}
-                    <a href="mailto:zlotaraczka.zlecenia@gmail.com" className="text-primary hover:underline">
-                      zlotaraczka.zlecenia@gmail.com
+                    <a href="mailto:kontakt@dambudteam.com" className="text-primary hover:underline">
+                      kontakt@dambudteam.com
                     </a>
                   </p>
                   <p className="text-muted-foreground">
@@ -389,8 +389,8 @@ export default function PolitykaPrywatnosci() {
                 <div className="bg-card border border-border rounded-lg p-4">
                   <p className="text-muted-foreground">
                     E-mail:{" "}
-                    <a href="mailto:zlotaraczka.zlecenia@gmail.com" className="text-primary hover:underline">
-                      zlotaraczka.zlecenia@gmail.com
+                    <a href="mailto:kontakt@dambudteam.com" className="text-primary hover:underline">
+                      kontakt@dambudteam.com
                     </a>
                   </p>
                   <p className="text-muted-foreground">

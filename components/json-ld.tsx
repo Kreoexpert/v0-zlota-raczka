@@ -227,7 +227,7 @@ export function JsonLd() {
         },
         {
           "@type": "OfferCatalog",
-          name: "Złota rączka Warszawa",
+          name: "Fachowiec Warszawa - DAMBUD TEAM",
           itemListElement: [
             {
               "@type": "Offer",
@@ -471,7 +471,7 @@ export function JsonLd() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": "https://zlota-raczka.eu/#faq",
+    "@id": "https://dambudteam.com/#faq",
     mainEntity: [
       {
         "@type": "Question",

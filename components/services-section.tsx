@@ -52,7 +52,7 @@ export function ServicesSection({ title, subtitle, description }: ServicesSectio
             {title || "Kompleksowe usługi techniczne w Warszawie i okolicach"}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            {description || "Oferujemy szeroki zakres usług naprawczych i montażowych. Hydraulik, elektryk, złota rączka obsługujemy mieszkania, domy, biura i lokale usługowe na terenie całej Warszawy: Mokotów, Ursynów, Wola, Ochota, Śródmieście, Praga i inne dzielnice."}
+            {description || "Oferujemy szeroki zakres usług naprawczych i montażowych. Hydraulik, elektryk, fachowiec - obsługujemy mieszkania, domy, biura i lokale usługowe na terenie całej Warszawy: Mokotów, Ursynów, Wola, Ochota, Śródmieście, Praga i inne dzielnice."}
           </p>
         </header>
 
