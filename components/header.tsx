@@ -332,9 +332,9 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
               <Image
                 src="/images/logo-dambud-team.png"
                 alt="DAMBUD TEAM - Usługi Techniczne Warszawa"
-                width={160}
-                height={60}
-                className="h-12 md:h-14 w-auto"
+                width={180}
+                height={70}
+                className="h-14 md:h-16 w-auto"
                 style={{ width: "auto" }}
                 priority
               />
