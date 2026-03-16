@@ -1,11 +1,11 @@
 {
-  "name": "Złota Rączka Warszawa - Usługi Techniczne",
-  "short_name": "Złota Rączka",
-  "description": "Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, złota rączka, drobne remonty.",
+  "name": "DAMBUD TEAM Warszawa - Usługi Techniczne",
+  "short_name": "DAMBUD TEAM",
+  "description": "Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, fachowiec, drobne remonty.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",
-  "theme_color": "#d97706",
+  "theme_color": "#E30613",
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "pl-PL",
@@ -28,7 +28,7 @@
     {
       "name": "Zadzwoń teraz",
       "short_name": "Zadzwoń",
-      "description": "Zadzwoń do Złotej Rączki",
+      "description": "Zadzwoń do DAMBUD TEAM",
       "url": "tel:+48531123661",
       "icons": [{ "src": "/phone-icon-192.png", "sizes": "192x192" }]
     },

@@ -12,18 +12,18 @@ export function HeroSection({ title, description }: HeroSectionProps) {
     <section
       id="start"
       className="relative pt-32 md:pt-40 pb-16 md:pb-24 overflow-hidden"
-      aria-label="Strona główna - Złota Rączka Warszawa"
+      aria-label="Strona główna - DAMBUD TEAM Warszawa"
       itemScope
       itemType="https://schema.org/LocalBusiness"
     >
-      <meta itemProp="name" content="Złota Rączka Warszawa" />
+      <meta itemProp="name" content="DAMBUD TEAM Warszawa" />
       <meta
         itemProp="description"
-        content="Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, złota rączka, drobne remonty."
+        content="Profesjonalne usługi techniczne w Warszawie. Hydraulik, elektryk, fachowiec, drobne remonty."
       />
       <meta itemProp="telephone" content="+48531123661" />
-      <meta itemProp="email" content="zlotaraczka.zlecenia@gmail.com" />
-      <meta itemProp="url" content="https://zlota-raczka.eu" />
+      <meta itemProp="email" content="kontakt@dambudteam.com" />
+      <meta itemProp="url" content="https://dambudteam.com" />
       <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress" className="hidden">
         <meta itemProp="addressLocality" content="Warszawa" />
         <meta itemProp="addressRegion" content="Mazowieckie" />
@@ -57,7 +57,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 text-balance">
-            {title || <>{"Złota Rączka "}<span className="text-primary">{"profesjonalne remonty łazienek"}</span></>}
+            {title || <><span className="text-primary">{"DAMBUD TEAM "}</span>{"profesjonalne remonty łazienek"}</>}
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">

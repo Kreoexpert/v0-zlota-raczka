@@ -169,7 +169,7 @@ export default function TerminyPage() {
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
           subject: `Nowa rezerwacja terminu: ${form.service} - ${form.name}`,
-          from_name: "Zlota Raczka - Rezerwacja Terminu",
+          from_name: "DAMBUD TEAM - Rezerwacja Terminu",
           name: form.name,
           phone: form.phone,
           email: form.email || "Nie podano",

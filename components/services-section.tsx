@@ -19,11 +19,11 @@ const services = [
   },
   {
     icon: Wrench,
-    title: "Złota Rączka Warszawa",
+    title: "Fachowiec Warszawa",
     description:
-      "Profesjonalne usługi złotej rączki w Warszawie. Montaż mebli IKEA i innych producentów, wieszanie półek, karniszy, rolet i obrazów. Regulacja drzwi i okien, drobne naprawy domowe. Wszystko, czego potrzebuje Twój dom lub mieszkanie.",
+      "Profesjonalne usługi fachowca w Warszawie. Montaż mebli IKEA i innych producentów, wieszanie półek, karniszy, rolet i obrazów. Regulacja drzwi i okien, drobne naprawy domowe. Wszystko, czego potrzebuje Twój dom lub mieszkanie.",
     features: ["Montaż mebli IKEA", "Wieszanie półek", "Regulacja drzwi", "Drobne naprawy"],
-    keywords: "złota rączka Warszawa, montaż mebli IKEA, fachowiec Warszawa",
+    keywords: "fachowiec Warszawa, montaż mebli IKEA, DAMBUD TEAM Warszawa",
   },
   {
     icon: Paintbrush,
@@ -68,7 +68,7 @@ export function ServicesSection({ title, subtitle, description }: ServicesSectio
               <meta itemProp="serviceType" content={service.title} />
               <meta itemProp="areaServed" content="Warszawa" />
               <div itemProp="provider" itemScope itemType="https://schema.org/LocalBusiness" className="hidden">
-                <meta itemProp="name" content="Złota Rączka Warszawa" />
+                <meta itemProp="name" content="DAMBUD TEAM Warszawa" />
               </div>
 
               <div className="flex items-start gap-4">

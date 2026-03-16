@@ -1,25 +1,25 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Zarezerwuj termin | Złota Rączka Warszawa",
+  title: "Zarezerwuj termin | DAMBUD TEAM Warszawa",
   description:
-    "Zarezerwuj wygodny termin wizyty fachowca online. Hydraulik, elektryk, złota rączka Warszawa. Wybierz dzień i godzinę - potwierdzimy telefonicznie. Szybka realizacja.",
+    "Zarezerwuj wygodny termin wizyty fachowca online. Hydraulik, elektryk, DAMBUD TEAM Warszawa. Wybierz dzień i godzinę - potwierdzimy telefonicznie. Szybka realizacja.",
   keywords: [
     "rezerwacja terminu hydraulik Warszawa",
     "umów wizytę fachowca Warszawa",
     "zarezerwuj hydraulika Warszawa",
     "termin elektryk Warszawa",
-    "złota rączka rezerwacja online",
+    "DAMBUD TEAM rezerwacja online",
     "umów naprawę Warszawa",
   ],
   alternates: {
-    canonical: "https://zlota-raczka.eu/terminy",
+    canonical: "https://dambudteam.com/terminy",
   },
   openGraph: {
-    title: "Zarezerwuj termin | Złota Rączka Warszawa",
+    title: "Zarezerwuj termin | DAMBUD TEAM Warszawa",
     description:
-      "Zarezerwuj wygodny termin wizyty fachowca online. Hydraulik, elektryk, złota rączka Warszawa.",
-    url: "https://zlota-raczka.eu/terminy",
+      "Zarezerwuj wygodny termin wizyty fachowca online. Hydraulik, elektryk, DAMBUD TEAM Warszawa.",
+    url: "https://dambudteam.com/terminy",
     type: "website",
   },
 }

@@ -5,9 +5,9 @@ import { Footer } from "@/components/footer"
 import { ArrowLeft, Shield, UserCheck, Lock, FileText, Clock, Users, Mail, Database, Scale } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Polityka Prywatności | Złota Rączka Warszawa",
+  title: "Polityka Prywatności | DAMBUD TEAM Warszawa",
   description:
-    "Polityka prywatności i ochrona danych osobowych RODO - Złota Rączka Warszawa. Dowiedz się jak przetwarzamy Twoje dane osobowe.",
+    "Polityka prywatności i ochrona danych osobowych RODO - DAMBUD TEAM Warszawa. Dowiedz się jak przetwarzamy Twoje dane osobowe.",
   robots: "noindex, follow",
 }
 
@@ -43,7 +43,7 @@ export default function PolitykaPrywatnosci() {
             <div className="bg-card border border-border rounded-xl p-6 mb-8">
               <p className="text-muted-foreground">
                 Niniejsza Polityka Prywatności określa zasady przetwarzania i ochrony danych osobowych przekazanych
-                przez użytkowników w związku z korzystaniem z usług firmy Złota Rączka. Dokument został przygotowany
+                przez użytkowników w związku z korzystaniem z usług firmy DAMBUD TEAM. Dokument został przygotowany
                 zgodnie z wymogami Rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO).
               </p>
             </div>
@@ -58,11 +58,11 @@ export default function PolitykaPrywatnosci() {
               </div>
               <div className="pl-13 space-y-4">
                 <p className="text-muted-foreground">
-                  Administratorem Państwa danych osobowych jest firma Złota Rączka z siedzibą w Warszawie, prowadząca
+                  Administratorem Państwa danych osobowych jest firma DAMBUD TEAM z siedzibą w Warszawie, prowadząca
                   działalność w zakresie usług technicznych (hydraulika, elektryka, drobne remonty).
                 </p>
                 <div className="bg-card border border-border rounded-lg p-4">
-                  <p className="text-foreground font-medium">Złota Rączka - Usługi Techniczne</p>
+                  <p className="text-foreground font-medium">DAMBUD TEAM - Usługi Techniczne</p>
                   <p className="text-muted-foreground">Warszawa, Polska</p>
                   <p className="text-muted-foreground">
                     E-mail:{" "}
