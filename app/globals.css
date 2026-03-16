@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Dark professional theme with DAMBUD TEAM burgundy red accents (#a70112) */
+/* Dark professional theme with DAMBUD TEAM burgundy red accents (#a80112) */
 :root {
   --background: oklch(0.13 0.005 250);
   --foreground: oklch(0.98 0 0);
