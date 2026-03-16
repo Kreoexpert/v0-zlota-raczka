@@ -57,7 +57,12 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-balance">
-            {title || (
+            {title ? (
+              <>
+                <span className="block text-foreground">DAMBUD TEAM</span>
+                <span className="block text-primary">{title.replace("DAMBUD TEAM ", "")}</span>
+              </>
+            ) : (
               <>
                 <span className="block text-foreground">DAMBUD TEAM</span>
                 <span className="block text-primary">Profesjonalne remonty łazienek</span>
