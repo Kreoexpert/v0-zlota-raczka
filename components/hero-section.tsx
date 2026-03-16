@@ -74,7 +74,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
             </a>
             <a
               href="/zamow-fachowca"
-              className="inline-flex items-center justify-center rounded-xl border-2 border-primary text-primary px-8 py-3 hover:bg-primary/10 transition-all duration-300 font-semibold"
+              className="inline-flex items-center justify-center rounded-xl border-2 border-primary text-foreground px-8 py-3 hover:bg-primary/10 transition-all duration-300 font-semibold"
               aria-label="Zamów fachowca"
             >
               Zamów fachowca
