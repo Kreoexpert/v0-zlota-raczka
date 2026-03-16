@@ -56,8 +56,13 @@ export function HeroSection({ title, description }: HeroSectionProps) {
             <span className="text-sm text-muted-foreground">{"Działamy w Warszawie i okolicach"}</span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 text-balance">
-            {title || <><span className="text-primary">{"DAMBUD TEAM "}</span>{"profesjonalne remonty łazienek"}</>}
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-balance">
+            {title || (
+              <>
+                <span className="block text-foreground">DAMBUD TEAM</span>
+                <span className="block text-primary">Profesjonalne remonty łazienek</span>
+              </>
+            )}
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
