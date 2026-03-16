@@ -180,25 +180,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="mt-6 pt-6 border-t border-border/50 flex flex-col sm:flex-row justify-center items-center gap-2 text-sm text-muted-foreground">
-          <span>Strona zaprojektowana przez</span>
-          <a
-            href="https://kreoexpert.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-            aria-label="KreoExpert - Twórca strony"
-          >
-            <Image
-              src="/images/logo-kreoexpert-greywhite.png"
-              alt="KreoExpert"
-              width={100}
-              height={24}
-              className="h-5 w-auto"
-              style={{ width: "auto" }}
-            />
-          </a>
-        </div>
+
       </div>
     </footer>
   )
