@@ -236,8 +236,8 @@ export const metadata: Metadata = {
   category: "business",
   classification: "Usługi techniczne, Hydraulik, Elektryk, DAMBUD TEAM, Naprawy domowe",
   other: {
-    "theme-color": "#A70112",
-    "msapplication-TileColor": "#A70112",
+    "theme-color": "#B40012",
+    "msapplication-TileColor": "#B40012",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
     "format-detection": "telephone=yes",
