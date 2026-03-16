@@ -67,7 +67,7 @@ export default async function PoradnikPage({ searchParams }: PageProps) {
                 <BookOpen className="w-3 h-3 mr-1" />
                 Blog i poradnik
               </Badge>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">Poradnik Zlotej Raczki</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-4">Poradnik DAMBUD TEAM</h1>
               <p className="text-lg text-muted-foreground">
                 Praktyczne porady, wskazowki i instrukcje dotyczace napraw domowych. Dowiedz sie jak
                 dbac o swoj dom i samodzielnie wykonywac drobne naprawy.

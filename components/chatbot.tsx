@@ -123,7 +123,7 @@ export function Chatbot() {
               />
             </div>
             <div>
-              <h3 className="font-semibold">Asystent Zlotej Raczki</h3>
+              <h3 className="font-semibold">Asystent DAMBUD TEAM</h3>
               <p className="text-xs opacity-80">Zasilany przez ChatGPT</p>
             </div>
           </div>
@@ -149,7 +149,7 @@ export function Chatbot() {
               </div>
               <div className="max-w-[80%] rounded-2xl px-4 py-2 text-sm bg-card text-card-foreground shadow-sm">
                 <p className="whitespace-pre-line">
-                  Dzien dobry! Jestem wirtualnym asystentem Zlotej Raczki zasilanym przez AI. W czym moge Panstwu pomoc?
+                  Dzien dobry! Jestem wirtualnym asystentem DAMBUD TEAM zasilanym przez AI. W czym moge Panstwu pomoc?
                 </p>
               </div>
             </div>
