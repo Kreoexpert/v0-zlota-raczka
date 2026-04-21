@@ -17,7 +17,6 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Badge } from "@/components/ui/badge"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { createClient } from "@/lib/supabase/client"
 import { submitOrderForm } from "@/app/actions/order"
 import Link from "next/link"
 
@@ -225,21 +224,6 @@ export default function ZamowFachowcaPage() {
   const [bookedTimes, setBookedTimes] = useState<string[]>([])
   const [loadingSlots, setLoadingSlots] = useState(false)
 
-  // Customer form
-  const [customerName, setCustomerName] = useState("")
-  const [customerPhone, setCustomerPhone] = useState("")
-  const [customerEmail, setCustomerEmail] = useState("")
-  const [customerAddress, setCustomerAddress] = useState("")
-  const [customerMessage, setCustomerMessage] = useState("")
-  const [consent, setConsent] = useState(false)
-
-  // Submit
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState<{ type: "success" | "error"; message: string } | null>(null)
-  const [success, setSuccess] = useState(false)
-
-  const supabase = createClient()
-
   // ========== CATEGORY DESCRIPTION LOGIC ==========
 
   const openCategory = (catId: string) => {
@@ -350,20 +334,8 @@ export default function ZamowFachowcaPage() {
 
   const fetchBookedTimes = async (dateStr: string) => {
     setLoadingSlots(true)
-    try {
-      const { data } = await supabase
-        .from("bookings")
-        .select("preferred_time")
-        .eq("preferred_date", dateStr)
-        .in("status", ["pending", "confirmed"])
-      if (data) {
-        setBookedTimes(data.map((b) => b.preferred_time).filter(Boolean))
-      } else {
-        setBookedTimes([])
-      }
-    } catch {
-      setBookedTimes([])
-    }
+    // For now, assume all slots are available - no longer checking Supabase
+    setBookedTimes([])
     setLoadingSlots(false)
   }
 

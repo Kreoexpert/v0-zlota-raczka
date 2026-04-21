@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { createBrowserClient } from "@supabase/ssr"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -20,16 +19,16 @@ import {
   RotateCcw,
   Layout,
 } from "lucide-react"
+import { getPageSectionsAdmin, updatePageSection } from "@/app/actions/admin"
 
 interface PageSection {
   id: string
   section_key: string
   title: string
-  subtitle: string | null
-  description: string | null
+  content: string | null
   is_visible: boolean
   sort_order: number
-  extra_data: Record<string, unknown> | null
+  metadata: Record<string, unknown> | null
   created_at: string
   updated_at: string
 }
@@ -55,24 +54,15 @@ export function AdminSectionsTab() {
   const [savedId, setSavedId] = useState<string | null>(null)
   const [reordering, setReordering] = useState(false)
 
-  const supabase = createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  )
-
   useEffect(() => {
     fetchSections()
   }, [])
 
   const fetchSections = async () => {
     setLoading(true)
-    const { data, error } = await supabase
-      .from("page_sections")
-      .select("*")
-      .order("sort_order", { ascending: true })
-
+    const { data, error } = await getPageSectionsAdmin()
     if (data) {
-      setSections(data)
+      setSections(data as PageSection[])
     }
     if (error) {
       console.error("Blad pobierania sekcji:", error)
@@ -80,7 +70,7 @@ export function AdminSectionsTab() {
     setLoading(false)
   }
 
-  const updateSection = (id: string, field: keyof PageSection, value: unknown) => {
+  const updateSectionLocal = (id: string, field: keyof PageSection, value: unknown) => {
     setSections((prev) =>
       prev.map((s) => (s.id === id ? { ...s, [field]: value } : s))
     )
@@ -88,18 +78,12 @@ export function AdminSectionsTab() {
 
   const saveSection = async (section: PageSection) => {
     setSaving(section.id)
-    const { error } = await supabase
-      .from("page_sections")
-      .update({
-        title: section.title,
-        subtitle: section.subtitle,
-        description: section.description,
-        is_visible: section.is_visible,
-        sort_order: section.sort_order,
-        extra_data: section.extra_data,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", section.id)
+    const { error } = await updatePageSection(section.id, {
+      title: section.title,
+      content: section.content || undefined,
+      is_visible: section.is_visible,
+      display_order: section.sort_order,
+    })
 
     if (error) {
       console.error("Blad zapisu:", error)
@@ -125,29 +109,18 @@ export function AdminSectionsTab() {
     setSections(updated)
 
     // Save both to DB
-    const promises = [
-      supabase
-        .from("page_sections")
-        .update({ sort_order: updated[index].sort_order, updated_at: new Date().toISOString() })
-        .eq("id", updated[index].id),
-      supabase
-        .from("page_sections")
-        .update({ sort_order: updated[newIndex].sort_order, updated_at: new Date().toISOString() })
-        .eq("id", updated[newIndex].id),
-    ]
+    await Promise.all([
+      updatePageSection(updated[index].id, { display_order: updated[index].sort_order }),
+      updatePageSection(updated[newIndex].id, { display_order: updated[newIndex].sort_order }),
+    ])
 
-    await Promise.all(promises)
     setReordering(false)
   }
 
   const toggleVisibility = async (section: PageSection) => {
     const newVisible = !section.is_visible
-    updateSection(section.id, "is_visible", newVisible)
-
-    await supabase
-      .from("page_sections")
-      .update({ is_visible: newVisible, updated_at: new Date().toISOString() })
-      .eq("id", section.id)
+    updateSectionLocal(section.id, "is_visible", newVisible)
+    await updatePageSection(section.id, { is_visible: newVisible })
   }
 
   if (loading) {
@@ -265,35 +238,21 @@ export function AdminSectionsTab() {
               <Input
                 id={`title-${section.id}`}
                 value={section.title || ""}
-                onChange={(e) => updateSection(section.id, "title", e.target.value)}
+                onChange={(e) => updateSectionLocal(section.id, "title", e.target.value)}
                 className="mt-1 bg-secondary border-border"
                 placeholder="Tytul sekcji..."
               />
             </div>
 
-            {/* Subtitle */}
+            {/* Content */}
             <div>
-              <Label htmlFor={`subtitle-${section.id}`} className="text-xs text-muted-foreground">
-                Podtytul / etykieta
-              </Label>
-              <Input
-                id={`subtitle-${section.id}`}
-                value={section.subtitle || ""}
-                onChange={(e) => updateSection(section.id, "subtitle", e.target.value || null)}
-                className="mt-1 bg-secondary border-border"
-                placeholder="Podtytul (opcjonalny)..."
-              />
-            </div>
-
-            {/* Description */}
-            <div>
-              <Label htmlFor={`desc-${section.id}`} className="text-xs text-muted-foreground">
-                Opis
+              <Label htmlFor={`content-${section.id}`} className="text-xs text-muted-foreground">
+                Opis / Tresc
               </Label>
               <Textarea
-                id={`desc-${section.id}`}
-                value={section.description || ""}
-                onChange={(e) => updateSection(section.id, "description", e.target.value || null)}
+                id={`content-${section.id}`}
+                value={section.content || ""}
+                onChange={(e) => updateSectionLocal(section.id, "content", e.target.value || null)}
                 className="mt-1 bg-secondary border-border min-h-[80px]"
                 placeholder="Opis sekcji (opcjonalny)..."
               />

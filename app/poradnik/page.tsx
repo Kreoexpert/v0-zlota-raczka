@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { sql } from '@/lib/db'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, Calendar, Clock, User, BookOpen } from 'lucide-react'
@@ -32,19 +32,42 @@ export default async function PoradnikPage({ searchParams }: PageProps) {
   const params = await searchParams
   const selectedCategory = params.kategoria || 'all'
   
-  const supabase = await createClient()
+  let posts: Array<{
+    id: string
+    slug: string
+    title: string
+    excerpt: string | null
+    cover_image: string | null
+    category: string | null
+    published_at: string | null
+    read_time: number | null
+    author: string | null
+  }> = []
 
-  let query = supabase
-    .from('blog_posts')
-    .select('*')
-    .eq('is_published', true)
-    .order('published_at', { ascending: false })
-
-  if (selectedCategory !== 'all') {
-    query = query.eq('category', selectedCategory)
+  try {
+    if (selectedCategory === 'all') {
+      posts = await sql`
+        SELECT 
+          id::text, slug, title, excerpt, image_url as cover_image, 
+          category, author, created_at as published_at
+        FROM blog_posts
+        WHERE published = true
+        ORDER BY created_at DESC
+      `
+    } else {
+      posts = await sql`
+        SELECT 
+          id::text, slug, title, excerpt, image_url as cover_image, 
+          category, author, created_at as published_at
+        FROM blog_posts
+        WHERE published = true AND category = ${selectedCategory}
+        ORDER BY created_at DESC
+      `
+    }
+  } catch (error) {
+    console.error('Error fetching posts:', error)
+    posts = []
   }
-
-  const { data: posts } = await query
 
   const categories = [
     { name: 'Wszystkie', slug: 'all' },
@@ -130,10 +153,12 @@ export default async function PoradnikPage({ searchParams }: PageProps) {
                           {post.excerpt}
                         </p>
                         <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="w-3 h-3" />
-                            {new Date(post.published_at).toLocaleDateString('pl-PL')}
-                          </span>
+                          {post.published_at && (
+                            <span className="flex items-center gap-1">
+                              <Calendar className="w-3 h-3" />
+                              {new Date(post.published_at).toLocaleDateString('pl-PL')}
+                            </span>
+                          )}
                           {post.read_time && (
                             <span className="flex items-center gap-1">
                               <Clock className="w-3 h-3" />
