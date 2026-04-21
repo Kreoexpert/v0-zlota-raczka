@@ -3,7 +3,6 @@
 import React from "react"
 
 import { useState } from "react"
-import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -67,7 +66,7 @@ export default function TerminyPage() {
   const [bookedTimes, setBookedTimes] = useState<string[]>([])
   const [loadingSlots, setLoadingSlots] = useState(false)
 
-  const supabase = createClient()
+  
 
   const getDaysInMonth = () => {
     const year = currentDate.getFullYear()
@@ -120,15 +119,10 @@ export default function TerminyPage() {
   const fetchBookedTimes = async (dateStr: string) => {
     setLoadingSlots(true)
     try {
-      // Pobierz rezerwacje ktore sa potwierdzone lub oczekujace na dany dzien
-      const { data } = await supabase
-        .from("bookings")
-        .select("preferred_time")
-        .eq("preferred_date", dateStr)
-        .in("status", ["pending", "confirmed"])
-      
-      if (data) {
-        setBookedTimes(data.map(b => b.preferred_time).filter(Boolean))
+      const res = await fetch(`/api/bookings/slots?date=${dateStr}`)
+      if (res.ok) {
+        const data = await res.json()
+        setBookedTimes(data.bookedTimes || [])
       } else {
         setBookedTimes([])
       }
@@ -192,9 +186,10 @@ export default function TerminyPage() {
 
       // Zapisz do bazy danych (opcjonalnie, nawet jesli nie zadziala, email poszedl)
       try {
-        await supabase
-          .from("bookings")
-          .insert({
+        await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
             customer_name: form.name,
             customer_phone: form.phone,
             customer_email: form.email || null,
@@ -202,8 +197,8 @@ export default function TerminyPage() {
             message: form.description || null,
             preferred_date: selectedDate,
             preferred_time: form.preferredTime,
-            status: "pending"
           })
+        })
       } catch (dbErr) {
         console.error("Database error (non-critical):", dbErr)
         // Kontynuuj - email zostal wyslany

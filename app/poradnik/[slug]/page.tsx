@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { createClient } from '@/lib/supabase/server'
+import { sql, queryOne, queryMany } from '@/lib/db'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -14,16 +14,29 @@ interface PageProps {
   params: Promise<{ slug: string }>
 }
 
+interface BlogPost {
+  id: string
+  slug: string
+  title: string
+  excerpt: string | null
+  content: string
+  cover_image: string | null
+  category: string | null
+  author: string | null
+  read_time: number | null
+  views: number | null
+  tags: string[] | null
+  is_published: boolean
+  published_at: string
+  created_at: string
+}
+
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params
-  const supabase = await createClient()
 
-  const { data: post } = await supabase
-    .from('blog_posts')
-    .select('title, excerpt')
-    .eq('slug', slug)
-    .eq('is_published', true)
-    .single()
+  const post = await queryOne<{ title: string; excerpt: string | null }>(
+    sql`SELECT title, excerpt FROM blog_posts WHERE slug = ${slug} AND is_published = true`
+  )
 
   if (!post) {
     return { title: 'Artykul nie znaleziony' }
@@ -37,33 +50,22 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
-  const supabase = await createClient()
 
-  const { data: post } = await supabase
-    .from('blog_posts')
-    .select('*')
-    .eq('slug', slug)
-    .eq('is_published', true)
-    .single()
+  const post = await queryOne<BlogPost>(
+    sql`SELECT * FROM blog_posts WHERE slug = ${slug} AND is_published = true`
+  )
 
   if (!post) {
     notFound()
   }
 
   // Increment view count
-  await supabase
-    .from('blog_posts')
-    .update({ views: (post.views || 0) + 1 })
-    .eq('id', post.id)
+  await sql`UPDATE blog_posts SET views = ${(post.views || 0) + 1} WHERE id = ${post.id}`
 
   // Fetch related posts
-  const { data: relatedPosts } = await supabase
-    .from('blog_posts')
-    .select('id, title, slug, excerpt, cover_image, published_at')
-    .eq('is_published', true)
-    .eq('category', post.category)
-    .neq('id', post.id)
-    .limit(3)
+  const relatedPosts = await queryMany<{ id: string; title: string; slug: string; excerpt: string | null; cover_image: string | null; published_at: string }>(
+    sql`SELECT id, title, slug, excerpt, cover_image, published_at FROM blog_posts WHERE is_published = true AND category = ${post.category} AND id != ${post.id} LIMIT 3`
+  )
 
   return (
     <>

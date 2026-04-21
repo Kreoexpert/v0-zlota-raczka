@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { sql, queryMany } from '@/lib/db'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, Calendar, Clock, User, BookOpen } from 'lucide-react'
@@ -28,23 +28,36 @@ interface PageProps {
   searchParams: Promise<{ kategoria?: string }>
 }
 
+interface BlogPost {
+  id: string
+  slug: string
+  title: string
+  excerpt: string | null
+  content: string | null
+  cover_image: string | null
+  category: string | null
+  author: string | null
+  read_time: number | null
+  is_published: boolean
+  published_at: string
+  created_at: string
+}
+
 export default async function PoradnikPage({ searchParams }: PageProps) {
   const params = await searchParams
   const selectedCategory = params.kategoria || 'all'
   
-  const supabase = await createClient()
-
-  let query = supabase
-    .from('blog_posts')
-    .select('*')
-    .eq('is_published', true)
-    .order('published_at', { ascending: false })
-
+  let posts: BlogPost[]
+  
   if (selectedCategory !== 'all') {
-    query = query.eq('category', selectedCategory)
+    posts = await queryMany<BlogPost>(
+      sql`SELECT * FROM blog_posts WHERE is_published = true AND category = ${selectedCategory} ORDER BY published_at DESC`
+    )
+  } else {
+    posts = await queryMany<BlogPost>(
+      sql`SELECT * FROM blog_posts WHERE is_published = true ORDER BY published_at DESC`
+    )
   }
-
-  const { data: posts } = await query
 
   const categories = [
     { name: 'Wszystkie', slug: 'all' },

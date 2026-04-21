@@ -17,7 +17,6 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Badge } from "@/components/ui/badge"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { createClient } from "@/lib/supabase/client"
 import { submitOrderForm } from "@/app/actions/order"
 import Link from "next/link"
 
@@ -238,7 +237,7 @@ export default function ZamowFachowcaPage() {
   const [submitStatus, setSubmitStatus] = useState<{ type: "success" | "error"; message: string } | null>(null)
   const [success, setSuccess] = useState(false)
 
-  const supabase = createClient()
+  
 
   // ========== CATEGORY DESCRIPTION LOGIC ==========
 
@@ -351,13 +350,10 @@ export default function ZamowFachowcaPage() {
   const fetchBookedTimes = async (dateStr: string) => {
     setLoadingSlots(true)
     try {
-      const { data } = await supabase
-        .from("bookings")
-        .select("preferred_time")
-        .eq("preferred_date", dateStr)
-        .in("status", ["pending", "confirmed"])
-      if (data) {
-        setBookedTimes(data.map((b) => b.preferred_time).filter(Boolean))
+      const res = await fetch(`/api/bookings/slots?date=${dateStr}`)
+      if (res.ok) {
+        const data = await res.json()
+        setBookedTimes(data.bookedTimes || [])
       } else {
         setBookedTimes([])
       }

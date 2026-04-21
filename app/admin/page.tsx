@@ -2,7 +2,6 @@
 
 import React from "react"
 import { useState, useEffect, useRef, useCallback } from "react"
-import { createBrowserClient } from "@supabase/ssr"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -236,10 +235,7 @@ export default function AdminPage() {
   const [saveError, setSaveError] = useState<string | null>(null)
   const [saveSuccess, setSaveSuccess] = useState(false)
 
-  const supabase = createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  )
+
 
   useEffect(() => {
     const auth = sessionStorage.getItem("admin_auth")
@@ -273,34 +269,33 @@ export default function AdminPage() {
   }
 
   const fetchSlots = async () => {
-    const { data } = await supabase
-      .from("availability_slots")
-      .select("*")
-      .order("date", { ascending: true })
-      .order("start_time", { ascending: true })
-    
-    if (data) setSlots(data)
+    try {
+      const res = await fetch('/api/admin/slots')
+      const data = await res.json()
+      if (data) setSlots(data)
+    } catch (error) {
+      console.error('Error fetching slots:', error)
+    }
   }
 
   const fetchBookings = async () => {
-    const { data } = await supabase
-      .from("bookings")
-      .select("*, availability_slots(*)")
-      .order("created_at", { ascending: false })
-    
-    if (data) setBookings(data)
+    try {
+      const res = await fetch('/api/admin/bookings')
+      const data = await res.json()
+      if (data) setBookings(data)
+    } catch (error) {
+      console.error('Error fetching bookings:', error)
+    }
   }
 
   const fetchBlogPosts = async () => {
-    const { data, error } = await supabase
-      .from("blog_posts")
-      .select("*")
-      .order("created_at", { ascending: false })
-    
-    if (error) {
+    try {
+      const res = await fetch('/api/admin/blog')
+      const data = await res.json()
+      if (data) setBlogPosts(data)
+    } catch (error) {
       console.error("[v0] fetchBlogPosts error:", error)
     }
-    if (data) setBlogPosts(data)
   }
 
 
@@ -309,18 +304,22 @@ export default function AdminPage() {
     e.preventDefault()
     setLoading(true)
     
-    const { error } = await supabase.from("availability_slots").insert({
-      date: newSlotDate,
-      start_time: newSlotStartTime,
-      end_time: newSlotEndTime,
-      is_available: true,
-    })
-
-    if (!error) {
+    try {
+      await fetch('/api/admin/slots', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          date: newSlotDate,
+          start_time: newSlotStartTime,
+          end_time: newSlotEndTime,
+        })
+      })
       fetchSlots()
       setNewSlotDate("")
       setNewSlotStartTime("08:00")
       setNewSlotEndTime("09:00")
+    } catch (error) {
+      console.error('Error adding slot:', error)
     }
     setLoading(false)
   }
@@ -341,43 +340,38 @@ export default function AdminPage() {
       date: newSlotDate,
       start_time: slot.start,
       end_time: slot.end,
-      is_available: true,
     }))
 
-    await supabase.from("availability_slots").insert(slotsToInsert)
+    await fetch('/api/admin/slots', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(slotsToInsert)
+    })
     fetchSlots()
     setNewSlotDate("")
     setLoading(false)
   }
 
   const deleteSlot = async (id: string) => {
-    await supabase.from("availability_slots").delete().eq("id", id)
+    await fetch(`/api/admin/slots?id=${id}`, { method: 'DELETE' })
     fetchSlots()
   }
 
   const toggleSlotAvailability = async (id: string, currentStatus: boolean) => {
-    await supabase
-      .from("availability_slots")
-      .update({ is_available: !currentStatus })
-      .eq("id", id)
+    await fetch('/api/admin/slots', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, is_available: !currentStatus })
+    })
     fetchSlots()
   }
 
   const updateBookingStatus = async (id: string, status: string, slotId: string) => {
-    await supabase.from("bookings").update({ status }).eq("id", id)
-    
-    if (status === "confirmed") {
-      await supabase
-        .from("availability_slots")
-        .update({ is_available: false })
-        .eq("id", slotId)
-    } else if (status === "cancelled") {
-      await supabase
-        .from("availability_slots")
-        .update({ is_available: true })
-        .eq("id", slotId)
-    }
-    
+    await fetch('/api/admin/bookings', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, status, slot_id: slotId })
+    })
     fetchBookings()
     fetchSlots()
   }
@@ -483,14 +477,16 @@ export default function AdminPage() {
         }
         // Jeśli post był już opublikowany i nadal jest - nie zmieniaj published_at
 
-        const { error } = await supabase
-          .from("blog_posts")
-          .update(updateData)
-          .eq("id", editingPost.id)
+        const res = await fetch('/api/admin/blog', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...updateData, id: editingPost.id })
+        })
         
-        if (error) {
-          console.error("[v0] Supabase update error:", error)
-          setSaveError(`Blad zapisu: ${error.message}`)
+        if (!res.ok) {
+          const data = await res.json()
+          console.error("[v0] Blog update error:", data.error)
+          setSaveError(`Blad zapisu: ${data.error}`)
           setLoading(false)
           return
         }
@@ -510,13 +506,16 @@ export default function AdminPage() {
           published_at: postForm.is_published ? now : null
         }
 
-        const { error } = await supabase
-          .from("blog_posts")
-          .insert(insertData)
+        const res = await fetch('/api/admin/blog', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(insertData)
+        })
         
-        if (error) {
-          console.error("[v0] Supabase insert error:", error)
-          setSaveError(`Blad zapisu: ${error.message}`)
+        if (!res.ok) {
+          const data = await res.json()
+          console.error("[v0] Blog insert error:", data.error)
+          setSaveError(`Blad zapisu: ${data.error}`)
           setLoading(false)
           return
         }
@@ -538,20 +537,17 @@ export default function AdminPage() {
 
   const deletePost = async (id: string) => {
     if (confirm("Czy na pewno chcesz usunac ten post?")) {
-      await supabase.from("blog_posts").delete().eq("id", id)
+      await fetch(`/api/admin/blog?id=${id}`, { method: 'DELETE' })
       fetchBlogPosts()
     }
   }
 
   const togglePostPublished = async (id: string, currentStatus: boolean) => {
-    await supabase
-      .from("blog_posts")
-      .update({ 
-        is_published: !currentStatus,
-        published_at: !currentStatus ? new Date().toISOString() : null,
-        updated_at: new Date().toISOString()
-      })
-      .eq("id", id)
+    await fetch('/api/admin/blog', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, is_published: !currentStatus })
+    })
     fetchBlogPosts()
   }
 

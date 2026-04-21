@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server"
+import { sql, queryMany } from "@/lib/db"
 
 export interface PageSection {
   id: string
@@ -48,14 +48,11 @@ export const DEFAULT_SECTIONS: Pick<PageSection, "section_key" | "title" | "subt
 // Fetch all sections (for homepage rendering)
 export async function getPageSections(): Promise<PageSection[]> {
   try {
-    const supabase = await createClient()
-    const { data, error } = await supabase
-      .from("page_sections")
-      .select("*")
-      .order("sort_order", { ascending: true })
+    const data = await queryMany<PageSection>(
+      sql`SELECT * FROM page_sections ORDER BY sort_order ASC`
+    )
 
-    if (error) {
-      console.error("Error fetching page sections:", error)
+    if (data.length === 0) {
       return DEFAULT_SECTIONS.map((s, i) => ({
         id: `default-${i}`,
         ...s,
@@ -65,8 +62,9 @@ export async function getPageSections(): Promise<PageSection[]> {
       }))
     }
 
-    return data as PageSection[]
-  } catch {
+    return data
+  } catch (error) {
+    console.error("Error fetching page sections:", error)
     return DEFAULT_SECTIONS.map((s, i) => ({
       id: `default-${i}`,
       ...s,
@@ -80,15 +78,11 @@ export async function getPageSections(): Promise<PageSection[]> {
 // Fetch visible sections only (for public homepage)
 export async function getVisibleSections(): Promise<PageSection[]> {
   try {
-    const supabase = await createClient()
-    const { data, error } = await supabase
-      .from("page_sections")
-      .select("*")
-      .eq("is_visible", true)
-      .order("sort_order", { ascending: true })
+    const data = await queryMany<PageSection>(
+      sql`SELECT * FROM page_sections WHERE is_visible = true ORDER BY sort_order ASC`
+    )
 
-    if (error) {
-      console.error("Error fetching visible sections:", error)
+    if (data.length === 0) {
       return DEFAULT_SECTIONS.filter(s => s.is_visible).map((s, i) => ({
         id: `default-${i}`,
         ...s,
@@ -98,8 +92,9 @@ export async function getVisibleSections(): Promise<PageSection[]> {
       }))
     }
 
-    return data as PageSection[]
-  } catch {
+    return data
+  } catch (error) {
+    console.error("Error fetching visible sections:", error)
     return DEFAULT_SECTIONS.filter(s => s.is_visible).map((s, i) => ({
       id: `default-${i}`,
       ...s,

@@ -1,6 +1,6 @@
 "use server"
 
-import { createClient } from "@/lib/supabase/server"
+import { sql } from "@/lib/db"
 
 interface ContactFormData {
   name: string
@@ -12,8 +12,6 @@ interface ContactFormData {
 
 export async function submitContactForm(data: ContactFormData) {
   try {
-    const supabase = await createClient()
-
     const serviceLabels: Record<string, string> = {
       hydraulika: "Usługi hydrauliczne",
       elektryka: "Usługi elektryczne",
@@ -27,18 +25,16 @@ export async function submitContactForm(data: ContactFormData) {
     const serviceLabel = serviceLabels[data.service] || data.service
 
     // Zapisz do bazy danych
-    const { error } = await supabase.from("contact_submissions").insert({
-      name: data.name,
-      phone: data.phone,
-      email: data.email || null,
-      service: serviceLabel,
-      message: data.message,
-    })
-
-    if (error) {
-      console.error("Supabase error:", error)
-      return { success: false, error: "Nie udało się zapisać wiadomości." }
-    }
+    await sql`
+      INSERT INTO contact_messages (name, email, phone, message, status)
+      VALUES (
+        ${data.name},
+        ${data.email || null},
+        ${data.phone},
+        ${`[${serviceLabel}] ${data.message}`},
+        'new'
+      )
+    `
 
     // Wyślij email z powiadomieniem
     try {
@@ -63,11 +59,9 @@ export async function submitContactForm(data: ContactFormData) {
 
       if (!emailResponse.ok) {
         console.error("[Contact] Email notification failed")
-        // Kontynuuj mimo błędu email - wiadomość została zapisana
       }
     } catch (emailErr) {
       console.error("[Contact] Email error:", emailErr)
-      // Kontynuuj mimo błędu email
     }
 
     return { success: true }

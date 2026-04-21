@@ -80,7 +80,7 @@ export function ContactSection({ title, subtitle, description }: ContactSectionP
 
       const web3formsResult = await web3formsResponse.json()
 
-      const supabaseResult = await submitContactForm(formData)
+      await submitContactForm(formData)
 
       if (web3formsResult.success) {
         // Google Ads conversion tracking

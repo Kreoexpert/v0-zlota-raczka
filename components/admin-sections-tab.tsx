@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { createBrowserClient } from "@supabase/ssr"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -55,10 +54,7 @@ export function AdminSectionsTab() {
   const [savedId, setSavedId] = useState<string | null>(null)
   const [reordering, setReordering] = useState(false)
 
-  const supabase = createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  )
+
 
   useEffect(() => {
     fetchSections()
@@ -66,15 +62,13 @@ export function AdminSectionsTab() {
 
   const fetchSections = async () => {
     setLoading(true)
-    const { data, error } = await supabase
-      .from("page_sections")
-      .select("*")
-      .order("sort_order", { ascending: true })
-
-    if (data) {
-      setSections(data)
-    }
-    if (error) {
+    try {
+      const res = await fetch('/api/admin/sections')
+      const data = await res.json()
+      if (data) {
+        setSections(data)
+      }
+    } catch (error) {
       console.error("Blad pobierania sekcji:", error)
     }
     setLoading(false)
@@ -88,24 +82,29 @@ export function AdminSectionsTab() {
 
   const saveSection = async (section: PageSection) => {
     setSaving(section.id)
-    const { error } = await supabase
-      .from("page_sections")
-      .update({
-        title: section.title,
-        subtitle: section.subtitle,
-        description: section.description,
-        is_visible: section.is_visible,
-        sort_order: section.sort_order,
-        extra_data: section.extra_data,
-        updated_at: new Date().toISOString(),
+    try {
+      const res = await fetch('/api/admin/sections', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: section.id,
+          title: section.title,
+          subtitle: section.subtitle,
+          description: section.description,
+          is_visible: section.is_visible,
+          sort_order: section.sort_order,
+          extra_data: section.extra_data,
+        })
       })
-      .eq("id", section.id)
 
-    if (error) {
+      if (!res.ok) {
+        console.error("Blad zapisu")
+      } else {
+        setSavedId(section.id)
+        setTimeout(() => setSavedId(null), 2000)
+      }
+    } catch (error) {
       console.error("Blad zapisu:", error)
-    } else {
-      setSavedId(section.id)
-      setTimeout(() => setSavedId(null), 2000)
     }
     setSaving(null)
   }
@@ -126,14 +125,30 @@ export function AdminSectionsTab() {
 
     // Save both to DB
     const promises = [
-      supabase
-        .from("page_sections")
-        .update({ sort_order: updated[index].sort_order, updated_at: new Date().toISOString() })
-        .eq("id", updated[index].id),
-      supabase
-        .from("page_sections")
-        .update({ sort_order: updated[newIndex].sort_order, updated_at: new Date().toISOString() })
-        .eq("id", updated[newIndex].id),
+      fetch('/api/admin/sections', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          id: updated[index].id, 
+          sort_order: updated[index].sort_order,
+          title: updated[index].title,
+          subtitle: updated[index].subtitle,
+          description: updated[index].description,
+          is_visible: updated[index].is_visible,
+        })
+      }),
+      fetch('/api/admin/sections', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          id: updated[newIndex].id, 
+          sort_order: updated[newIndex].sort_order,
+          title: updated[newIndex].title,
+          subtitle: updated[newIndex].subtitle,
+          description: updated[newIndex].description,
+          is_visible: updated[newIndex].is_visible,
+        })
+      }),
     ]
 
     await Promise.all(promises)
@@ -144,10 +159,18 @@ export function AdminSectionsTab() {
     const newVisible = !section.is_visible
     updateSection(section.id, "is_visible", newVisible)
 
-    await supabase
-      .from("page_sections")
-      .update({ is_visible: newVisible, updated_at: new Date().toISOString() })
-      .eq("id", section.id)
+    await fetch('/api/admin/sections', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        id: section.id,
+        is_visible: newVisible,
+        title: section.title,
+        subtitle: section.subtitle,
+        description: section.description,
+        sort_order: section.sort_order,
+      })
+    })
   }
 
   if (loading) {

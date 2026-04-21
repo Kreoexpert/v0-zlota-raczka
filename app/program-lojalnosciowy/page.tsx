@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
+import { sql, queryMany } from '@/lib/db'
 import {
   Star,
   Gift,
@@ -79,15 +79,21 @@ const tiers = [
   },
 ]
 
-export default async function ProgramLojalnosciowyPage() {
-  const supabase = await createClient()
+interface LoyaltyReward {
+  id: string
+  name: string
+  description: string | null
+  points_required: number
+  discount_percent: number | null
+  discount_amount: number | null
+  is_active: boolean
+}
 
+export default async function ProgramLojalnosciowyPage() {
   // Fetch available rewards
-  const { data: rewards } = await supabase
-    .from('loyalty_rewards')
-    .select('*')
-    .eq('is_active', true)
-    .order('points_required', { ascending: true })
+  const rewards = await queryMany<LoyaltyReward>(
+    sql`SELECT * FROM loyalty_rewards WHERE is_active = true ORDER BY points_required ASC`
+  )
 
   return (
     <>
