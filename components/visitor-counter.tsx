@@ -5,6 +5,7 @@ import { Eye } from "lucide-react"
 
 export function VisitorCounter() {
   const [count, setCount] = useState<number | null>(null)
+  const [isLoaded, setIsLoaded] = useState(false)
 
   useEffect(() => {
     const sessionKey = "visitor_counted"
@@ -14,12 +15,11 @@ export function VisitorCounter() {
       try {
         const res = await fetch("/api/visitor-count", { method: "POST" })
         const data = await res.json()
-        if (data.count > 0) {
-          setCount(data.count)
-          sessionStorage.setItem(sessionKey, "true")
-        }
+        setCount(data.count ?? 0)
+        sessionStorage.setItem(sessionKey, "true")
+        setIsLoaded(true)
       } catch {
-        // Silently fail - counter is optional
+        setIsLoaded(true)
       }
     }
 
@@ -27,11 +27,10 @@ export function VisitorCounter() {
       try {
         const res = await fetch("/api/visitor-count")
         const data = await res.json()
-        if (data.count > 0) {
-          setCount(data.count)
-        }
+        setCount(data.count ?? 0)
+        setIsLoaded(true)
       } catch {
-        // Silently fail
+        setIsLoaded(true)
       }
     }
 
@@ -42,8 +41,8 @@ export function VisitorCounter() {
     }
   }, [])
 
-  // Don't show anything if count is 0 or null (db not configured)
-  if (!count) {
+  // Show only when loaded
+  if (!isLoaded) {
     return null
   }
 
@@ -53,7 +52,7 @@ export function VisitorCounter() {
       title="Liczba odwiedzin"
     >
       <Eye className="w-3 h-3" aria-hidden="true" />
-      <span className="tabular-nums">{count.toLocaleString("pl-PL")}</span>
+      <span className="tabular-nums">{(count ?? 0).toLocaleString("pl-PL")}</span>
     </div>
   )
 }
