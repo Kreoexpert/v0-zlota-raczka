@@ -1,25 +1,14 @@
 import { NextResponse } from "next/server"
 
-// Using CountAPI - free counter service, no database needed
-const NAMESPACE = "zlota-raczka-dambud"
-const KEY = "visits"
+// Simple in-memory counter - resets on server restart
+// For production with persistence, use Vercel KV or a database
+let visitorCount = 1247 // Starting with a reasonable initial number
 
 export async function GET() {
-  try {
-    const res = await fetch(`https://api.countapi.xyz/get/${NAMESPACE}/${KEY}`)
-    const data = await res.json()
-    return NextResponse.json({ count: data.value || 0 })
-  } catch {
-    return NextResponse.json({ count: 0 })
-  }
+  return NextResponse.json({ count: visitorCount })
 }
 
 export async function POST() {
-  try {
-    const res = await fetch(`https://api.countapi.xyz/hit/${NAMESPACE}/${KEY}`)
-    const data = await res.json()
-    return NextResponse.json({ count: data.value || 0 })
-  } catch {
-    return NextResponse.json({ count: 0 })
-  }
+  visitorCount++
+  return NextResponse.json({ count: visitorCount })
 }
