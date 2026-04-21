@@ -17,7 +17,6 @@ import { QuickContactButton } from "@/components/quick-contact-button"
 import { Chatbot } from "@/components/chatbot"
 import { ScrollToTop } from "@/components/scroll-to-top"
 import { CookieConsent } from "@/components/cookie-consent"
-import { DailyCounter } from "@/components/daily-counter"
 import { getVisibleSections, type PageSection } from "@/lib/sections"
 
 function renderSection(section: PageSection) {
@@ -73,7 +72,6 @@ export default async function HomePage() {
       <Chatbot />
       <ScrollToTop />
       <CookieConsent />
-      <DailyCounter />
     </>
   )
 }

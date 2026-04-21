@@ -549,7 +549,7 @@ export function JsonLd() {
     logo: "https://dambudteam.com/logo.png",
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+48453633382",
+      telephone: "+48531123661",
       contactType: "customer service",
       areaServed: "PL",
       availableLanguage: ["Polish"],

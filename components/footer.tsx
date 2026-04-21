@@ -73,11 +73,6 @@ export function Footer() {
             <h4 className="text-foreground font-semibold mb-4">Firma</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <Link href="/sklep" className="hover:text-foreground transition-colors">
-                  Sklep Erbauer
-                </Link>
-              </li>
-              <li>
                 <Link href="/#dlaczego-my" className="hover:text-foreground transition-colors">
                   Dlaczego my
                 </Link>
@@ -90,11 +85,6 @@ export function Footer() {
               <li>
                 <Link href="/#kontakt" className="hover:text-foreground transition-colors">
                   Kontakt
-                </Link>
-              </li>
-              <li>
-                <Link href="/sklep/regulamin" className="hover:text-foreground transition-colors">
-                  Regulamin Sklepu
                 </Link>
               </li>
               <li>

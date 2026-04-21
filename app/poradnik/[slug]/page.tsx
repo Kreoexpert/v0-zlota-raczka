@@ -245,10 +245,10 @@ export default async function BlogPostPage({ params }: PageProps) {
               Zadzwon do nas - chetnie pomozemy!
             </p>
             <PhoneLink
-              href="tel:+48453633382"
+              href="tel:+48531123661"
               className="inline-flex items-center justify-center px-6 py-3 bg-background text-foreground rounded-lg font-medium hover:bg-background/90 transition-colors"
             >
-              +48 453 633 382
+              +48 531 123 661
             </PhoneLink>
           </div>
         </section>

@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch"
 import { 
   Calendar, Clock, Plus, Trash2, Check, X, Phone, Mail, User, Lock, LogOut, 
-  ChevronLeft, ChevronRight, FileText, Star, Edit, Eye, Save, MessageSquare, Upload, ImageIcon, Loader2, ArrowLeft, Home, Layout
+  ChevronLeft, ChevronRight, FileText, Edit, Eye, Save, Upload, ImageIcon, Loader2, ArrowLeft, Home, Layout
 } from "lucide-react"
 import Link from "next/link"
 import { AdminSectionsTab } from "@/components/admin-sections-tab"
@@ -201,21 +201,6 @@ interface BlogPost {
   published_at: string | null
 }
 
-interface Review {
-  id: string
-  author_name: string
-  author_email: string
-  rating: number
-  title: string
-  content: string
-  service_type: string
-  is_verified: boolean
-  is_approved: boolean
-  is_featured: boolean
-  admin_response: string | null
-  created_at: string
-}
-
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [password, setPassword] = useState("")
@@ -223,7 +208,6 @@ export default function AdminPage() {
   const [slots, setSlots] = useState<AvailabilitySlot[]>([])
   const [bookings, setBookings] = useState<Booking[]>([])
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
-  const [reviews, setReviews] = useState<Review[]>([])
   const [loading, setLoading] = useState(false)
   const [currentMonth, setCurrentMonth] = useState(new Date())
   
@@ -244,10 +228,6 @@ export default function AdminPage() {
     tags: "",
     is_published: false
   })
-
-  // Review response form
-  const [respondingToReview, setRespondingToReview] = useState<string | null>(null)
-  const [adminResponse, setAdminResponse] = useState("")
 
   // Image upload
   const [uploadingImage, setUploadingImage] = useState(false)
@@ -273,7 +253,6 @@ export default function AdminPage() {
       fetchSlots()
       fetchBookings()
       fetchBlogPosts()
-      fetchReviews()
     }
   }, [isAuthenticated])
 
@@ -324,14 +303,7 @@ export default function AdminPage() {
     if (data) setBlogPosts(data)
   }
 
-  const fetchReviews = async () => {
-    const { data } = await supabase
-      .from("reviews")
-      .select("*")
-      .order("created_at", { ascending: false })
-    
-    if (data) setReviews(data)
-  }
+
 
   const addSlot = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -583,40 +555,6 @@ export default function AdminPage() {
     fetchBlogPosts()
   }
 
-  // Review functions
-  const toggleReviewApproved = async (id: string, currentStatus: boolean) => {
-    await supabase
-      .from("reviews")
-      .update({ is_approved: !currentStatus })
-      .eq("id", id)
-    fetchReviews()
-  }
-
-  const toggleReviewFeatured = async (id: string, currentStatus: boolean) => {
-    await supabase
-      .from("reviews")
-      .update({ is_featured: !currentStatus })
-      .eq("id", id)
-    fetchReviews()
-  }
-
-  const submitAdminResponse = async (reviewId: string) => {
-    await supabase
-      .from("reviews")
-      .update({ admin_response: adminResponse })
-      .eq("id", reviewId)
-    fetchReviews()
-    setRespondingToReview(null)
-    setAdminResponse("")
-  }
-
-  const deleteReview = async (id: string) => {
-    if (confirm("Czy na pewno chcesz usunac te opinie?")) {
-      await supabase.from("reviews").delete().eq("id", id)
-      fetchReviews()
-    }
-  }
-
   const formatDate = (dateStr: string) => {
     return new Date(dateStr).toLocaleDateString("pl-PL", {
       weekday: "long",
@@ -799,7 +737,6 @@ export default function AdminPage() {
   }
 
   const pendingBookings = bookings.filter(b => b.status === "pending")
-  const pendingReviews = reviews.filter(r => !r.is_approved)
 
   return (
     <div className="min-h-screen bg-background">
@@ -822,42 +759,23 @@ export default function AdminPage() {
       </header>
 
       <main className="container mx-auto px-4 py-8">
-        {(pendingBookings.length > 0 || pendingReviews.length > 0) && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            {pendingBookings.length > 0 && (
-              <Card className="border-yellow-500/50 bg-yellow-500/10">
-                <CardContent className="py-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-yellow-500/20 rounded-full flex items-center justify-center">
-                      <Clock className="h-5 w-5 text-yellow-500" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-yellow-400">
-                        {pendingBookings.length} {pendingBookings.length === 1 ? "rezerwacja oczekuje" : "rezerwacji oczekuje"}
-                      </p>
-                      <p className="text-sm text-muted-foreground">Przejdz do zakladki Rezerwacje</p>
-                    </div>
+        {pendingBookings.length > 0 && (
+          <div className="mb-6">
+            <Card className="border-yellow-500/50 bg-yellow-500/10">
+              <CardContent className="py-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-yellow-500/20 rounded-full flex items-center justify-center">
+                    <Clock className="h-5 w-5 text-yellow-500" />
                   </div>
-                </CardContent>
-              </Card>
-            )}
-            {pendingReviews.length > 0 && (
-              <Card className="border-blue-500/50 bg-blue-500/10">
-                <CardContent className="py-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center">
-                      <Star className="h-5 w-5 text-blue-500" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-blue-400">
-                        {pendingReviews.length} {pendingReviews.length === 1 ? "opinia oczekuje" : "opinii oczekuje"}
-                      </p>
-                      <p className="text-sm text-muted-foreground">Przejdz do zakladki Opinie</p>
-                    </div>
+                  <div>
+                    <p className="font-semibold text-yellow-400">
+                      {pendingBookings.length} {pendingBookings.length === 1 ? "rezerwacja oczekuje" : "rezerwacji oczekuje"}
+                    </p>
+                    <p className="text-sm text-muted-foreground">Przejdz do zakladki Rezerwacje</p>
                   </div>
-                </CardContent>
-              </Card>
-            )}
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
 
@@ -878,16 +796,7 @@ export default function AdminPage() {
               <FileText className="h-4 w-4 mr-1" />
               Blog
             </TabsTrigger>
-            <TabsTrigger value="reviews" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground relative">
-              <Star className="h-4 w-4 mr-1" />
-              Opinie
-              {pendingReviews.length > 0 && (
-                <span className="ml-1 px-1.5 py-0.5 bg-blue-500 rounded-full text-xs text-white font-bold">
-                  {pendingReviews.length}
-                </span>
-              )}
-</TabsTrigger>
-<TabsTrigger value="sections" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="sections" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
   <Layout className="h-4 w-4 mr-1" />
   Sekcje
 </TabsTrigger>
@@ -1473,177 +1382,6 @@ export default function AdminPage() {
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* OPINIE TAB */}
-          <TabsContent value="reviews" className="space-y-6">
-            <Card className="bg-card border-border">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Star className="h-5 w-5 text-primary" />
-                  Opinie klientow ({reviews.length})
-                </CardTitle>
-                <CardDescription>Zatwierdzaj i odpowiadaj na opinie</CardDescription>
-              </CardHeader>
-              <CardContent>
-                {reviews.length === 0 ? (
-                  <div className="text-center py-12 text-muted-foreground">
-                    <Star className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                    <p>Brak opinii</p>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {reviews.map((review) => (
-                      <div
-                        key={review.id}
-                        className={`border rounded-lg p-4 ${
-                          !review.is_approved
-                            ? "border-blue-500/50 bg-blue-500/5"
-                            : "border-border"
-                        }`}
-                      >
-                        <div className="space-y-3">
-                          <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <h3 className="font-semibold">{review.author_name}</h3>
-                                <div className="flex items-center gap-0.5">
-                                  {[...Array(5)].map((_, i) => (
-                                    <Star
-                                      key={i}
-                                      className={`h-4 w-4 ${
-                                        i < review.rating ? "fill-yellow-500 text-yellow-500" : "text-muted"
-                                      }`}
-                                    />
-                                  ))}
-                                </div>
-                                {review.is_approved ? (
-                                  <Badge variant="outline" className="bg-green-500/20 text-green-400 border-green-500/50">
-                                    Zatwierdzona
-                                  </Badge>
-                                ) : (
-                                  <Badge variant="outline" className="bg-blue-500/20 text-blue-400 border-blue-500/50">
-                                    Oczekuje
-                                  </Badge>
-                                )}
-                                {review.is_featured && (
-                                  <Badge variant="outline" className="bg-yellow-500/20 text-yellow-400 border-yellow-500/50">
-                                    Wyrozn.
-                                  </Badge>
-                                )}
-                              </div>
-                              {review.title && <p className="font-medium">{review.title}</p>}
-                              <p className="text-sm text-muted-foreground">{review.content}</p>
-                              {review.service_type && (
-                                <p className="text-xs text-muted-foreground">
-                                  Usluga: {review.service_type}
-                                </p>
-                              )}
-                              <p className="text-xs text-muted-foreground">
-                                {new Date(review.created_at).toLocaleString("pl-PL")}
-                              </p>
-                            </div>
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => toggleReviewApproved(review.id, review.is_approved)}
-                                className={`bg-transparent ${
-                                  review.is_approved 
-                                    ? "text-red-500 hover:bg-red-500/10" 
-                                    : "text-green-500 hover:bg-green-500/10"
-                                }`}
-                              >
-                                {review.is_approved ? (
-                                  <>
-                                    <X className="h-4 w-4 mr-1" />
-                                    Cofnij
-                                  </>
-                                ) : (
-                                  <>
-                                    <Check className="h-4 w-4 mr-1" />
-                                    Zatwierdz
-                                  </>
-                                )}
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => toggleReviewFeatured(review.id, review.is_featured)}
-                                className="bg-transparent"
-                              >
-                                <Star className={`h-4 w-4 mr-1 ${review.is_featured ? "fill-yellow-500 text-yellow-500" : ""}`} />
-                                {review.is_featured ? "Usun wyrozn." : "Wyroznij"}
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => {
-                                  setRespondingToReview(review.id)
-                                  setAdminResponse(review.admin_response || "")
-                                }}
-                                className="bg-transparent"
-                              >
-                                <MessageSquare className="h-4 w-4 mr-1" />
-                                Odpowiedz
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => deleteReview(review.id)}
-                                className="bg-transparent text-red-500 hover:bg-red-500/10"
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
-                            </div>
-                          </div>
-
-                          {review.admin_response && respondingToReview !== review.id && (
-                            <div className="mt-3 pl-4 border-l-2 border-primary/50 bg-primary/5 p-3 rounded-r-lg">
-                              <p className="text-xs font-semibold text-primary mb-1">Odpowiedz DAMBUD TEAM:</p>
-                              <p className="text-sm">{review.admin_response}</p>
-                            </div>
-                          )}
-
-                          {respondingToReview === review.id && (
-                            <div className="mt-3 space-y-2 p-3 bg-muted/50 rounded-lg">
-                              <Label htmlFor={`response-${review.id}`}>Twoja odpowiedz:</Label>
-                              <Textarea
-                                id={`response-${review.id}`}
-                                value={adminResponse}
-                                onChange={(e) => setAdminResponse(e.target.value)}
-                                placeholder="Dziekujemy za opinie..."
-                                className="bg-background border-border"
-                              />
-                              <div className="flex gap-2">
-                                <Button
-                                  size="sm"
-                                  onClick={() => submitAdminResponse(review.id)}
-                                >
-                                  <Save className="h-4 w-4 mr-1" />
-                                  Zapisz
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  onClick={() => {
-                                    setRespondingToReview(null)
-                                    setAdminResponse("")
-                                  }}
-                                  className="bg-transparent"
-                                >
-                                  Anuluj
-                                </Button>
-                              </div>
-                            </div>
-                          )}
                         </div>
                       </div>
                     ))}

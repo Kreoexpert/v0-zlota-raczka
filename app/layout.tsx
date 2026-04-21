@@ -3,9 +3,6 @@ import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/react"
 import Script from "next/script"
-import { CartProvider } from "@/components/shop/cart-provider"
-import { CompareProvider } from "@/components/shop/compare-provider"
-import { CompareBar } from "@/components/shop/compare-bar"
 import "./globals.css"
 
 const inter = Inter({ subsets: ["latin", "latin-ext"] })
@@ -304,12 +301,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
       </head>
       <body className={`font-sans antialiased overflow-x-hidden`}>
-        <CartProvider>
-          <CompareProvider>
-            {children}
-            <CompareBar />
-          </CompareProvider>
-        </CartProvider>
+        {children}
         <Analytics />
         
         {/* Google Analytics */}
