@@ -3,6 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Phone, MapPin, Mail } from "lucide-react"
+import { VisitorCounter } from "./visitor-counter"
 
 export function Footer() {
   return (
@@ -161,9 +162,12 @@ export function Footer() {
 
         {/* Bottom */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} DAMBUD TEAM Warszawa. Wszystkie prawa zastrzeżone.
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="text-sm text-muted-foreground">
+              © {new Date().getFullYear()} DAMBUD TEAM Warszawa. Wszystkie prawa zastrzeżone.
+            </p>
+            <VisitorCounter />
+          </div>
           <p className="text-sm text-muted-foreground">
             <span className="sr-only">Słowa kluczowe: </span>
             Usługi techniczne Warszawa · Hydraulik Warszawa · Elektryk Warszawa · DAMBUD TEAM
