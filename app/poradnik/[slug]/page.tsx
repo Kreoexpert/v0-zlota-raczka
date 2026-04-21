@@ -1,9 +1,8 @@
-import { Button } from "@/components/ui/button"
-import { createClient } from '@/lib/supabase/server'
+import { sql } from '@/lib/db'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, Calendar, Clock, User, BookOpen, Share2 } from 'lucide-react'
+import { ArrowLeft, Calendar, Clock, User, BookOpen } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
@@ -16,54 +15,92 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params
-  const supabase = await createClient()
 
-  const { data: post } = await supabase
-    .from('blog_posts')
-    .select('title, excerpt')
-    .eq('slug', slug)
-    .eq('is_published', true)
-    .single()
+  try {
+    const posts = await sql`
+      SELECT title, excerpt
+      FROM blog_posts
+      WHERE slug = ${slug} AND published = true
+      LIMIT 1
+    `
 
-  if (!post) {
+    if (!posts || posts.length === 0) {
+      return { title: 'Artykul nie znaleziony' }
+    }
+
+    const post = posts[0]
+    return {
+      title: `${post.title} | Poradnik DAMBUD TEAM`,
+      description: post.excerpt,
+    }
+  } catch {
     return { title: 'Artykul nie znaleziony' }
-  }
-
-  return {
-    title: `${post.title} | Poradnik DAMBUD TEAM`,
-    description: post.excerpt,
   }
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
-  const supabase = await createClient()
 
-  const { data: post } = await supabase
-    .from('blog_posts')
-    .select('*')
-    .eq('slug', slug)
-    .eq('is_published', true)
-    .single()
+  let post: {
+    id: string
+    slug: string
+    title: string
+    excerpt: string | null
+    content: string
+    cover_image: string | null
+    category: string | null
+    author: string | null
+    published_at: string | null
+    read_time: number | null
+    tags: string[] | null
+  } | null = null
+
+  try {
+    const posts = await sql`
+      SELECT 
+        id::text, slug, title, excerpt, content, 
+        image_url as cover_image, category, author,
+        created_at as published_at
+      FROM blog_posts
+      WHERE slug = ${slug} AND published = true
+      LIMIT 1
+    `
+
+    if (posts && posts.length > 0) {
+      post = posts[0] as typeof post
+    }
+  } catch (error) {
+    console.error('Error fetching post:', error)
+  }
 
   if (!post) {
     notFound()
   }
 
-  // Increment view count
-  await supabase
-    .from('blog_posts')
-    .update({ views: (post.views || 0) + 1 })
-    .eq('id', post.id)
-
   // Fetch related posts
-  const { data: relatedPosts } = await supabase
-    .from('blog_posts')
-    .select('id, title, slug, excerpt, cover_image, published_at')
-    .eq('is_published', true)
-    .eq('category', post.category)
-    .neq('id', post.id)
-    .limit(3)
+  let relatedPosts: Array<{
+    id: string
+    title: string
+    slug: string
+    excerpt: string | null
+    cover_image: string | null
+    published_at: string | null
+  }> = []
+
+  try {
+    if (post.category) {
+      relatedPosts = await sql`
+        SELECT 
+          id::text, title, slug, excerpt, 
+          image_url as cover_image, created_at as published_at
+        FROM blog_posts
+        WHERE published = true AND category = ${post.category} AND id != ${parseInt(post.id)}
+        LIMIT 3
+      `
+    }
+  } catch (error) {
+    console.error('Error fetching related posts:', error)
+  }
 
   return (
     <>
@@ -89,14 +126,16 @@ export default async function BlogPostPage({ params }: PageProps) {
               {/* Meta */}
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 {post.category && <Badge>{post.category}</Badge>}
-                <span className="flex items-center gap-1 text-sm text-muted-foreground">
-                  <Calendar className="w-4 h-4" />
-                  {new Date(post.published_at).toLocaleDateString('pl-PL', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                  })}
-                </span>
+                {post.published_at && (
+                  <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                    <Calendar className="w-4 h-4" />
+                    {new Date(post.published_at).toLocaleDateString('pl-PL', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </span>
+                )}
                 {post.read_time && (
                   <span className="flex items-center gap-1 text-sm text-muted-foreground">
                     <Clock className="w-4 h-4" />

@@ -1,6 +1,6 @@
 "use server"
 
-import { createClient } from "@/lib/supabase/server"
+import { sql } from "@/lib/db"
 
 interface OrderFormData {
   name: string
@@ -17,24 +17,25 @@ interface OrderFormData {
 
 export async function submitOrderForm(data: OrderFormData) {
   try {
-    const supabase = await createClient()
+    const description = `[Zamowienie z formularza]\nAdres: ${data.address}\nPilnosc: ${data.urgency}\nOrientacyjna kwota: ${data.totalEstimate}\n\n${data.message || "Brak dodatkowego opisu"}`
 
-    // Zapisz do bazy danych
-    const { error } = await supabase.from("bookings").insert({
-      customer_name: data.name,
-      customer_phone: data.phone,
-      customer_email: data.email || null,
-      service: data.services,
-      message: `[Zamowienie z formularza]\nAdres: ${data.address}\nPilnosc: ${data.urgency}\nOrientacyjna kwota: ${data.totalEstimate}\n\n${data.message || "Brak dodatkowego opisu"}`,
-      preferred_date: data.preferredDate || null,
-      preferred_time: data.preferredTime || null,
-      status: "pending",
-    })
-
-    if (error) {
-      console.error("Supabase error:", error)
-      return { success: false, error: "Nie udalo sie zapisac zamowienia." }
-    }
+    // Zapisz do bazy danych Neon
+    await sql`
+      INSERT INTO bookings (name, email, phone, address, city, service_type, description, preferred_date, preferred_time, urgency, status)
+      VALUES (
+        ${data.name}, 
+        ${data.email || null}, 
+        ${data.phone}, 
+        ${data.address},
+        'Warszawa',
+        ${data.services},
+        ${description},
+        ${data.preferredDate || null},
+        ${data.preferredTime || null},
+        ${data.urgency || 'normal'},
+        'pending'
+      )
+    `
 
     // Wyslij email z powiadomieniem
     try {

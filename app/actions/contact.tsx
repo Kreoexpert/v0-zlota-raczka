@@ -1,6 +1,6 @@
 "use server"
 
-import { createClient } from "@/lib/supabase/server"
+import { sql } from "@/lib/db"
 
 interface ContactFormData {
   name: string
@@ -12,8 +12,6 @@ interface ContactFormData {
 
 export async function submitContactForm(data: ContactFormData) {
   try {
-    const supabase = await createClient()
-
     const serviceLabels: Record<string, string> = {
       hydraulika: "Usługi hydrauliczne",
       elektryka: "Usługi elektryczne",
@@ -26,19 +24,11 @@ export async function submitContactForm(data: ContactFormData) {
 
     const serviceLabel = serviceLabels[data.service] || data.service
 
-    // Zapisz do bazy danych
-    const { error } = await supabase.from("contact_submissions").insert({
-      name: data.name,
-      phone: data.phone,
-      email: data.email || null,
-      service: serviceLabel,
-      message: data.message,
-    })
-
-    if (error) {
-      console.error("Supabase error:", error)
-      return { success: false, error: "Nie udało się zapisać wiadomości." }
-    }
+    // Zapisz do bazy danych Neon
+    await sql`
+      INSERT INTO contact_submissions (name, phone, email, message)
+      VALUES (${data.name}, ${data.phone}, ${data.email || null}, ${`[${serviceLabel}] ${data.message}`})
+    `
 
     // Wyślij email z powiadomieniem
     try {

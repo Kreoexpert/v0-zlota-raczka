@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Phone, User, ShoppingBag, Calculator, Wrench } from "lucide-react"
+import { Phone, ShoppingBag, Calculator, Wrench } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
@@ -17,9 +17,8 @@ const navLinks = [
 ]
 
 const quickLinks = [
-  { href: "/strefa-klienta", label: "Strefa klienta", icon: User },
-  { href: "/program-lojalnosciowy", label: "Program lojalnosciowy", icon: ShoppingBag },
   { href: "/dla-firm", label: "Dla firm", icon: Wrench },
+  { href: "/cennik", label: "Cennik", icon: ShoppingBag },
   { href: "https://livinghome-plytki.pl/", label: "Polecam", icon: ShoppingBag, external: true },
 ]
 

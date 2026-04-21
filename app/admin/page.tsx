@@ -2,7 +2,6 @@
 
 import React from "react"
 import { useState, useEffect, useRef, useCallback } from "react"
-import { createBrowserClient } from "@supabase/ssr"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -18,6 +17,20 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { AdminSectionsTab } from "@/components/admin-sections-tab"
+import {
+  getAvailabilitySlots,
+  addAvailabilitySlot,
+  addMultipleSlots,
+  deleteAvailabilitySlot,
+  toggleSlotAvailability,
+  getBookings,
+  updateBookingStatus,
+  getBlogPosts,
+  createBlogPost,
+  updateBlogPost,
+  deleteBlogPost,
+  toggleBlogPostPublished,
+} from "@/app/actions/admin"
 
 const ADMIN_PASSWORD = "1.Kuba1212"
 
@@ -39,7 +52,6 @@ const DebouncedTextarea = React.memo(function DebouncedTextarea({
   const onChangeRef = useRef(onChange)
   const localValueRef = useRef(localValue)
   
-  // Keep refs updated
   useEffect(() => {
     onChangeRef.current = onChange
   }, [onChange])
@@ -48,9 +60,7 @@ const DebouncedTextarea = React.memo(function DebouncedTextarea({
     localValueRef.current = localValue
   }, [localValue])
 
-  // Sync local value when external value changes (e.g., when editing a post or form reset)
   useEffect(() => {
-    // Only sync if we're not currently typing (no pending timeout)
     if (!timeoutRef.current && value !== localValue) {
       setLocalValue(value)
     }
@@ -70,18 +80,15 @@ const DebouncedTextarea = React.memo(function DebouncedTextarea({
     }, delay)
   }, [delay])
 
-  // Flush pending changes on blur - critical for mobile!
   const handleBlur = useCallback((e: React.FocusEvent<HTMLTextAreaElement>) => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current)
       timeoutRef.current = null
     }
-    // Immediately sync the current local value
     onChangeRef.current(localValueRef.current)
     onBlur?.(e)
   }, [onBlur])
 
-  // Cleanup timeout on unmount
   useEffect(() => {
     return () => {
       if (timeoutRef.current) {
@@ -111,7 +118,6 @@ const DebouncedInput = React.memo(function DebouncedInput({
   const onChangeRef = useRef(onChange)
   const localValueRef = useRef(localValue)
   
-  // Keep refs updated
   useEffect(() => {
     onChangeRef.current = onChange
   }, [onChange])
@@ -120,7 +126,6 @@ const DebouncedInput = React.memo(function DebouncedInput({
     localValueRef.current = localValue
   }, [localValue])
 
-  // Sync local value when external value changes
   useEffect(() => {
     if (!timeoutRef.current && value !== localValue) {
       setLocalValue(value)
@@ -141,13 +146,11 @@ const DebouncedInput = React.memo(function DebouncedInput({
     }, delay)
   }, [delay])
 
-  // Flush pending changes on blur - critical for mobile!
   const handleBlur = useCallback((e: React.FocusEvent<HTMLInputElement>) => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current)
       timeoutRef.current = null
     }
-    // Immediately sync the current local value
     onChangeRef.current(localValueRef.current)
     onBlur?.(e)
   }, [onBlur])
@@ -173,7 +176,6 @@ interface AvailabilitySlot {
 
 interface Booking {
   id: string
-  slot_id: string
   customer_name: string
   customer_phone: string
   customer_email: string
@@ -181,7 +183,8 @@ interface Booking {
   message: string
   status: string
   created_at: string
-  availability_slots?: AvailabilitySlot
+  preferred_date?: string
+  preferred_time?: string
 }
 
 interface BlogPost {
@@ -229,17 +232,9 @@ export default function AdminPage() {
     is_published: false
   })
 
-  // Image upload
-  const [uploadingImage, setUploadingImage] = useState(false)
-  
   // Form submission feedback
   const [saveError, setSaveError] = useState<string | null>(null)
   const [saveSuccess, setSaveSuccess] = useState(false)
-
-  const supabase = createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  )
 
   useEffect(() => {
     const auth = sessionStorage.getItem("admin_auth")
@@ -273,48 +268,25 @@ export default function AdminPage() {
   }
 
   const fetchSlots = async () => {
-    const { data } = await supabase
-      .from("availability_slots")
-      .select("*")
-      .order("date", { ascending: true })
-      .order("start_time", { ascending: true })
-    
-    if (data) setSlots(data)
+    const { data } = await getAvailabilitySlots()
+    if (data) setSlots(data as AvailabilitySlot[])
   }
 
   const fetchBookings = async () => {
-    const { data } = await supabase
-      .from("bookings")
-      .select("*, availability_slots(*)")
-      .order("created_at", { ascending: false })
-    
-    if (data) setBookings(data)
+    const { data } = await getBookings()
+    if (data) setBookings(data as Booking[])
   }
 
   const fetchBlogPosts = async () => {
-    const { data, error } = await supabase
-      .from("blog_posts")
-      .select("*")
-      .order("created_at", { ascending: false })
-    
-    if (error) {
-      console.error("[v0] fetchBlogPosts error:", error)
-    }
-    if (data) setBlogPosts(data)
+    const { data } = await getBlogPosts()
+    if (data) setBlogPosts(data as BlogPost[])
   }
-
-
 
   const addSlot = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     
-    const { error } = await supabase.from("availability_slots").insert({
-      date: newSlotDate,
-      start_time: newSlotStartTime,
-      end_time: newSlotEndTime,
-      is_available: true,
-    })
+    const { error } = await addAvailabilitySlot(newSlotDate, newSlotStartTime, newSlotEndTime)
 
     if (!error) {
       fetchSlots()
@@ -325,59 +297,27 @@ export default function AdminPage() {
     setLoading(false)
   }
 
-  const addMultipleSlots = async () => {
+  const handleAddMultipleSlots = async () => {
     if (!newSlotDate) return
     setLoading(true)
-
-    const timeSlots = [
-      { start: "08:00", end: "10:00" },
-      { start: "10:00", end: "12:00" },
-      { start: "12:00", end: "14:00" },
-      { start: "14:00", end: "16:00" },
-      { start: "16:00", end: "18:00" },
-    ]
-
-    const slotsToInsert = timeSlots.map(slot => ({
-      date: newSlotDate,
-      start_time: slot.start,
-      end_time: slot.end,
-      is_available: true,
-    }))
-
-    await supabase.from("availability_slots").insert(slotsToInsert)
+    await addMultipleSlots(newSlotDate)
     fetchSlots()
     setNewSlotDate("")
     setLoading(false)
   }
 
   const deleteSlot = async (id: string) => {
-    await supabase.from("availability_slots").delete().eq("id", id)
+    await deleteAvailabilitySlot(id)
     fetchSlots()
   }
 
-  const toggleSlotAvailability = async (id: string, currentStatus: boolean) => {
-    await supabase
-      .from("availability_slots")
-      .update({ is_available: !currentStatus })
-      .eq("id", id)
+  const handleToggleSlotAvailability = async (id: string, currentStatus: boolean) => {
+    await toggleSlotAvailability(id, currentStatus)
     fetchSlots()
   }
 
-  const updateBookingStatus = async (id: string, status: string, slotId: string) => {
-    await supabase.from("bookings").update({ status }).eq("id", id)
-    
-    if (status === "confirmed") {
-      await supabase
-        .from("availability_slots")
-        .update({ is_available: false })
-        .eq("id", slotId)
-    } else if (status === "cancelled") {
-      await supabase
-        .from("availability_slots")
-        .update({ is_available: true })
-        .eq("id", slotId)
-    }
-    
+  const handleUpdateBookingStatus = async (id: string, status: string) => {
+    await updateBookingStatus(id, status)
     fetchBookings()
     fetchSlots()
   }
@@ -441,7 +381,6 @@ export default function AdminPage() {
     setSaveSuccess(false)
     setLoading(true)
 
-    // Walidacja - upewnij sie ze pola sa wypelnione
     if (!postForm.title.trim()) {
       setSaveError("Tytul jest wymagany")
       setLoading(false)
@@ -458,65 +397,29 @@ export default function AdminPage() {
       return
     }
 
-    const now = new Date().toISOString()
-
     try {
-      if (editingPost) {
-        // Przy edycji - nie nadpisuj created_at, a published_at tylko gdy zmienia się status na opublikowany
-        const updateData: Record<string, unknown> = {
-          title: postForm.title.trim(),
-          slug: postForm.slug.trim(),
-          excerpt: postForm.excerpt.trim(),
-          content: postForm.content.trim(),
-          cover_image: postForm.cover_image || null,
-          category: postForm.category,
-          tags: postForm.tags.split(",").map(t => t.trim()).filter(Boolean),
-          is_published: postForm.is_published,
-          updated_at: now
-        }
-        
-        // Ustaw published_at tylko gdy post jest publikowany po raz pierwszy
-        if (postForm.is_published && !editingPost.published_at) {
-          updateData.published_at = now
-        } else if (!postForm.is_published) {
-          updateData.published_at = null
-        }
-        // Jeśli post był już opublikowany i nadal jest - nie zmieniaj published_at
+      const postData = {
+        title: postForm.title.trim(),
+        slug: postForm.slug.trim(),
+        excerpt: postForm.excerpt.trim(),
+        content: postForm.content.trim(),
+        cover_image: postForm.cover_image || "",
+        category: postForm.category,
+        tags: postForm.tags.split(",").map(t => t.trim()).filter(Boolean),
+        is_published: postForm.is_published,
+      }
 
-        const { error } = await supabase
-          .from("blog_posts")
-          .update(updateData)
-          .eq("id", editingPost.id)
-        
+      if (editingPost) {
+        const { error } = await updateBlogPost(editingPost.id, postData)
         if (error) {
-          console.error("[v0] Supabase update error:", error)
-          setSaveError(`Blad zapisu: ${error.message}`)
+          setSaveError(`Blad zapisu: ${error}`)
           setLoading(false)
           return
         }
       } else {
-        // Przy tworzeniu nowego posta - ustaw created_at i published_at
-        const insertData = {
-          title: postForm.title.trim(),
-          slug: postForm.slug.trim(),
-          excerpt: postForm.excerpt.trim(),
-          content: postForm.content.trim(),
-          cover_image: postForm.cover_image || null,
-          category: postForm.category,
-          tags: postForm.tags.split(",").map(t => t.trim()).filter(Boolean),
-          is_published: postForm.is_published,
-          created_at: now,
-          updated_at: now,
-          published_at: postForm.is_published ? now : null
-        }
-
-        const { error } = await supabase
-          .from("blog_posts")
-          .insert(insertData)
-        
+        const { error } = await createBlogPost(postData)
         if (error) {
-          console.error("[v0] Supabase insert error:", error)
-          setSaveError(`Blad zapisu: ${error.message}`)
+          setSaveError(`Blad zapisu: ${error}`)
           setLoading(false)
           return
         }
@@ -526,7 +429,6 @@ export default function AdminPage() {
       fetchBlogPosts()
       resetPostForm()
       
-      // Ukryj komunikat sukcesu po 3 sekundach
       setTimeout(() => setSaveSuccess(false), 3000)
     } catch (err) {
       console.error("[v0] Save post error:", err)
@@ -536,22 +438,15 @@ export default function AdminPage() {
     }
   }
 
-  const deletePost = async (id: string) => {
+  const handleDeletePost = async (id: string) => {
     if (confirm("Czy na pewno chcesz usunac ten post?")) {
-      await supabase.from("blog_posts").delete().eq("id", id)
+      await deleteBlogPost(id)
       fetchBlogPosts()
     }
   }
 
-  const togglePostPublished = async (id: string, currentStatus: boolean) => {
-    await supabase
-      .from("blog_posts")
-      .update({ 
-        is_published: !currentStatus,
-        published_at: !currentStatus ? new Date().toISOString() : null,
-        updated_at: new Date().toISOString()
-      })
-      .eq("id", id)
+  const handleTogglePostPublished = async (id: string, currentStatus: boolean) => {
+    await toggleBlogPostPublished(id, currentStatus)
     fetchBlogPosts()
   }
 
@@ -565,7 +460,7 @@ export default function AdminPage() {
   }
 
   const formatTime = (timeStr: string) => {
-    return timeStr.slice(0, 5)
+    return timeStr?.slice(0, 5) || ""
   }
 
   const getStatusBadge = (status: string) => {
@@ -629,9 +524,7 @@ export default function AdminPage() {
             alt="Fachowiec przy pracy"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          {/* Dark overlay with gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
-          {/* Text overlay */}
           <div className="relative z-10 p-10 pb-14 w-full">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-lg bg-primary/90 flex items-center justify-center">
@@ -651,7 +544,6 @@ export default function AdminPage() {
 
         {/* Right side - Login form */}
         <div className="flex-1 flex flex-col bg-background min-h-screen lg:min-h-0">
-          {/* Mobile background image */}
           <div className="relative lg:hidden h-48 overflow-hidden">
             <img
               src="/images/admin-bg.jpg"
@@ -670,7 +562,6 @@ export default function AdminPage() {
             </div>
           </div>
 
-          {/* Desktop back link */}
           <div className="hidden lg:block p-6">
             <Link
               href="/"
@@ -681,10 +572,8 @@ export default function AdminPage() {
             </Link>
           </div>
 
-          {/* Login form centered */}
           <div className="flex-1 flex items-center justify-center px-6 py-8 lg:py-0">
             <div className="w-full max-w-sm">
-              {/* Mobile branding */}
               <div className="lg:hidden flex items-center gap-3 mb-6">
                 <div className="w-9 h-9 rounded-lg bg-primary/90 flex items-center justify-center">
                   <Home className="h-4 w-4 text-primary-foreground" />
@@ -797,10 +686,10 @@ export default function AdminPage() {
               Blog
             </TabsTrigger>
             <TabsTrigger value="sections" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-  <Layout className="h-4 w-4 mr-1" />
-  Sekcje
-</TabsTrigger>
-</TabsList>
+              <Layout className="h-4 w-4 mr-1" />
+              Sekcje
+            </TabsTrigger>
+          </TabsList>
 
           {/* TERMINY TAB */}
           <TabsContent value="slots" className="space-y-6">
@@ -860,7 +749,7 @@ export default function AdminPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      onClick={addMultipleSlots}
+                      onClick={handleAddMultipleSlots}
                       disabled={loading || !newSlotDate}
                       className="bg-transparent"
                     >
@@ -930,7 +819,7 @@ export default function AdminPage() {
                                     <Button
                                       variant="ghost"
                                       size="icon"
-                                      onClick={() => toggleSlotAvailability(slot.id, slot.is_available)}
+                                      onClick={() => handleToggleSlotAvailability(slot.id, slot.is_available)}
                                       className={`h-8 w-8 ${slot.is_available ? "hover:bg-red-500/20" : "hover:bg-green-500/20"}`}
                                       title={slot.is_available ? "Oznacz jako niedostepny" : "Oznacz jako dostepny"}
                                     >
@@ -1015,15 +904,17 @@ export default function AdminPage() {
                                 )}
                               </div>
 
-                              {booking.availability_slots && (
+                              {booking.preferred_date && (
                                 <div className="flex items-center gap-2 text-sm bg-muted/50 px-3 py-2 rounded-lg w-fit">
                                   <Calendar className="h-4 w-4 text-primary" />
-                                  <span>{formatDate(booking.availability_slots.date)}</span>
-                                  <span className="text-muted-foreground">|</span>
-                                  <Clock className="h-4 w-4 text-primary" />
-                                  <span>
-                                    {formatTime(booking.availability_slots.start_time)} - {formatTime(booking.availability_slots.end_time)}
-                                  </span>
+                                  <span>{formatDate(booking.preferred_date)}</span>
+                                  {booking.preferred_time && (
+                                    <>
+                                      <span className="text-muted-foreground">|</span>
+                                      <Clock className="h-4 w-4 text-primary" />
+                                      <span>{booking.preferred_time}</span>
+                                    </>
+                                  )}
                                 </div>
                               )}
 
@@ -1044,7 +935,7 @@ export default function AdminPage() {
                             {booking.status === "pending" && (
                               <div className="flex gap-2 md:flex-col">
                                 <Button
-                                  onClick={() => updateBookingStatus(booking.id, "confirmed", booking.slot_id)}
+                                  onClick={() => handleUpdateBookingStatus(booking.id, "confirmed")}
                                   className="flex-1 md:flex-none bg-green-600 hover:bg-green-700"
                                 >
                                   <Check className="h-4 w-4 mr-2" />
@@ -1052,18 +943,15 @@ export default function AdminPage() {
                                 </Button>
                                 <Button
                                   variant="outline"
-                                  onClick={() => updateBookingStatus(booking.id, "cancelled", booking.slot_id)}
+                                  onClick={() => handleUpdateBookingStatus(booking.id, "cancelled")}
                                   className="flex-1 md:flex-none bg-transparent border-red-500/50 text-red-500 hover:bg-red-500/10"
                                 >
                                   <X className="h-4 w-4 mr-2" />
-                                  Odrzuc
+                                  Anuluj
                                 </Button>
                               </div>
                             )}
                           </div>
-                        </div>
-                        <div className="bg-muted/30 px-4 py-2 text-xs text-muted-foreground border-t border-border">
-                          Utworzono: {new Date(booking.created_at).toLocaleString("pl-PL")}
                         </div>
                       </div>
                     ))}
@@ -1075,29 +963,28 @@ export default function AdminPage() {
 
           {/* BLOG TAB */}
           <TabsContent value="blog" className="space-y-6">
-            <Card className="bg-card border-border">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  {editingPost ? <Edit className="h-5 w-5 text-primary" /> : <Plus className="h-5 w-5 text-primary" />}
-                  {editingPost ? "Edytuj post" : "Dodaj nowy post"}
-                </CardTitle>
-                <CardDescription>
-                  {editingPost ? "Edytuj istniejacy wpis na blogu" : "Utworz nowy wpis na blogu/poradniku"}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={savePost} className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Blog form */}
+              <Card className="bg-card border-border">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    {editingPost ? <Edit className="h-5 w-5 text-primary" /> : <Plus className="h-5 w-5 text-primary" />}
+                    {editingPost ? "Edytuj post" : "Nowy post"}
+                  </CardTitle>
+                  <CardDescription>
+                    {editingPost ? "Edytuj istniejacy artykul" : "Dodaj nowy artykul na bloga"}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <form onSubmit={savePost} className="space-y-4">
                     <div className="space-y-2">
                       <Label htmlFor="title">Tytul</Label>
                       <DebouncedInput
                         id="title"
                         value={postForm.title}
-                        onChange={(value) => handleTitleChange(value)}
+                        onChange={handleTitleChange}
                         placeholder="Tytul artykulu"
                         className="bg-background border-border"
-                        required
-                        delay={200}
                       />
                     </div>
                     <div className="space-y-2">
@@ -1105,293 +992,190 @@ export default function AdminPage() {
                       <DebouncedInput
                         id="slug"
                         value={postForm.slug}
-                        onChange={(value) => setPostForm(prev => ({ ...prev, slug: value }))}
+                        onChange={(slug) => setPostForm(prev => ({ ...prev, slug }))}
                         placeholder="tytul-artykulu"
                         className="bg-background border-border"
-                        required
-                        delay={200}
                       />
                     </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="category">Kategoria</Label>
-                      <Select 
-                        value={postForm.category} 
-                        onValueChange={(value) => setPostForm(prev => ({ ...prev, category: value }))}
-                      >
-                        <SelectTrigger className="bg-background border-border">
-                          <SelectValue placeholder="Wybierz kategorie" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="hydraulika">Hydraulika</SelectItem>
-                          <SelectItem value="elektryka">Elektryka</SelectItem>
-                          <SelectItem value="remonty">Remonty</SelectItem>
-                          <SelectItem value="ogrzewanie">Ogrzewanie</SelectItem>
-                          <SelectItem value="porady">Porady</SelectItem>
-                          <SelectItem value="poradnik">Poradnik</SelectItem>
-                          <SelectItem value="aktualnosci">Aktualnosci</SelectItem>
-                          <SelectItem value="realizacje">Realizacje</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="tags">Tagi (oddzielone przecinkami)</Label>
-                      <DebouncedInput
-                        id="tags"
-                        value={postForm.tags}
-                        onChange={(value) => setPostForm(prev => ({ ...prev, tags: value }))}
-                        placeholder="hydraulika, porady, zima"
-                        className="bg-background border-border"
-                        delay={150}
+                      <Label htmlFor="excerpt">Zajawka</Label>
+                      <DebouncedTextarea
+                        id="excerpt"
+                        value={postForm.excerpt}
+                        onChange={(excerpt) => setPostForm(prev => ({ ...prev, excerpt }))}
+                        placeholder="Krotki opis artykulu..."
+                        className="bg-background border-border min-h-[80px]"
                       />
                     </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label>Obrazek glowny (opcjonalnie)</Label>
-                    <div className="flex flex-col gap-3">
-                      {postForm.cover_image && (
-                        <div className="relative w-full max-w-md">
-                          <img 
-                            src={postForm.cover_image || "/placeholder.svg"} 
-                            alt="Podglad obrazka" 
-                            className="w-full h-40 object-cover rounded-lg border border-border"
-                          />
-                          <Button
-                            type="button"
-                            variant="destructive"
-                            size="icon"
-                            className="absolute top-2 right-2 h-8 w-8"
-                            onClick={() => setPostForm(prev => ({ ...prev, cover_image: "" }))}
-                          >
-                            <X className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      )}
-                      <div className="flex gap-2">
-                        <label className="flex-1">
-                          <input
-                            type="file"
-                            accept="image/*"
-                            className="hidden"
-                            onChange={async (e) => {
-                              const file = e.target.files?.[0]
-                              if (!file) return
-                              
-                              setUploadingImage(true)
-                              try {
-                                const formData = new FormData()
-                                formData.append('file', file)
-                                
-                                const response = await fetch('/api/upload', {
-                                  method: 'POST',
-                                  body: formData,
-                                })
-                                
-                                if (response.ok) {
-                                  const { url } = await response.json()
-                                  setPostForm(prev => ({ ...prev, cover_image: url }))
-                                } else {
-                                  alert('Blad podczas uploadu obrazka')
-                                }
-                              } catch (err) {
-                                console.error('Upload error:', err)
-                                alert('Blad podczas uploadu obrazka')
-                              } finally {
-                                setUploadingImage(false)
-                              }
-                            }}
-                          />
-                          <div className={`flex items-center justify-center gap-2 px-4 py-2 border border-dashed border-border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors ${uploadingImage ? 'opacity-50 pointer-events-none' : ''}`}>
-                            {uploadingImage ? (
-                              <>
-                                <Loader2 className="h-4 w-4 animate-spin" />
-                                <span>Wysylanie...</span>
-                              </>
-                            ) : (
-                              <>
-                                <Upload className="h-4 w-4" />
-                                <span>Wybierz plik z komputera</span>
-                              </>
-                            )}
-                          </div>
-                        </label>
-                      </div>
-                      <p className="text-xs text-muted-foreground">
-                        Lub wklej URL obrazka:
-                      </p>
+                    <div className="space-y-2">
+                      <Label htmlFor="content">Tresc</Label>
+                      <DebouncedTextarea
+                        id="content"
+                        value={postForm.content}
+                        onChange={(content) => setPostForm(prev => ({ ...prev, content }))}
+                        placeholder="Pelna tresc artykulu..."
+                        className="bg-background border-border min-h-[200px]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="cover_image">URL obrazka</Label>
                       <DebouncedInput
                         id="cover_image"
                         value={postForm.cover_image}
-                        onChange={(value) => setPostForm(prev => ({ ...prev, cover_image: value }))}
-                        placeholder="https://example.com/image.jpg"
+                        onChange={(cover_image) => setPostForm(prev => ({ ...prev, cover_image }))}
+                        placeholder="https://..."
                         className="bg-background border-border"
-                        delay={300}
                       />
                     </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="excerpt">Krotki opis (zajawka)</Label>
-                    <DebouncedTextarea
-                      id="excerpt"
-                      value={postForm.excerpt}
-                      onChange={(value) => setPostForm(prev => ({ ...prev, excerpt: value }))}
-                      placeholder="Krotki opis artykulu wyswietlany na liscie..."
-                      className="bg-background border-border h-20"
-                      delay={150}
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="content">Tresc (Markdown)</Label>
-                    <DebouncedTextarea
-                      id="content"
-                      value={postForm.content}
-                      onChange={(value) => setPostForm(prev => ({ ...prev, content: value }))}
-                      placeholder="# Naglowek&#10;&#10;Tresc artykulu...&#10;&#10;## Podnaglowek&#10;&#10;- punkt 1&#10;- punkt 2"
-                      className="bg-background border-border min-h-[300px] font-mono text-sm"
-                      required
-                      delay={150}
-                    />
-                    <p className="text-xs text-muted-foreground">
-                      Mozesz uzywac Markdown: # naglowki, **pogrubienie**, *kursywa*, - listy, [link](url)
-                    </p>
-                  </div>
-
-                  {/* Komunikaty o bledach/sukcesie */}
-                  {saveError && (
-                    <div className="p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-400">
-                      <p className="font-semibold">Blad!</p>
-                      <p className="text-sm">{saveError}</p>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="category">Kategoria</Label>
+                        <Select
+                          value={postForm.category}
+                          onValueChange={(category) => setPostForm(prev => ({ ...prev, category }))}
+                        >
+                          <SelectTrigger className="bg-background border-border">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="hydraulika">Hydraulika</SelectItem>
+                            <SelectItem value="elektryka">Elektryka</SelectItem>
+                            <SelectItem value="remonty">Remonty</SelectItem>
+                            <SelectItem value="ogrzewanie">Ogrzewanie</SelectItem>
+                            <SelectItem value="porady">Porady</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="tags">Tagi (oddzielone przecinkami)</Label>
+                        <DebouncedInput
+                          id="tags"
+                          value={postForm.tags}
+                          onChange={(tags) => setPostForm(prev => ({ ...prev, tags }))}
+                          placeholder="tag1, tag2, tag3"
+                          className="bg-background border-border"
+                        />
+                      </div>
                     </div>
-                  )}
-                  {saveSuccess && (
-                    <div className="p-4 bg-green-500/20 border border-green-500/50 rounded-lg text-green-400">
-                      <p className="font-semibold">Sukces!</p>
-                      <p className="text-sm">Post zostal zapisany pomyslnie.</p>
-                    </div>
-                  )}
-
-                  <div className="flex flex-col gap-4 pt-4 border-t border-border">
                     <div className="flex items-center gap-2">
                       <Switch
                         id="is_published"
                         checked={postForm.is_published}
-                        onCheckedChange={(checked) => setPostForm(prev => ({ ...prev, is_published: checked }))}
+                        onCheckedChange={(is_published) => setPostForm(prev => ({ ...prev, is_published }))}
                       />
-                      <Label htmlFor="is_published">Opublikowany</Label>
+                      <Label htmlFor="is_published">Opublikuj od razu</Label>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2">
+
+                    {saveError && (
+                      <div className="flex items-center gap-2 text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
+                        <X className="h-4 w-4 shrink-0" />
+                        {saveError}
+                      </div>
+                    )}
+
+                    {saveSuccess && (
+                      <div className="flex items-center gap-2 text-sm text-green-400 bg-green-500/10 border border-green-500/20 rounded-lg px-3 py-2">
+                        <Check className="h-4 w-4 shrink-0" />
+                        Post zapisany pomyslnie!
+                      </div>
+                    )}
+
+                    <div className="flex gap-2">
+                      <Button type="submit" disabled={loading} className="flex-1">
+                        {loading ? (
+                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        ) : (
+                          <Save className="h-4 w-4 mr-2" />
+                        )}
+                        {editingPost ? "Zapisz zmiany" : "Dodaj post"}
+                      </Button>
                       {editingPost && (
                         <Button type="button" variant="outline" onClick={resetPostForm} className="bg-transparent">
                           Anuluj
                         </Button>
                       )}
-                      <Button type="submit" disabled={loading} className="flex-1 md:flex-none min-h-[44px]">
-                        {loading ? (
-                          <>
-                            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                            Zapisywanie...
-                          </>
-                        ) : (
-                          <>
-                            <Save className="h-4 w-4 mr-2" />
-                            {editingPost ? "Zapisz zmiany" : "Utworz post"}
-                          </>
-                        )}
-                      </Button>
                     </div>
-                  </div>
-                </form>
-              </CardContent>
-            </Card>
+                  </form>
+                </CardContent>
+              </Card>
 
-            <Card className="bg-card border-border">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-primary" />
-                  Lista postow ({blogPosts.length})
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {blogPosts.length === 0 ? (
-                  <div className="text-center py-12 text-muted-foreground">
-                    <FileText className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                    <p>Brak postow</p>
-                    <p className="text-sm">Dodaj pierwszy post powyzej</p>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    {blogPosts.map((post) => (
-                      <div
-                        key={post.id}
-                        className="border border-border rounded-lg p-4 hover:bg-muted/50 transition-colors"
-                      >
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                          <div className="space-y-1 flex-1">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="font-semibold">{post.title}</h3>
-                              {getCategoryBadge(post.category)}
-                              {post.is_published ? (
-                                <Badge variant="outline" className="bg-green-500/20 text-green-400 border-green-500/50">
-                                  Opublikowany
+              {/* Blog posts list */}
+              <Card className="bg-card border-border">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <FileText className="h-5 w-5 text-primary" />
+                    Lista postow
+                  </CardTitle>
+                  <CardDescription>{blogPosts.length} postow</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {blogPosts.length === 0 ? (
+                    <div className="text-center py-12 text-muted-foreground">
+                      <FileText className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                      <p>Brak postow</p>
+                      <p className="text-sm">Dodaj pierwszy post</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {blogPosts.map((post) => (
+                        <div
+                          key={post.id}
+                          className="border border-border rounded-lg p-4 hover:bg-muted/50 transition-colors"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 mb-1">
+                                <h3 className="font-medium truncate">{post.title}</h3>
+                                {getCategoryBadge(post.category)}
+                              </div>
+                              <p className="text-sm text-muted-foreground truncate">{post.excerpt}</p>
+                              <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
+                                <span>{new Date(post.created_at).toLocaleDateString("pl-PL")}</span>
+                                <Badge variant={post.is_published ? "default" : "secondary"} className="text-xs">
+                                  {post.is_published ? "Opublikowany" : "Szkic"}
                                 </Badge>
-                              ) : (
-                                <Badge variant="outline" className="bg-gray-500/20 text-gray-400 border-gray-500/50">
-                                  Szkic
-                                </Badge>
-                              )}
+                              </div>
                             </div>
-                            <p className="text-sm text-muted-foreground line-clamp-1">{post.excerpt}</p>
-                            <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                              <span className="flex items-center gap-1">
-                                <Eye className="h-3 w-3" />
-                                {post.views_count} wyswietl.
-                              </span>
-                              <span>
-                                {new Date(post.created_at).toLocaleDateString("pl-PL")}
-                              </span>
+                            <div className="flex items-center gap-1">
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => handleTogglePostPublished(post.id, post.is_published)}
+                                className="h-8 w-8"
+                                title={post.is_published ? "Cofnij publikacje" : "Opublikuj"}
+                              >
+                                <Eye className={`h-4 w-4 ${post.is_published ? "text-green-500" : "text-muted-foreground"}`} />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => editPost(post)}
+                                className="h-8 w-8"
+                                title="Edytuj"
+                              >
+                                <Edit className="h-4 w-4" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => handleDeletePost(post.id)}
+                                className="h-8 w-8 hover:bg-red-500/20"
+                                title="Usun"
+                              >
+                                <Trash2 className="h-4 w-4 text-red-500" />
+                              </Button>
                             </div>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => togglePostPublished(post.id, post.is_published)}
-                              className="bg-transparent"
-                            >
-                              {post.is_published ? "Ukryj" : "Publikuj"}
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => editPost(post)}
-                              className="bg-transparent"
-                            >
-                              <Edit className="h-4 w-4" />
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => deletePost(post.id)}
-                              className="bg-transparent text-red-500 hover:bg-red-500/10"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
                           </div>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
           </TabsContent>
 
-          {/* Sections Tab */}
+          {/* SEKCJE TAB */}
           <TabsContent value="sections">
             <AdminSectionsTab />
           </TabsContent>
