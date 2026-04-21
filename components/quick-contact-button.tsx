@@ -97,7 +97,7 @@ export function QuickContactButton() {
         </div>
       </div>
 
-      {/* Zakładki boczne - kontakt + sklep */}
+      {/* Zakładki boczne - kontakt */}
       <div className="flex flex-col gap-2">
         {/* Przycisk wysuwający - Szybki kontakt */}
         <button
