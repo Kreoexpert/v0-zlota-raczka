@@ -201,21 +201,6 @@ interface BlogPost {
   published_at: string | null
 }
 
-interface Review {
-  id: string
-  author_name: string
-  author_email: string
-  rating: number
-  title: string
-  content: string
-  service_type: string
-  is_verified: boolean
-  is_approved: boolean
-  is_featured: boolean
-  admin_response: string | null
-  created_at: string
-}
-
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [password, setPassword] = useState("")
@@ -223,7 +208,6 @@ export default function AdminPage() {
   const [slots, setSlots] = useState<AvailabilitySlot[]>([])
   const [bookings, setBookings] = useState<Booking[]>([])
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
-  const [reviews, setReviews] = useState<Review[]>([])
   const [loading, setLoading] = useState(false)
   const [currentMonth, setCurrentMonth] = useState(new Date())
   
@@ -244,10 +228,6 @@ export default function AdminPage() {
     tags: "",
     is_published: false
   })
-
-  // Review response form
-  const [respondingToReview, setRespondingToReview] = useState<string | null>(null)
-  const [adminResponse, setAdminResponse] = useState("")
 
   // Image upload
   const [uploadingImage, setUploadingImage] = useState(false)
@@ -273,7 +253,6 @@ export default function AdminPage() {
       fetchSlots()
       fetchBookings()
       fetchBlogPosts()
-      fetchReviews()
     }
   }, [isAuthenticated])
 
@@ -324,14 +303,7 @@ export default function AdminPage() {
     if (data) setBlogPosts(data)
   }
 
-  const fetchReviews = async () => {
-    const { data } = await supabase
-      .from("reviews")
-      .select("*")
-      .order("created_at", { ascending: false })
-    
-    if (data) setReviews(data)
-  }
+
 
   const addSlot = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -583,40 +555,6 @@ export default function AdminPage() {
     fetchBlogPosts()
   }
 
-  // Review functions
-  const toggleReviewApproved = async (id: string, currentStatus: boolean) => {
-    await supabase
-      .from("reviews")
-      .update({ is_approved: !currentStatus })
-      .eq("id", id)
-    fetchReviews()
-  }
-
-  const toggleReviewFeatured = async (id: string, currentStatus: boolean) => {
-    await supabase
-      .from("reviews")
-      .update({ is_featured: !currentStatus })
-      .eq("id", id)
-    fetchReviews()
-  }
-
-  const submitAdminResponse = async (reviewId: string) => {
-    await supabase
-      .from("reviews")
-      .update({ admin_response: adminResponse })
-      .eq("id", reviewId)
-    fetchReviews()
-    setRespondingToReview(null)
-    setAdminResponse("")
-  }
-
-  const deleteReview = async (id: string) => {
-    if (confirm("Czy na pewno chcesz usunac te opinie?")) {
-      await supabase.from("reviews").delete().eq("id", id)
-      fetchReviews()
-    }
-  }
-
   const formatDate = (dateStr: string) => {
     return new Date(dateStr).toLocaleDateString("pl-PL", {
       weekday: "long",
@@ -799,7 +737,6 @@ export default function AdminPage() {
   }
 
   const pendingBookings = bookings.filter(b => b.status === "pending")
-  const pendingReviews = reviews.filter(r => !r.is_approved)
 
   return (
     <div className="min-h-screen bg-background">
@@ -822,42 +759,23 @@ export default function AdminPage() {
       </header>
 
       <main className="container mx-auto px-4 py-8">
-        {(pendingBookings.length > 0 || pendingReviews.length > 0) && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            {pendingBookings.length > 0 && (
-              <Card className="border-yellow-500/50 bg-yellow-500/10">
-                <CardContent className="py-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-yellow-500/20 rounded-full flex items-center justify-center">
-                      <Clock className="h-5 w-5 text-yellow-500" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-yellow-400">
-                        {pendingBookings.length} {pendingBookings.length === 1 ? "rezerwacja oczekuje" : "rezerwacji oczekuje"}
-                      </p>
-                      <p className="text-sm text-muted-foreground">Przejdz do zakladki Rezerwacje</p>
-                    </div>
+        {pendingBookings.length > 0 && (
+          <div className="mb-6">
+            <Card className="border-yellow-500/50 bg-yellow-500/10">
+              <CardContent className="py-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-yellow-500/20 rounded-full flex items-center justify-center">
+                    <Clock className="h-5 w-5 text-yellow-500" />
                   </div>
-                </CardContent>
-              </Card>
-            )}
-            {pendingReviews.length > 0 && (
-              <Card className="border-blue-500/50 bg-blue-500/10">
-                <CardContent className="py-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center">
-                      <Star className="h-5 w-5 text-blue-500" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-blue-400">
-                        {pendingReviews.length} {pendingReviews.length === 1 ? "opinia oczekuje" : "opinii oczekuje"}
-                      </p>
-                      <p className="text-sm text-muted-foreground">Przejdz do zakladki Opinie</p>
-                    </div>
+                  <div>
+                    <p className="font-semibold text-yellow-400">
+                      {pendingBookings.length} {pendingBookings.length === 1 ? "rezerwacja oczekuje" : "rezerwacji oczekuje"}
+                    </p>
+                    <p className="text-sm text-muted-foreground">Przejdz do zakladki Rezerwacje</p>
                   </div>
-                </CardContent>
-              </Card>
-            )}
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
 

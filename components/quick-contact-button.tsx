@@ -1,8 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Phone, Mail, X, MessageCircle, ShoppingBag } from "lucide-react"
-import Link from "next/link"
+import { Phone, Mail, X, MessageCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export function QuickContactButton() {
@@ -118,21 +117,6 @@ export function QuickContactButton() {
             Szybki kontakt
           </span>
         </button>
-
-        {/* Zakładka sklep */}
-        <Link
-          href="/sklep"
-          className="flex items-center gap-1 md:gap-2 bg-red-600 hover:bg-red-700 text-white px-2 md:px-3 py-3 md:py-4 rounded-r-xl shadow-lg transition-all duration-300 hover:shadow-xl"
-          aria-label="Przejdź do sklepu"
-        >
-          <ShoppingBag className="h-4 w-4 md:hidden" />
-          <span
-            className="font-semibold text-xs md:text-sm whitespace-nowrap hidden md:block"
-            style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
-          >
-            Sklep
-          </span>
-        </Link>
 
         {/* Zakładka polecam - Living Home */}
         <a

@@ -5,7 +5,6 @@ import Link from "next/link"
 import Image from "next/image"
 import { Phone, User, ShoppingBag, Calculator, Wrench } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { CartIcon } from "@/components/shop/cart-icon"
 
 const navLinks = [
   { href: "/#uslugi", label: "Uslugi", number: "01" },
@@ -13,10 +12,8 @@ const navLinks = [
   { href: "/kalkulator", label: "Kalkulator", number: "03" },
   { href: "/cennik", label: "Cennik", number: "04" },
   { href: "/sprzatanie-po-remoncie", label: "Sprzatanie", number: "05" },
-  { href: "/sklep", label: "Sklep", number: "06" },
-  { href: "/poradnik", label: "Poradnik", number: "07" },
-  { href: "/opinie", label: "Opinie", number: "08" },
-  { href: "/#kontakt", label: "Kontakt", number: "09" },
+  { href: "/poradnik", label: "Poradnik", number: "06" },
+  { href: "/#kontakt", label: "Kontakt", number: "07" },
 ]
 
 const quickLinks = [
@@ -370,7 +367,6 @@ export function Header({ hasTickerBar = false }: { hasTickerBar?: boolean }) {
 
             {/* Right side actions */}
             <div className="flex items-center gap-1 md:gap-2">
-              <CartIcon />
               <a
                 href="tel:+48531123661"
                 className="lg:hidden p-2 text-primary hover:text-primary/80 transition-colors"
