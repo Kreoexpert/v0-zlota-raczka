@@ -147,23 +147,7 @@ export function ContactSection({ title, subtitle, description }: ContactSectionP
                   </div>
                 </div>
               </a>
-              <a
-                href="tel:+48453633382"
-                className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors group"
-                aria-label="Zadzwoń na infolinię +48 453 633 382"
-                itemProp="telephone"
-                onClick={() => { if (typeof window !== "undefined" && typeof window.gtag_report_conversion === "function") window.gtag_report_conversion() }}
-              >
-                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
-                  <Phone className="w-7 h-7 text-primary" />
-                </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">Infolinia</div>
-                  <div className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
-                    +48 453 633 382
-                  </div>
-                </div>
-              </a>
+
               <a
                 href="tel:+48222270766"
                 className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors group"
